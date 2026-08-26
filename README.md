@@ -1,51 +1,54 @@
-# Running and benchmarking hbACSS
-
-For the paper Algorithms 1--4 high-threshold ACSS/DPSS experiment and the
-VSCode one-click workflow, see [EXPERIMENTS.md](EXPERIMENTS.md). The older
-commands below exercise historical hbACSS benchmarks and are retained for
-baseline compatibility.
-
-## Setup
-
-First, docker-compose will need to be installed if it has not been previously:
-
-1. Install `Docker`_. (For Linux, see `Manage Docker as a non-root user`_) to
-   run ``docker`` without ``sudo``.)
-
-2. Install `docker-compose`.
-
-Next, the image will need to be built  (this will likely take a while)
+# hbPopMole high-threshold experiments  
+Data/mask and packed-recovery layers use independent generator domains so  
+the public cross-layer commitment is homomorphically derived, not supplied  
+independently by the dealer.
+- ZK evaluation and cross-layer arguments use `BatchBulletproof` from  
+`proof.py`, backed by the recursive IPA implementation in `proofs.py`.
+- Algorithms 1--2: `HbPopMoleACSS.prepare_dealer_state`, transcript  
+verification, and packed recovery from `t+1` helpers.
+- Algorithm 3: two independent hbPopMole-ACSS states with common anchors and  
+cross-committee anchor certificates.
+- Algorithm 4: `m=ceil(B/(n-2t))`, `n-t` selected DCACSS dealers, Cauchy  
+hyper-invertible extraction, masked opening, refreshed-state derivation,  
+and final secret-preservation verification.
+Every timed run aborts rather than writing a CSV row if transcript validation,
+packed recovery, anchor certificates, or final secret reconstruction fails.
+## Run one data point in VSCode
+1. Install Docker Desktop and the VSCode extensions **Docker** and   
+**Python**. Start Docker Desktop and wait until the engine is running.
+2. Open this repository folder in VSCode.
+3. Select **Terminal > Run Task**.
+4. Run **hbDPSS: Build experiment image** once. The first build compiles the   
+Rust BLS12-381 wrapper and NTL extension and can take a long time.
+5. Run **hbDPSS: Smoke test Algorithms 1-4**.
+6. Run **hbDPSS: One ACSS data point (n=4, B=10)** and then   
+**hbDPSS: One DPSS data point (n=4, B=10)**.
+7. Open `results/acss-smoke.csv` and `results/dpss-smoke.csv` in VSCode.
+The Compose service pins the container to logical CPU 0 and sets the native
+math/Rust thread counts to one, matching Long Live's single-core setup. Close
+CPU-heavy applications and keep the laptop plugged in while collecting final
+rows.
+Equivalent terminal commands are:
+```powershell
+docker compose build honeybadgermpc
+docker compose run --rm -e PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 honeybadgermpc python -m pytest -q tests/test_hbpolycommit_batch_bulletproof.py tests/test_paper_high_threshold_experiment.py
+docker compose run --rm honeybadgermpc python -m experiments.run_high_threshold --protocol acss --n 4 --batch-size 10 --output results/acss-smoke.csv
+docker compose run --rm honeybadgermpc python -m experiments.run_high_threshold --protocol dpss --n 4 --batch-size 10 --output results/dpss-smoke.csv
 ```
-$ docker-compose build honeybadgermpc
+## Produce the comparison table
+After smoke tests pass, run the VSCode task **hbDPSS: Long Live
+high-threshold table (B=1000)**. It uses the Long Live committee sizes for
+which high-threshold numbers were published (`n=4,10,19`), `d=2t`, `B=1000`,
+and three repetitions.
+The resulting `results/high-threshold-table.csv` contains computation time,
+logical serialized communication, throughput, and the speedup over Long Live
+Table 3. Long Live did not publish a standalone ACSS timing in Table 3, so the
+baseline and speedup columns are intentionally empty for ACSS rows.
+For crash experiments run:
+```powershell
+docker compose run --rm honeybadgermpc python -m experiments.run_high_threshold --protocol dpss --n 4 10 19 --batch-size 1000 --fault-case t-crash --repeat 3 --output results/high-threshold-crash.csv
 ```
-
-## Running benchmarks and generating data points for hbACSS
-
-You need to start a shell session in a container. The first run will take longer if the docker image hasn't already been built:
-```
-$ docker-compose run --rm honeybadgermpc bash
-```
-
-Then, to rerun our benchmarks, you can use:
-```
-$ pytest --benchmark-save=hbavss_dummy_pcl --benchmark-min-rounds=3 --benchmark-warmup-iterations=0 benchmark/test_benchmark_hbavss_loglin.py
-$ pytest --benchmark-save=pcl_detailed --benchmark-min-rounds=3 --benchmark-warmup-iterations=0 benchmark/test_benchmark_poly_commit_log.py
-$ pytest --benchmark-save=hbacss2_dummy_pcl --benchmark-min-rounds=3 --benchmark-warmup-iterations=0 benchmark/test_benchmark_hbacss2_dummy_pcl.py
-```
-
-This will save the results under `.benmarks` in the same format as [DataWinterfell](../Datawinterfell).
-The last benchmark may crash if your machine does not have sufficient memory. If so, try removing 22 and 42 from short_param_list_t in test_benchmark_hbacss2_dummy_pcl.py
-
-## Generating graphs
-
-We've included the benchmarks that were used in our paper in the [DataWinterfell](../Datawinterfell) folder. Within Datawinterfell, the [amt_benchmarks](../Datawinterfell/amt_benchmarks) folder contains the benchmarking results for [AMT](https://github.com/alinush/libpolycrypto), which is obtained with the described modifications in our paper. The [Linux-CPython-3.7-64bit](../Datawinterfell/Linux-CPython-3.7-64bit) folder contains the benchmarking results we obtained from our own code. 
-
-Calling the following graphing script will recreate the plots from our paper:
-```
-$ python polycommit_loglin_gengraphs.py
-```
-Similarly, the following will generate graphs from the local benchmarks generated above and place them in the gen_graphs folder:
-```
-$ python gengraphs.py
-```
-this script will look for .benchmarks/amt_benchmarks/vssresults.csv to plot AMT results alongside ours. If this file is not found, it will only plot our results.
+Use the same physical machine, Docker image, CPU-affinity policy, batch size,
+and repetition count for every scheme. Report medians as the primary result
+and retain all raw rows. The CSV communication field is logical serialized
+traffic; it is not a packet capture and should be labelled accordingly.
