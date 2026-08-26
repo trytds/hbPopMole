@@ -1,0 +1,19 @@
+At the core of hbPopMole, we develop a new asynchronous complete secret sharing
+(ACSS) protocol called hbPopMole-ACSS. Building upon it, we construct a new
+asynchronous dynamic proactive secret sharing (ADPSS) protocol called hbDPSS.
+Both achieve (1) high-threshold secret sharing and resharing, providing stronger
+privacy guarantees while remaining robust to faults; (2) asymptotically
+optimal, quasi-linear amortized network bandwidth; and (3) optimal resilience
+in asynchronous networks.
+
+Unlike OPDPSS and GoSSamer (S\&P'26), which only outline
+\textit{high-threshold} extensions, hbPopMole gives a complete construction
+without trusted setup. hbDPSS reduces the quadratic amortized resharing cost
+in OPDPSS, LongLive-Ped (USENIX Security'23), and Groundhog (S\&P'25) to
+\(O(\kappa n\log n)\), and outperforms LongLive-Ped by
+\(30.4\times\)--\(52.3\times\) across fault-free and \(t\)-crash settings.
+Moreover, when applied to Distributed Symmetric Key Encryption (DiSE) and
+Boneh--Lynn--Shacham (BLS) threshold signatures, hbPopMole achieves high
+availability with \(5.1\%\) average throughput overhead for completed
+refreshes and \(13.0\%\) higher BLS throughput than Groundhog in asynchronous
+networks.

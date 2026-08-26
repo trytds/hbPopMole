@@ -1,5 +1,10 @@
 # Running and benchmarking hbACSS
 
+For the paper Algorithms 1--4 high-threshold ACSS/DPSS experiment and the
+VSCode one-click workflow, see [EXPERIMENTS.md](EXPERIMENTS.md). The older
+commands below exercise historical hbACSS benchmarks and are retained for
+baseline compatibility.
+
 ## Setup
 
 First, docker-compose will need to be installed if it has not been previously:

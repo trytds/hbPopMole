@@ -1,0 +1,24 @@
+\subsubsection{hbDPSS 实验评估}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]
+    {Fig/hbdpss-longlive-comparison.png}
+    \caption{在 $n=4$、$t=1$ 和 $d=2$ 时，hbDPSS 与 LongLive-Ped
+    在无崩溃和发生 $t$ 个崩溃情况下的同机份额刷新时间。}
+    \label{fig:hbdpss_longlive}
+\end{figure*}
+
+我们在同一台机器上使用各自的原生 Docker 环境对 hbDPSS 和
+LongLive-Ped~\cite{yurek2023long} 进行比较，并将二者绑定到同一个逻辑 CPU。
+实验采用高门限配置 $(n,t,d)=(4,1,2)$，且两种实现的计时均不包含初始
+密钥生成和输入份额构造。在故障实验中，每个委员会的最后 $t$ 个参与方在
+协议开始前停止运行，与 LongLive-Ped 的故障基准保持一致。
+
+如图~\ref{fig:hbdpss_longlive} 所示，在无崩溃情况下，当 $B=10$ 和
+$B=100$ 时，hbDPSS 分别需要 $3.56$ 秒和 $23.93$ 秒，而 LongLive-Ped
+分别需要 $134.33$ 秒和 $1{,}252.55$ 秒，对应 $37.8\times$ 和
+$52.3\times$ 的加速。在发生 $t$ 个崩溃时，hbDPSS 分别需要 $2.51$
+秒和 $20.60$ 秒，LongLive-Ped 则需要 $76.19$ 秒和 $845.23$ 秒，对应
+$30.4\times$ 和 $41.0\times$ 的加速。结果表明，即使出现系统所支持的
+最大数量崩溃，hbDPSS 仍能完成协议并保持显著的批量摊销优势。

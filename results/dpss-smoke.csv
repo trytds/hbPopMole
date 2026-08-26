@@ -1,0 +1,2 @@
+﻿protocol,n,t,degree,batch_size,elapsed_seconds,setup_seconds,verify_seconds,logical_bytes,bytes_per_secret,secrets_per_second,fault_case,commitment_backend,zk_backend,repetition,python,platform,long_live_seconds,speedup_vs_long_live
+hbDPSS,4,1,2,10,3.557455948997813,0.8263006000015594,0.30003076099819737,806158,80615.8,2.81099756212502,fault-free,HbPolyCommit,BatchBulletproof,0,3.7.3,Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-debian-9.9,,

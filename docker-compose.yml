@@ -1,12 +1,23 @@
-version: '3.4'
-
 services:
   honeybadgermpc:
     build:
       context: .
       dockerfile: Dockerfile
+      # The experiment needs pypairing, NTL and pytest, all present in prod.
+      # Avoid the unrelated Solidity/Node development stage.
+      target: prod
     cap_add:
       - NET_ADMIN
+    # Long Live Section 6.1 reports single-core measurements. Keep every
+    # cryptographic backend on one logical CPU for a fair comparison.
+    cpuset: "0"
+    environment:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      NUMEXPR_NUM_THREADS: "1"
+      RAYON_NUM_THREADS: "1"
+      PYTHONHASHSEED: "0"
     volumes:
       - ./apps:/usr/src/HoneyBadgerMPC/apps
       - ./progs:/usr/src/HoneyBadgerMPC/progs

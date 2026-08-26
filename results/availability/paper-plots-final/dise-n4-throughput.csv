@@ -1,0 +1,3 @@
+﻿threshold,original_throughput_ops_per_second,original_availability_ratio,groundhog_throughput_ops_per_second,groundhog_availability_ratio,hbpopmole_throughput_ops_per_second,hbpopmole_availability_ratio
+2,40.7818457604537,1.0,22.204749562065132,1.0,38.407405528198474,1.0
+3,38.74626670388914,1.0,21.866867808258547,1.0,35.08235088693333,1.0

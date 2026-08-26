@@ -11,7 +11,7 @@ from pypairing import ZR
 from .elliptic_curve import Subgroup
 from .field import GF, GFElement
 
-
+# 多项式运算库
 def strip_trailing_zeros(a):
     if len(a) == 0:
         return []
@@ -111,8 +111,19 @@ def polynomials_over(field):
 
             def lagrange(xi):
                 # Let's cache lagrange values
-                if (xs, xi) in cls._lagrange_cache:
-                    return cls._lagrange_cache[(xs, xi)]
+                # Rust-backed pypairing.ZR is intentionally unhashable. Use
+                # its stable byte representation as the cache key instead of
+                # placing mutable extension objects directly in a tuple.
+                def scalar_cache_key(value):
+                    state = value.__getstate__()
+                    return bytes(state) if not isinstance(state, bytes) else state
+
+                cache_key = (
+                    tuple(scalar_cache_key(value) for value in xs),
+                    scalar_cache_key(xi),
+                )
+                if cache_key in cls._lagrange_cache:
+                    return cls._lagrange_cache[cache_key]
 
                 def mul(a, b):
                     #return a * b
@@ -122,7 +133,7 @@ def polynomials_over(field):
                 den = reduce(mul, [xi - xj for xj in xs if xj != xi], field(1))
                 #p = num * cls([1 / den])
                 p = num / den
-                cls._lagrange_cache[(xs, xi)] = p
+                cls._lagrange_cache[cache_key] = p
                 return p
 
             f = cls([0])
@@ -224,6 +235,7 @@ def polynomials_over(field):
             return Polynomial(new_coefficients)
 
         def __mul__(self, other):
+            
             if self.is_zero() or other.is_zero():
                 return zero()
 

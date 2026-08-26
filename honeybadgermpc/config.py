@@ -81,7 +81,10 @@ class HbmpcConfig(object):
             help="Path from where to load the HBMPC config file.",
         )
 
-        args = parser.parse_args()
+        # ``honeybadgermpc`` loads this configuration as an import side effect.
+        # Callers such as experiment runners have their own CLI flags, which
+        # must not be rejected by this legacy parser.
+        args, _unknown = parser.parse_known_args()
 
         if args.is_dist:
             config = json.load(open(args.config_file_path))

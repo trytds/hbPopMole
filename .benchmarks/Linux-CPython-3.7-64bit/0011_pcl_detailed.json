@@ -1,0 +1,3278 @@
+{
+    "machine_info": {
+        "node": "42995b666149",
+        "processor": "",
+        "machine": "x86_64",
+        "python_compiler": "GCC 6.3.0 20170516",
+        "python_implementation": "CPython",
+        "python_implementation_version": "3.7.3",
+        "python_version": "3.7.3",
+        "python_build": [
+            "default",
+            "Jun 11 2019 01:11:15"
+        ],
+        "release": "6.6.87.2-microsoft-standard-WSL2",
+        "system": "Linux",
+        "cpu": {
+            "python_version": "3.7.3.final.0 (64 bit)",
+            "cpuinfo_version": [
+                9,
+                0,
+                0
+            ],
+            "cpuinfo_version_string": "9.0.0",
+            "arch": "X86_64",
+            "bits": 64,
+            "count": 16,
+            "arch_string_raw": "x86_64",
+            "vendor_id_raw": "GenuineIntel",
+            "brand_raw": "12th Gen Intel(R) Core(TM) i7-1260P",
+            "hz_advertised_friendly": "2.4960 GHz",
+            "hz_actual_friendly": "2.4960 GHz",
+            "hz_advertised": [
+                2496010000,
+                0
+            ],
+            "hz_actual": [
+                2496010000,
+                0
+            ],
+            "stepping": 3,
+            "model": 154,
+            "family": 6,
+            "flags": [
+                "3dnowprefetch",
+                "abm",
+                "adx",
+                "aes",
+                "apic",
+                "arch_capabilities",
+                "avx",
+                "avx2",
+                "avx_vnni",
+                "bmi1",
+                "bmi2",
+                "clflush",
+                "clflushopt",
+                "clwb",
+                "cmov",
+                "constant_tsc",
+                "cpuid",
+                "cx16",
+                "cx8",
+                "de",
+                "ept",
+                "ept_ad",
+                "erms",
+                "f16c",
+                "flush_l1d",
+                "fma",
+                "fpu",
+                "fsgsbase",
+                "fsrm",
+                "fxsr",
+                "gfni",
+                "ht",
+                "hypervisor",
+                "ibpb",
+                "ibrs",
+                "ibrs_enhanced",
+                "invpcid",
+                "lahf_lm",
+                "lm",
+                "mca",
+                "mce",
+                "md_clear",
+                "mmx",
+                "movbe",
+                "movdir64b",
+                "movdiri",
+                "msr",
+                "mtrr",
+                "nonstop_tsc",
+                "nopl",
+                "nx",
+                "osxsave",
+                "pae",
+                "pat",
+                "pcid",
+                "pclmulqdq",
+                "pdpe1gb",
+                "pge",
+                "pni",
+                "popcnt",
+                "pse",
+                "pse36",
+                "rdpid",
+                "rdrand",
+                "rdrnd",
+                "rdseed",
+                "rdtscp",
+                "rep_good",
+                "sep",
+                "serialize",
+                "sha",
+                "sha_ni",
+                "smap",
+                "smep",
+                "ss",
+                "ssbd",
+                "sse",
+                "sse2",
+                "sse4_1",
+                "sse4_2",
+                "ssse3",
+                "stibp",
+                "syscall",
+                "tpr_shadow",
+                "tsc",
+                "tsc_adjust",
+                "tsc_deadline_timer",
+                "tsc_known_freq",
+                "tsc_reliable",
+                "tscdeadline",
+                "umip",
+                "vaes",
+                "vme",
+                "vmx",
+                "vnmi",
+                "vpclmulqdq",
+                "vpid",
+                "waitpkg",
+                "x2apic",
+                "xgetbv1",
+                "xsave",
+                "xsavec",
+                "xsaveopt",
+                "xsaves",
+                "xtopology"
+            ],
+            "l3_cache_size": 18874368,
+            "l2_cache_size": 1310720,
+            "l1_data_cache_size": 49152,
+            "l1_instruction_cache_size": 32768,
+            "l2_cache_line_size": 1280,
+            "l2_cache_associativity": 7
+        }
+    },
+    "commit_info": {
+        "id": "1b8e4adbbd7eeaff0183f8db551832bd3ae90d00",
+        "time": "2021-09-01T00:10:45-04:00",
+        "author_time": "2021-09-01T00:10:45-04:00",
+        "dirty": true,
+        "project": "hbACSS",
+        "branch": "master"
+    },
+    "benchmarks": [
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[1]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[1]",
+            "params": {
+                "t": 1
+            },
+            "param": "1",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.020695198007160798,
+                "max": 0.023115085990866646,
+                "mean": 0.02158113307086751,
+                "stddev": 0.0005108089143176291,
+                "rounds": 44,
+                "median": 0.02146090149472002,
+                "iqr": 0.0005420929956017062,
+                "q1": 0.021356317010940984,
+                "q3": 0.02189841000654269,
+                "iqr_outliers": 1,
+                "stddev_outliers": 15,
+                "outliers": "15;1",
+                "ld15iqr": 0.020695198007160798,
+                "hd15iqr": 0.023115085990866646,
+                "ops": 46.33677002575484,
+                "total": 0.9495698551181704,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[2]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[2]",
+            "params": {
+                "t": 2
+            },
+            "param": "2",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.021877188002690673,
+                "max": 0.026906965009402484,
+                "mean": 0.024152226668472093,
+                "stddev": 0.001401762563976538,
+                "rounds": 39,
+                "median": 0.023311062017455697,
+                "iqr": 0.002642125022248365,
+                "q1": 0.0230770332418615,
+                "q3": 0.025719158264109865,
+                "iqr_outliers": 0,
+                "stddev_outliers": 15,
+                "outliers": "15;0",
+                "ld15iqr": 0.021877188002690673,
+                "hd15iqr": 0.026906965009402484,
+                "ops": 41.404049975457674,
+                "total": 0.9419368400704116,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[3]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[3]",
+            "params": {
+                "t": 3
+            },
+            "param": "3",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.033698386017931625,
+                "max": 0.0386049349908717,
+                "mean": 0.03566437969205034,
+                "stddev": 0.0011100164662414568,
+                "rounds": 29,
+                "median": 0.03533317500841804,
+                "iqr": 0.0006779680188628845,
+                "q1": 0.0350963344972115,
+                "q3": 0.035774302516074385,
+                "iqr_outliers": 5,
+                "stddev_outliers": 6,
+                "outliers": "6;5",
+                "ld15iqr": 0.0343586620001588,
+                "hd15iqr": 0.03767789201810956,
+                "ops": 28.039181071832914,
+                "total": 1.0342670110694598,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[4]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[4]",
+            "params": {
+                "t": 4
+            },
+            "param": "4",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.04654422399471514,
+                "max": 0.049165125004947186,
+                "mean": 0.04775315340851772,
+                "stddev": 0.0008681551821680868,
+                "rounds": 22,
+                "median": 0.04732751649862621,
+                "iqr": 0.0015202979848254472,
+                "q1": 0.04703542499919422,
+                "q3": 0.04855572298401967,
+                "iqr_outliers": 0,
+                "stddev_outliers": 9,
+                "outliers": "9;0",
+                "ld15iqr": 0.04654422399471514,
+                "hd15iqr": 0.049165125004947186,
+                "ops": 20.941025432293863,
+                "total": 1.05056937498739,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[5]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[5]",
+            "params": {
+                "t": 5
+            },
+            "param": "5",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.05334259301889688,
+                "max": 0.058091896993573755,
+                "mean": 0.05491135431925374,
+                "stddev": 0.0010902556589113014,
+                "rounds": 19,
+                "median": 0.054713188990717754,
+                "iqr": 0.0006458924908656627,
+                "q1": 0.05440340751374606,
+                "q3": 0.05504930000461172,
+                "iqr_outliers": 4,
+                "stddev_outliers": 6,
+                "outliers": "6;4",
+                "ld15iqr": 0.05361815000651404,
+                "hd15iqr": 0.0562995609943755,
+                "ops": 18.21116984633116,
+                "total": 1.043315732065821,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[6]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[6]",
+            "params": {
+                "t": 6
+            },
+            "param": "6",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.06935879497905262,
+                "max": 0.07086992199765518,
+                "mean": 0.07015236212949578,
+                "stddev": 0.00048098127506406626,
+                "rounds": 15,
+                "median": 0.07022060599410906,
+                "iqr": 0.0008213162582251243,
+                "q1": 0.06976972023403505,
+                "q3": 0.07059103649226017,
+                "iqr_outliers": 0,
+                "stddev_outliers": 6,
+                "outliers": "6;0",
+                "ld15iqr": 0.06935879497905262,
+                "hd15iqr": 0.07086992199765518,
+                "ops": 14.254687506517286,
+                "total": 1.0522854319424368,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[7]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[7]",
+            "params": {
+                "t": 7
+            },
+            "param": "7",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.08619785899645649,
+                "max": 0.09467446699272841,
+                "mean": 0.08953790582988101,
+                "stddev": 0.0024715419617177704,
+                "rounds": 12,
+                "median": 0.08943211649602745,
+                "iqr": 0.0036187799996696413,
+                "q1": 0.0874604019918479,
+                "q3": 0.09107918199151754,
+                "iqr_outliers": 0,
+                "stddev_outliers": 3,
+                "outliers": "3;0",
+                "ld15iqr": 0.08619785899645649,
+                "hd15iqr": 0.09467446699272841,
+                "ops": 11.168454195254087,
+                "total": 1.074454869958572,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[8]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[8]",
+            "params": {
+                "t": 8
+            },
+            "param": "8",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.10318127300706692,
+                "max": 0.11940875698928721,
+                "mean": 0.10807149719330482,
+                "stddev": 0.004576050990580267,
+                "rounds": 10,
+                "median": 0.10663715748523828,
+                "iqr": 0.001723216992104426,
+                "q1": 0.10600183700444177,
+                "q3": 0.1077250539965462,
+                "iqr_outliers": 3,
+                "stddev_outliers": 2,
+                "outliers": "2;3",
+                "ld15iqr": 0.10553349100518972,
+                "hd15iqr": 0.1121922459860798,
+                "ops": 9.253133582588614,
+                "total": 1.0807149719330482,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[9]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[9]",
+            "params": {
+                "t": 9
+            },
+            "param": "9",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.1120917450170964,
+                "max": 0.11961059700115584,
+                "mean": 0.1159575489970545,
+                "stddev": 0.002783112672012182,
+                "rounds": 9,
+                "median": 0.11711119901156053,
+                "iqr": 0.004832661754335277,
+                "q1": 0.1133422889834037,
+                "q3": 0.11817495073773898,
+                "iqr_outliers": 0,
+                "stddev_outliers": 4,
+                "outliers": "4;0",
+                "ld15iqr": 0.1120917450170964,
+                "hd15iqr": 0.11961059700115584,
+                "ops": 8.623845611167598,
+                "total": 1.0436179409734905,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[10]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[10]",
+            "params": {
+                "t": 10
+            },
+            "param": "10",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.1339918250159826,
+                "max": 0.14197020599385723,
+                "mean": 0.13658877062698593,
+                "stddev": 0.0028752457280905135,
+                "rounds": 8,
+                "median": 0.13555579399690032,
+                "iqr": 0.003666504009743221,
+                "q1": 0.13457588449819013,
+                "q3": 0.13824238850793336,
+                "iqr_outliers": 0,
+                "stddev_outliers": 2,
+                "outliers": "2;0",
+                "ld15iqr": 0.1339918250159826,
+                "hd15iqr": 0.14197020599385723,
+                "ops": 7.321246068836272,
+                "total": 1.0927101650158875,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[11]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[11]",
+            "params": {
+                "t": 11
+            },
+            "param": "11",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.13748395597212948,
+                "max": 0.14445354999043047,
+                "mean": 0.13961914949322818,
+                "stddev": 0.0024371317383198947,
+                "rounds": 8,
+                "median": 0.13899254049465526,
+                "iqr": 0.0030048595217522234,
+                "q1": 0.13775522248761263,
+                "q3": 0.14076008200936485,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.13748395597212948,
+                "hd15iqr": 0.14445354999043047,
+                "ops": 7.162341295085042,
+                "total": 1.1169531959458254,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[12]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[12]",
+            "params": {
+                "t": 12
+            },
+            "param": "12",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.15769582201028243,
+                "max": 0.16042668200680055,
+                "mean": 0.15884703400245467,
+                "stddev": 0.0008807453550739651,
+                "rounds": 7,
+                "median": 0.158717226004228,
+                "iqr": 0.0009801089690881781,
+                "q1": 0.1582745747655281,
+                "q3": 0.15925468373461626,
+                "iqr_outliers": 0,
+                "stddev_outliers": 2,
+                "outliers": "2;0",
+                "ld15iqr": 0.15769582201028243,
+                "hd15iqr": 0.16042668200680055,
+                "ops": 6.2953646335288,
+                "total": 1.1119292380171828,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[13]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[13]",
+            "params": {
+                "t": 13
+            },
+            "param": "13",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.16710498600150459,
+                "max": 0.16859017399838194,
+                "mean": 0.16758010500052478,
+                "stddev": 0.0005651076485289236,
+                "rounds": 6,
+                "median": 0.1673436569981277,
+                "iqr": 0.0006884380127303302,
+                "q1": 0.16720485899713822,
+                "q3": 0.16789329700986855,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.16710498600150459,
+                "hd15iqr": 0.16859017399838194,
+                "ops": 5.96729546145629,
+                "total": 1.0054806300031487,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[14]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[14]",
+            "params": {
+                "t": 14
+            },
+            "param": "14",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.2136846229841467,
+                "max": 0.22228266001911834,
+                "mean": 0.21822805859846994,
+                "stddev": 0.0038015574871823354,
+                "rounds": 5,
+                "median": 0.21914601000025868,
+                "iqr": 0.006867963282275014,
+                "q1": 0.21457205373008037,
+                "q3": 0.22144001701235538,
+                "iqr_outliers": 0,
+                "stddev_outliers": 2,
+                "outliers": "2;0",
+                "ld15iqr": 0.2136846229841467,
+                "hd15iqr": 0.22228266001911834,
+                "ops": 4.582362169293528,
+                "total": 1.0911402929923497,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[15]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[15]",
+            "params": {
+                "t": 15
+            },
+            "param": "15",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.23500342000625096,
+                "max": 0.2542239819886163,
+                "mean": 0.24374785439576954,
+                "stddev": 0.008554896582663115,
+                "rounds": 5,
+                "median": 0.24079038598574698,
+                "iqr": 0.015253195480909199,
+                "q1": 0.23679738400824135,
+                "q3": 0.25205057948915055,
+                "iqr_outliers": 0,
+                "stddev_outliers": 2,
+                "outliers": "2;0",
+                "ld15iqr": 0.23500342000625096,
+                "hd15iqr": 0.2542239819886163,
+                "ops": 4.102600215615912,
+                "total": 1.2187392719788477,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[16]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[16]",
+            "params": {
+                "t": 16
+            },
+            "param": "16",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.26073687901953235,
+                "max": 0.30303957202704623,
+                "mean": 0.2828256450156914,
+                "stddev": 0.021067785968231216,
+                "rounds": 4,
+                "median": 0.2837630645080935,
+                "iqr": 0.03587005700683221,
+                "q1": 0.2648906165122753,
+                "q3": 0.3007606735191075,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.26073687901953235,
+                "hd15iqr": 0.30303957202704623,
+                "ops": 3.535747262043791,
+                "total": 1.1313025800627656,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[17]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[17]",
+            "params": {
+                "t": 17
+            },
+            "param": "17",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.2804494719894137,
+                "max": 0.36349498401978053,
+                "mean": 0.3092049135011621,
+                "stddev": 0.036987908759306944,
+                "rounds": 4,
+                "median": 0.29643759899772704,
+                "iqr": 0.04294056602520868,
+                "q1": 0.28773463048855774,
+                "q3": 0.3306751965137664,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.2804494719894137,
+                "hd15iqr": 0.36349498401978053,
+                "ops": 3.2341012588606284,
+                "total": 1.2368196540046483,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[18]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[18]",
+            "params": {
+                "t": 18
+            },
+            "param": "18",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.30061960700550117,
+                "max": 0.31909625299158506,
+                "mean": 0.30645623974123737,
+                "stddev": 0.008515839562309804,
+                "rounds": 4,
+                "median": 0.3030545494839316,
+                "iqr": 0.009776542501640506,
+                "q1": 0.3015679684904171,
+                "q3": 0.3113445109920576,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.30061960700550117,
+                "hd15iqr": 0.31909625299158506,
+                "ops": 3.263108627986725,
+                "total": 1.2258249589649495,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[19]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[19]",
+            "params": {
+                "t": 19
+            },
+            "param": "19",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.3169966529821977,
+                "max": 0.3298456629854627,
+                "mean": 0.32296532649343135,
+                "stddev": 0.006189142394372503,
+                "rounds": 4,
+                "median": 0.3225094950030325,
+                "iqr": 0.01039544898958411,
+                "q1": 0.3177676019986393,
+                "q3": 0.3281630509882234,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.3169966529821977,
+                "hd15iqr": 0.3298456629854627,
+                "ops": 3.0963076156112956,
+                "total": 1.2918613059737254,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[20]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[20]",
+            "params": {
+                "t": 20
+            },
+            "param": "20",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.35083753999788314,
+                "max": 0.3789259290206246,
+                "mean": 0.36247734767190803,
+                "stddev": 0.014648639106211262,
+                "rounds": 3,
+                "median": 0.3576685739972163,
+                "iqr": 0.0210662917670561,
+                "q1": 0.35254529849771643,
+                "q3": 0.37361159026477253,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.35083753999788314,
+                "hd15iqr": 0.3789259290206246,
+                "ops": 2.7587930843754074,
+                "total": 1.087432043015724,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[21]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[21]",
+            "params": {
+                "t": 21
+            },
+            "param": "21",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.3891928169759922,
+                "max": 0.4536816069739871,
+                "mean": 0.41516079598416883,
+                "stddev": 0.03402765348831541,
+                "rounds": 3,
+                "median": 0.4026079640025273,
+                "iqr": 0.048366592498496175,
+                "q1": 0.39254660373262595,
+                "q3": 0.44091319623112213,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.3891928169759922,
+                "hd15iqr": 0.4536816069739871,
+                "ops": 2.4087052767818005,
+                "total": 1.2454823879525065,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[22]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[22]",
+            "params": {
+                "t": 22
+            },
+            "param": "22",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.37669759200070985,
+                "max": 0.4030250210198574,
+                "mean": 0.39391410767954466,
+                "stddev": 0.014918410493154205,
+                "rounds": 3,
+                "median": 0.4020197100180667,
+                "iqr": 0.019745571764360648,
+                "q1": 0.38302812150504906,
+                "q3": 0.4027736932694097,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.37669759200070985,
+                "hd15iqr": 0.4030250210198574,
+                "ops": 2.538624488193035,
+                "total": 1.181742323038634,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[23]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[23]",
+            "params": {
+                "t": 23
+            },
+            "param": "23",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.360300989006646,
+                "max": 0.3957195600087289,
+                "mean": 0.3785890170062582,
+                "stddev": 0.017737632919765607,
+                "rounds": 3,
+                "median": 0.37974650200339966,
+                "iqr": 0.026563928251562174,
+                "q1": 0.3651623672558344,
+                "q3": 0.39172629550739657,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.360300989006646,
+                "hd15iqr": 0.3957195600087289,
+                "ops": 2.641386715091816,
+                "total": 1.1357670510187745,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[24]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[24]",
+            "params": {
+                "t": 24
+            },
+            "param": "24",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.390517327003181,
+                "max": 0.41974958300124854,
+                "mean": 0.40458958766733605,
+                "stddev": 0.014646452564289529,
+                "rounds": 3,
+                "median": 0.4035018529975787,
+                "iqr": 0.02192419199855067,
+                "q1": 0.3937634585017804,
+                "q3": 0.4156876505003311,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.390517327003181,
+                "hd15iqr": 0.41974958300124854,
+                "ops": 2.4716404734128394,
+                "total": 1.2137687630020082,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[25]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[25]",
+            "params": {
+                "t": 25
+            },
+            "param": "25",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.400619355001254,
+                "max": 0.4959202269965317,
+                "mean": 0.4376890303392429,
+                "stddev": 0.05105312467592425,
+                "rounds": 3,
+                "median": 0.41652750901994295,
+                "iqr": 0.07147565399645828,
+                "q1": 0.40459639350592624,
+                "q3": 0.4760720475023845,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.400619355001254,
+                "hd15iqr": 0.4959202269965317,
+                "ops": 2.2847271251576093,
+                "total": 1.3130670910177287,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[26]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[26]",
+            "params": {
+                "t": 26
+            },
+            "param": "26",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.42361535897362046,
+                "max": 0.4396119060111232,
+                "mean": 0.43259338865755126,
+                "stddev": 0.008176316145452105,
+                "rounds": 3,
+                "median": 0.4345529009879101,
+                "iqr": 0.011997410278127063,
+                "q1": 0.42634974447719287,
+                "q3": 0.43834715475531993,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.42361535897362046,
+                "hd15iqr": 0.4396119060111232,
+                "ops": 2.3116395816941577,
+                "total": 1.2977801659726538,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[27]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[27]",
+            "params": {
+                "t": 27
+            },
+            "param": "27",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.4344665460230317,
+                "max": 0.4703431520028971,
+                "mean": 0.4474231393445128,
+                "stddev": 0.019905652660007444,
+                "rounds": 3,
+                "median": 0.4374597200076096,
+                "iqr": 0.026907454484899063,
+                "q1": 0.43521483951917617,
+                "q3": 0.46212229400407523,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.4344665460230317,
+                "hd15iqr": 0.4703431520028971,
+                "ops": 2.2350207489604306,
+                "total": 1.3422694180335384,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[28]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[28]",
+            "params": {
+                "t": 28
+            },
+            "param": "28",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.4411932179937139,
+                "max": 0.45110656702308916,
+                "mean": 0.44772244334065664,
+                "stddev": 0.0056557378479410265,
+                "rounds": 3,
+                "median": 0.4508675450051669,
+                "iqr": 0.00743501177203143,
+                "q1": 0.44361179974657716,
+                "q3": 0.4510468115186086,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.4411932179937139,
+                "hd15iqr": 0.45110656702308916,
+                "ops": 2.2335266298882726,
+                "total": 1.34316733002197,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[29]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[29]",
+            "params": {
+                "t": 29
+            },
+            "param": "29",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.4575376989960205,
+                "max": 0.479393126006471,
+                "mean": 0.4659048573327406,
+                "stddev": 0.011793398609610276,
+                "rounds": 3,
+                "median": 0.4607837469957303,
+                "iqr": 0.016391570257837884,
+                "q1": 0.45834921099594794,
+                "q3": 0.4747407812537858,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.4575376989960205,
+                "hd15iqr": 0.479393126006471,
+                "ops": 2.146360966753816,
+                "total": 1.3977145719982218,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[30]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[30]",
+            "params": {
+                "t": 30
+            },
+            "param": "30",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.4648851529927924,
+                "max": 0.49717518500983715,
+                "mean": 0.47752725366929855,
+                "stddev": 0.017247399496308605,
+                "rounds": 3,
+                "median": 0.4705214230052661,
+                "iqr": 0.024217524012783542,
+                "q1": 0.46629422049591085,
+                "q3": 0.4905117445086944,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.4648851529927924,
+                "hd15iqr": 0.49717518500983715,
+                "ops": 2.094121314157556,
+                "total": 1.4325817610078957,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[31]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[31]",
+            "params": {
+                "t": 31
+            },
+            "param": "31",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.5138211960147601,
+                "max": 0.5480192409886513,
+                "mean": 0.5330349653377198,
+                "stddev": 0.017486938913096443,
+                "rounds": 3,
+                "median": 0.537264459009748,
+                "iqr": 0.02564853373041842,
+                "q1": 0.519682011763507,
+                "q3": 0.5453305454939255,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.5138211960147601,
+                "hd15iqr": 0.5480192409886513,
+                "ops": 1.8760495371376267,
+                "total": 1.5991048960131593,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[32]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[32]",
+            "params": {
+                "t": 32
+            },
+            "param": "32",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.5614007670083083,
+                "max": 0.5758748489897698,
+                "mean": 0.5692639026674442,
+                "stddev": 0.007317837515477716,
+                "rounds": 3,
+                "median": 0.5705160920042545,
+                "iqr": 0.010855561486096121,
+                "q1": 0.5636795982572949,
+                "q3": 0.574535159743391,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.5614007670083083,
+                "hd15iqr": 0.5758748489897698,
+                "ops": 1.7566545064849926,
+                "total": 1.7077917080023326,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[33]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[33]",
+            "params": {
+                "t": 33
+            },
+            "param": "33",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.5494279279955663,
+                "max": 0.5879149950051215,
+                "mean": 0.5738078240052952,
+                "stddev": 0.021200477378972103,
+                "rounds": 3,
+                "median": 0.5840805490151979,
+                "iqr": 0.028865300257166382,
+                "q1": 0.5580910832504742,
+                "q3": 0.5869563835076406,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.5494279279955663,
+                "hd15iqr": 0.5879149950051215,
+                "ops": 1.7427437517665703,
+                "total": 1.7214234720158856,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[34]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[34]",
+            "params": {
+                "t": 34
+            },
+            "param": "34",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.6584552689746488,
+                "max": 0.6952020429889672,
+                "mean": 0.6732385769913284,
+                "stddev": 0.01939709647314503,
+                "rounds": 3,
+                "median": 0.6660584190103691,
+                "iqr": 0.02756008051073877,
+                "q1": 0.6603560564835789,
+                "q3": 0.6879161369943176,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.6584552689746488,
+                "hd15iqr": 0.6952020429889672,
+                "ops": 1.4853575451201164,
+                "total": 2.019715730973985,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[35]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[35]",
+            "params": {
+                "t": 35
+            },
+            "param": "35",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.622377834020881,
+                "max": 0.660021235991735,
+                "mean": 0.6388179596688133,
+                "stddev": 0.019268423164579752,
+                "rounds": 3,
+                "median": 0.6340548089938238,
+                "iqr": 0.028232551478140522,
+                "q1": 0.6252970777641167,
+                "q3": 0.6535296292422572,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.622377834020881,
+                "hd15iqr": 0.660021235991735,
+                "ops": 1.5653911804834617,
+                "total": 1.9164538790064398,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[36]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[36]",
+            "params": {
+                "t": 36
+            },
+            "param": "36",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.7140311730036046,
+                "max": 0.7449125080020167,
+                "mean": 0.7301163333371127,
+                "stddev": 0.015480966567415523,
+                "rounds": 3,
+                "median": 0.7314053190057166,
+                "iqr": 0.023161001248809043,
+                "q1": 0.7183747095041326,
+                "q3": 0.7415357107529417,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.7140311730036046,
+                "hd15iqr": 0.7449125080020167,
+                "ops": 1.3696447461041465,
+                "total": 2.190349000011338,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[37]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[37]",
+            "params": {
+                "t": 37
+            },
+            "param": "37",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.6829301300167572,
+                "max": 0.727434489002917,
+                "mean": 0.7022894876718055,
+                "stddev": 0.022809312719852422,
+                "rounds": 3,
+                "median": 0.6965038439957425,
+                "iqr": 0.03337826923961984,
+                "q1": 0.6863235585115035,
+                "q3": 0.7197018277511233,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.6829301300167572,
+                "hd15iqr": 0.727434489002917,
+                "ops": 1.4239142370123596,
+                "total": 2.1068684630154166,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[38]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[38]",
+            "params": {
+                "t": 38
+            },
+            "param": "38",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.7115817909943871,
+                "max": 0.7986608589999378,
+                "mean": 0.7441980310056048,
+                "stddev": 0.04747258236136755,
+                "rounds": 3,
+                "median": 0.7223514430224895,
+                "iqr": 0.06530930100416299,
+                "q1": 0.7142742040014127,
+                "q3": 0.7795835050055757,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.7115817909943871,
+                "hd15iqr": 0.7986608589999378,
+                "ops": 1.3437283603784067,
+                "total": 2.2325940930168144,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[39]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[39]",
+            "params": {
+                "t": 39
+            },
+            "param": "39",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.7099102670035791,
+                "max": 0.7617969359853305,
+                "mean": 0.7390338676632382,
+                "stddev": 0.026521668183174047,
+                "rounds": 3,
+                "median": 0.745394400000805,
+                "iqr": 0.03891500173631357,
+                "q1": 0.7187813002528856,
+                "q3": 0.7576963019891991,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.7099102670035791,
+                "hd15iqr": 0.7617969359853305,
+                "ops": 1.3531179608343449,
+                "total": 2.2171016029897146,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[40]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[40]",
+            "params": {
+                "t": 40
+            },
+            "param": "40",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.6853593839914538,
+                "max": 0.7056948370009195,
+                "mean": 0.6945489533342576,
+                "stddev": 0.010307911358531666,
+                "rounds": 3,
+                "median": 0.6925926390103996,
+                "iqr": 0.015251589757099282,
+                "q1": 0.6871676977461902,
+                "q3": 0.7024192875032895,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.6853593839914538,
+                "hd15iqr": 0.7056948370009195,
+                "ops": 1.439783322974416,
+                "total": 2.083646860002773,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[41]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[41]",
+            "params": {
+                "t": 41
+            },
+            "param": "41",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.8028800300089642,
+                "max": 0.9284828070085496,
+                "mean": 0.868345996675392,
+                "stddev": 0.06297074184031991,
+                "rounds": 3,
+                "median": 0.8736751530086622,
+                "iqr": 0.094202082749689,
+                "q1": 0.8205788107588887,
+                "q3": 0.9147808935085777,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.8028800300089642,
+                "hd15iqr": 0.9284828070085496,
+                "ops": 1.1516146833504932,
+                "total": 2.605037990026176,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_verify[42]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_verify[42]",
+            "params": {
+                "t": 42
+            },
+            "param": "42",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.7728592619823758,
+                "max": 0.8462009570212103,
+                "mean": 0.8146974729994932,
+                "stddev": 0.037747264726658646,
+                "rounds": 3,
+                "median": 0.8250321999948937,
+                "iqr": 0.05500627127912594,
+                "q1": 0.7859024964855053,
+                "q3": 0.8409087677646312,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.7728592619823758,
+                "hd15iqr": 0.8462009570212103,
+                "ops": 1.2274494927770838,
+                "total": 2.44409241899848,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[1]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[1]",
+            "params": {
+                "t": 1
+            },
+            "param": "1",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.04531963198678568,
+                "max": 0.050299374997848645,
+                "mean": 0.04721080433389741,
+                "stddev": 0.0016775265754175785,
+                "rounds": 18,
+                "median": 0.046877108004991896,
+                "iqr": 0.002923612017184496,
+                "q1": 0.045655080990400165,
+                "q3": 0.04857869300758466,
+                "iqr_outliers": 0,
+                "stddev_outliers": 7,
+                "outliers": "7;0",
+                "ld15iqr": 0.04531963198678568,
+                "hd15iqr": 0.050299374997848645,
+                "ops": 21.181592097595313,
+                "total": 0.8497944780101534,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[2]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[2]",
+            "params": {
+                "t": 2
+            },
+            "param": "2",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.0776229499897454,
+                "max": 0.08125722399563529,
+                "mean": 0.07894856472425586,
+                "stddev": 0.0013041316687193213,
+                "rounds": 11,
+                "median": 0.07833136798581108,
+                "iqr": 0.002264884242322296,
+                "q1": 0.07784541299770353,
+                "q3": 0.08011029724002583,
+                "iqr_outliers": 0,
+                "stddev_outliers": 4,
+                "outliers": "4;0",
+                "ld15iqr": 0.0776229499897454,
+                "hd15iqr": 0.08125722399563529,
+                "ops": 12.666474729372297,
+                "total": 0.8684342119668145,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[3]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[3]",
+            "params": {
+                "t": 3
+            },
+            "param": "3",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.14189164998242632,
+                "max": 0.14983787102391943,
+                "mean": 0.1447667100049633,
+                "stddev": 0.003062264036671948,
+                "rounds": 6,
+                "median": 0.1440426470071543,
+                "iqr": 0.0048109049967024475,
+                "q1": 0.14198727000621147,
+                "q3": 0.14679817500291392,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.14189164998242632,
+                "hd15iqr": 0.14983787102391943,
+                "ops": 6.9076654430132125,
+                "total": 0.8686002600297797,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[4]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[4]",
+            "params": {
+                "t": 4
+            },
+            "param": "4",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.21629836299689487,
+                "max": 0.2347726369916927,
+                "mean": 0.2272505760047352,
+                "stddev": 0.007818453140819576,
+                "rounds": 4,
+                "median": 0.2289656520151766,
+                "iqr": 0.009933299996191636,
+                "q1": 0.22228392600663938,
+                "q3": 0.232217226002831,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.21629836299689487,
+                "hd15iqr": 0.2347726369916927,
+                "ops": 4.400428890350373,
+                "total": 0.9090023040189408,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[5]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[5]",
+            "params": {
+                "t": 5
+            },
+            "param": "5",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.2770661050162744,
+                "max": 0.2935268049768638,
+                "mean": 0.28383726700364303,
+                "stddev": 0.008609666055906922,
+                "rounds": 3,
+                "median": 0.2809188910177909,
+                "iqr": 0.012345524970442057,
+                "q1": 0.2780293015166535,
+                "q3": 0.29037482648709556,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.2770661050162744,
+                "hd15iqr": 0.2935268049768638,
+                "ops": 3.523145535315365,
+                "total": 0.851511801010929,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[6]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[6]",
+            "params": {
+                "t": 6
+            },
+            "param": "6",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.37320984300458804,
+                "max": 0.3808291180175729,
+                "mean": 0.3766711116671407,
+                "stddev": 0.0038571259358695705,
+                "rounds": 3,
+                "median": 0.37597437397926114,
+                "iqr": 0.005714456259738654,
+                "q1": 0.3739009757482563,
+                "q3": 0.37961543200799497,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.37320984300458804,
+                "hd15iqr": 0.3808291180175729,
+                "ops": 2.6548359272204736,
+                "total": 1.130013335001422,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[7]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[7]",
+            "params": {
+                "t": 7
+            },
+            "param": "7",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.5446518560056575,
+                "max": 0.6094734589860309,
+                "mean": 0.5771864729952844,
+                "stddev": 0.03241151098097702,
+                "rounds": 3,
+                "median": 0.5774341039941646,
+                "iqr": 0.04861620223528007,
+                "q1": 0.5528474180027843,
+                "q3": 0.6014636202380643,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.5446518560056575,
+                "hd15iqr": 0.6094734589860309,
+                "ops": 1.7325423356000411,
+                "total": 1.731559418985853,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[8]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[8]",
+            "params": {
+                "t": 8
+            },
+            "param": "8",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.6594877810275648,
+                "max": 0.6918062399781775,
+                "mean": 0.6718760136670122,
+                "stddev": 0.017429341600983736,
+                "rounds": 3,
+                "median": 0.6643340199952945,
+                "iqr": 0.02423884421295952,
+                "q1": 0.6606993407694972,
+                "q3": 0.6849381849824567,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.6594877810275648,
+                "hd15iqr": 0.6918062399781775,
+                "ops": 1.4883698474992872,
+                "total": 2.0156280410010368,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[9]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[9]",
+            "params": {
+                "t": 9
+            },
+            "param": "9",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.8009476420120336,
+                "max": 0.8173824079858605,
+                "mean": 0.8072456303343643,
+                "stddev": 0.008864401321516365,
+                "rounds": 3,
+                "median": 0.8034068410051987,
+                "iqr": 0.012326074480370153,
+                "q1": 0.8015624417603249,
+                "q3": 0.813888516240695,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.8009476420120336,
+                "hd15iqr": 0.8173824079858605,
+                "ops": 1.2387803196727074,
+                "total": 2.4217368910030928,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[10]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[10]",
+            "params": {
+                "t": 10
+            },
+            "param": "10",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.9779241750075016,
+                "max": 0.9998264079913497,
+                "mean": 0.9916525399991466,
+                "stddev": 0.01196103173255961,
+                "rounds": 3,
+                "median": 0.9972070369985886,
+                "iqr": 0.01642667473788606,
+                "q1": 0.9827448905052734,
+                "q3": 0.9991715652431594,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.9779241750075016,
+                "hd15iqr": 0.9998264079913497,
+                "ops": 1.008417726637256,
+                "total": 2.97495761999744,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[11]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[11]",
+            "params": {
+                "t": 11
+            },
+            "param": "11",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 1.1367230550094973,
+                "max": 1.2203907070215791,
+                "mean": 1.1710003533419997,
+                "stddev": 0.043833461302372215,
+                "rounds": 3,
+                "median": 1.1558872979949228,
+                "iqr": 0.06275073900906136,
+                "q1": 1.1415141157558537,
+                "q3": 1.204264854764915,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 1.1367230550094973,
+                "hd15iqr": 1.2203907070215791,
+                "ops": 0.8539707073068169,
+                "total": 3.5130010600259993,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[12]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[12]",
+            "params": {
+                "t": 12
+            },
+            "param": "12",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 1.3488904599798843,
+                "max": 1.4477536359918304,
+                "mean": 1.3908820663248964,
+                "stddev": 0.05108367522152805,
+                "rounds": 3,
+                "median": 1.3760021030029748,
+                "iqr": 0.07414738200895954,
+                "q1": 1.355668370735657,
+                "q3": 1.4298157527446165,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 1.3488904599798843,
+                "hd15iqr": 1.4477536359918304,
+                "ops": 0.7189682175155817,
+                "total": 4.1726461989746895,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[13]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[13]",
+            "params": {
+                "t": 13
+            },
+            "param": "13",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 1.5105210389883723,
+                "max": 1.5968990399851464,
+                "mean": 1.5439884403313044,
+                "stddev": 0.04635534742041849,
+                "rounds": 3,
+                "median": 1.5245452420203947,
+                "iqr": 0.06478350074758055,
+                "q1": 1.514027089746378,
+                "q3": 1.5788105904939584,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 1.5105210389883723,
+                "hd15iqr": 1.5968990399851464,
+                "ops": 0.64767324280318,
+                "total": 4.631965320993913,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[14]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[14]",
+            "params": {
+                "t": 14
+            },
+            "param": "14",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 1.8335710069804918,
+                "max": 2.0195246530056465,
+                "mean": 1.9052564133307897,
+                "stddev": 0.10002331172268053,
+                "rounds": 3,
+                "median": 1.8626735800062306,
+                "iqr": 0.13946523451886605,
+                "q1": 1.8408466502369265,
+                "q3": 1.9803118847557926,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 1.8335710069804918,
+                "hd15iqr": 2.0195246530056465,
+                "ops": 0.5248637364520344,
+                "total": 5.715769239992369,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[15]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[15]",
+            "params": {
+                "t": 15
+            },
+            "param": "15",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 2.116233512002509,
+                "max": 2.238386745011667,
+                "mean": 2.184475928011428,
+                "stddev": 0.06232494790416268,
+                "rounds": 3,
+                "median": 2.198807527020108,
+                "iqr": 0.09161492475686828,
+                "q1": 2.136877015756909,
+                "q3": 2.228491940513777,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 2.116233512002509,
+                "hd15iqr": 2.238386745011667,
+                "ops": 0.4577757013373546,
+                "total": 6.553427784034284,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[16]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[16]",
+            "params": {
+                "t": 16
+            },
+            "param": "16",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 2.5036033659998793,
+                "max": 2.5935620370146353,
+                "mean": 2.536542730338018,
+                "stddev": 0.04957845640954981,
+                "rounds": 3,
+                "median": 2.5124627879995387,
+                "iqr": 0.06746900326106697,
+                "q1": 2.505818221499794,
+                "q3": 2.573287224760861,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 2.5036033659998793,
+                "hd15iqr": 2.5935620370146353,
+                "ops": 0.39423739566442895,
+                "total": 7.609628191014053,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[17]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[17]",
+            "params": {
+                "t": 17
+            },
+            "param": "17",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 2.7582647670060396,
+                "max": 3.227503763977438,
+                "mean": 2.972347091990135,
+                "stddev": 0.23730072809830569,
+                "rounds": 3,
+                "median": 2.931272744986927,
+                "iqr": 0.35192924772854894,
+                "q1": 2.8015167615012615,
+                "q3": 3.1534460092298104,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 2.7582647670060396,
+                "hd15iqr": 3.227503763977438,
+                "ops": 0.3364344637592274,
+                "total": 8.917041275970405,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[18]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[18]",
+            "params": {
+                "t": 18
+            },
+            "param": "18",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 3.2338465620123316,
+                "max": 3.3459263979748357,
+                "mean": 3.2772705313303354,
+                "stddev": 0.06014947123098103,
+                "rounds": 3,
+                "median": 3.2520386340038385,
+                "iqr": 0.08405987697187811,
+                "q1": 3.2383945800102083,
+                "q3": 3.3224544569820864,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 3.2338465620123316,
+                "hd15iqr": 3.3459263979748357,
+                "ops": 0.3051319658966549,
+                "total": 9.831811593991006,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[19]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[19]",
+            "params": {
+                "t": 19
+            },
+            "param": "19",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 3.405825633002678,
+                "max": 3.705863640992902,
+                "mean": 3.546178731659893,
+                "stddev": 0.15095029227427498,
+                "rounds": 3,
+                "median": 3.5268469209840987,
+                "iqr": 0.22502850599266822,
+                "q1": 3.436080954998033,
+                "q3": 3.6611094609907013,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 3.405825633002678,
+                "hd15iqr": 3.705863640992902,
+                "ops": 0.28199368268500125,
+                "total": 10.638536194979679,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[20]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[20]",
+            "params": {
+                "t": 20
+            },
+            "param": "20",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 3.7627838180051185,
+                "max": 4.007086313999025,
+                "mean": 3.9182345976684396,
+                "stddev": 0.13508332174925045,
+                "rounds": 3,
+                "median": 3.9848336610011756,
+                "iqr": 0.18322687199542997,
+                "q1": 3.818296278754133,
+                "q3": 4.001523150749563,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 3.7627838180051185,
+                "hd15iqr": 4.007086313999025,
+                "ops": 0.2552169797579384,
+                "total": 11.75470379300532,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[21]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[21]",
+            "params": {
+                "t": 21
+            },
+            "param": "21",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 4.231202180992113,
+                "max": 4.508039529988309,
+                "mean": 4.375572929993116,
+                "stddev": 0.13880205698214562,
+                "rounds": 3,
+                "median": 4.387477078998927,
+                "iqr": 0.20762801174714696,
+                "q1": 4.270270905493817,
+                "q3": 4.477898917240964,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 4.231202180992113,
+                "hd15iqr": 4.508039529988309,
+                "ops": 0.22854149982173264,
+                "total": 13.12671878997935,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[22]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[22]",
+            "params": {
+                "t": 22
+            },
+            "param": "22",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 4.642584661021829,
+                "max": 4.826660499005811,
+                "mean": 4.713370633680218,
+                "stddev": 0.09912574943613402,
+                "rounds": 3,
+                "median": 4.670866741013015,
+                "iqr": 0.13805687848798698,
+                "q1": 4.649655181019625,
+                "q3": 4.787712059507612,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 4.642584661021829,
+                "hd15iqr": 4.826660499005811,
+                "ops": 0.21216239454082483,
+                "total": 14.140111901040655,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[23]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[23]",
+            "params": {
+                "t": 23
+            },
+            "param": "23",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 4.781739294005092,
+                "max": 4.926906153006712,
+                "mean": 4.873003504336036,
+                "stddev": 0.07946866650051122,
+                "rounds": 3,
+                "median": 4.910365065996302,
+                "iqr": 0.1088751442512148,
+                "q1": 4.813895737002895,
+                "q3": 4.9227708812541096,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 4.781739294005092,
+                "hd15iqr": 4.926906153006712,
+                "ops": 0.20521224725370962,
+                "total": 14.619010513008106,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[24]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[24]",
+            "params": {
+                "t": 24
+            },
+            "param": "24",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 5.630576235998888,
+                "max": 5.871044874016661,
+                "mean": 5.768102467011583,
+                "stddev": 0.12390852323296052,
+                "rounds": 3,
+                "median": 5.802686291019199,
+                "iqr": 0.18035147851333022,
+                "q1": 5.6736037497539655,
+                "q3": 5.853955228267296,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 5.630576235998888,
+                "hd15iqr": 5.871044874016661,
+                "ops": 0.17336723917772107,
+                "total": 17.304307401034748,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[25]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[25]",
+            "params": {
+                "t": 25
+            },
+            "param": "25",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 6.32580935198348,
+                "max": 7.151291698974092,
+                "mean": 6.7099767623197595,
+                "stddev": 0.4156977942225414,
+                "rounds": 3,
+                "median": 6.652829236001708,
+                "iqr": 0.6191117602429586,
+                "q1": 6.407564322988037,
+                "q3": 7.026676083230996,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 6.32580935198348,
+                "hd15iqr": 7.151291698974092,
+                "ops": 0.14903181269055274,
+                "total": 20.12993028695928,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[26]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[26]",
+            "params": {
+                "t": 26
+            },
+            "param": "26",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 7.099662044027355,
+                "max": 7.748137608985417,
+                "mean": 7.462605820997851,
+                "stddev": 0.3310960610089457,
+                "rounds": 3,
+                "median": 7.540017809980782,
+                "iqr": 0.4863566737185465,
+                "q1": 7.209750985515711,
+                "q3": 7.696107659234258,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 7.099662044027355,
+                "hd15iqr": 7.748137608985417,
+                "ops": 0.13400144989385043,
+                "total": 22.387817462993553,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[27]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[27]",
+            "params": {
+                "t": 27
+            },
+            "param": "27",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 7.137579744012328,
+                "max": 7.231314980017487,
+                "mean": 7.1711210886812,
+                "stddev": 0.052243107680629224,
+                "rounds": 3,
+                "median": 7.144468542013783,
+                "iqr": 0.07030142700386932,
+                "q1": 7.139301943512692,
+                "q3": 7.209603370516561,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 7.137579744012328,
+                "hd15iqr": 7.231314980017487,
+                "ops": 0.1394482100683513,
+                "total": 21.513363266043598,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[28]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[28]",
+            "params": {
+                "t": 28
+            },
+            "param": "28",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 7.583417779009324,
+                "max": 7.766633858002024,
+                "mean": 7.697276505001355,
+                "stddev": 0.09938466707169735,
+                "rounds": 3,
+                "median": 7.7417778779927175,
+                "iqr": 0.13741205924452515,
+                "q1": 7.623007803755172,
+                "q3": 7.760419862999697,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 7.583417779009324,
+                "hd15iqr": 7.766633858002024,
+                "ops": 0.12991608127241416,
+                "total": 23.091829515004065,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[29]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[29]",
+            "params": {
+                "t": 29
+            },
+            "param": "29",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 7.738437874009833,
+                "max": 7.80133221601136,
+                "mean": 7.770604126339701,
+                "stddev": 0.03147182546063823,
+                "rounds": 3,
+                "median": 7.772042288997909,
+                "iqr": 0.04717075650114566,
+                "q1": 7.746838977756852,
+                "q3": 7.7940097342579975,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 7.738437874009833,
+                "hd15iqr": 7.80133221601136,
+                "ops": 0.1286901228966665,
+                "total": 23.311812379019102,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[30]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[30]",
+            "params": {
+                "t": 30
+            },
+            "param": "30",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 8.75383406097535,
+                "max": 8.883746036997763,
+                "mean": 8.803999307652703,
+                "stddev": 0.06982534257794207,
+                "rounds": 3,
+                "median": 8.774417824984994,
+                "iqr": 0.09743398201680975,
+                "q1": 8.758980001977761,
+                "q3": 8.856413983994571,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 8.75383406097535,
+                "hd15iqr": 8.883746036997763,
+                "ops": 0.11358474314403566,
+                "total": 26.411997922958108,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[31]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[31]",
+            "params": {
+                "t": 31
+            },
+            "param": "31",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 9.627143177000107,
+                "max": 9.779180520999944,
+                "mean": 9.698273991331613,
+                "stddev": 0.07648863935507763,
+                "rounds": 3,
+                "median": 9.688498275994789,
+                "iqr": 0.11402800799987745,
+                "q1": 9.642481951748778,
+                "q3": 9.756509959748655,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 9.627143177000107,
+                "hd15iqr": 9.779180520999944,
+                "ops": 0.10311113100060972,
+                "total": 29.09482197399484,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[32]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[32]",
+            "params": {
+                "t": 32
+            },
+            "param": "32",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 10.477477791020647,
+                "max": 10.656559625989757,
+                "mean": 10.558751313665804,
+                "stddev": 0.09067869295632502,
+                "rounds": 3,
+                "median": 10.542216523987008,
+                "iqr": 0.1343113762268331,
+                "q1": 10.493662474262237,
+                "q3": 10.62797385048907,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 10.477477791020647,
+                "hd15iqr": 10.656559625989757,
+                "ops": 0.09470816863597656,
+                "total": 31.676253940997412,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[33]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[33]",
+            "params": {
+                "t": 33
+            },
+            "param": "33",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 10.54783298302209,
+                "max": 11.114181754994206,
+                "mean": 10.791417674675662,
+                "stddev": 0.2913584812058852,
+                "rounds": 3,
+                "median": 10.712238286010688,
+                "iqr": 0.42476157897908706,
+                "q1": 10.58893430876924,
+                "q3": 11.013695887748327,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 10.54783298302209,
+                "hd15iqr": 11.114181754994206,
+                "ops": 0.09266623071653607,
+                "total": 32.374253024026984,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[34]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[34]",
+            "params": {
+                "t": 34
+            },
+            "param": "34",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 11.873194860003423,
+                "max": 15.08382115198765,
+                "mean": 13.409154120658059,
+                "stddev": 1.6098012861621487,
+                "rounds": 3,
+                "median": 13.270446349983104,
+                "iqr": 2.40796971898817,
+                "q1": 12.222507732498343,
+                "q3": 14.630477451486513,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 11.873194860003423,
+                "hd15iqr": 15.08382115198765,
+                "ops": 0.07457591962936769,
+                "total": 40.227462361974176,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[35]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[35]",
+            "params": {
+                "t": 35
+            },
+            "param": "35",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 13.373275841004215,
+                "max": 14.055901550018461,
+                "mean": 13.645178821675168,
+                "stddev": 0.36186690427512075,
+                "rounds": 3,
+                "median": 13.50635907400283,
+                "iqr": 0.5119692817606847,
+                "q1": 13.406546649253869,
+                "q3": 13.918515931014554,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 13.373275841004215,
+                "hd15iqr": 14.055901550018461,
+                "ops": 0.0732859578513925,
+                "total": 40.93553646502551,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[36]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[36]",
+            "params": {
+                "t": 36
+            },
+            "param": "36",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 13.407453779014759,
+                "max": 13.68267831200501,
+                "mean": 13.588655957340961,
+                "stddev": 0.15696298012668036,
+                "rounds": 3,
+                "median": 13.675835781003116,
+                "iqr": 0.20641839974268805,
+                "q1": 13.474549279511848,
+                "q3": 13.680967679254536,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 13.407453779014759,
+                "hd15iqr": 13.68267831200501,
+                "ops": 0.07359079537662243,
+                "total": 40.765967872022884,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[37]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[37]",
+            "params": {
+                "t": 37
+            },
+            "param": "37",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 13.232923540985212,
+                "max": 13.648311800992815,
+                "mean": 13.426217853993876,
+                "stddev": 0.2091863184496452,
+                "rounds": 3,
+                "median": 13.397418220003601,
+                "iqr": 0.3115411950057023,
+                "q1": 13.274047210739809,
+                "q3": 13.585588405745511,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 13.232923540985212,
+                "hd15iqr": 13.648311800992815,
+                "ops": 0.0744811391320104,
+                "total": 40.27865356198163,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[38]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[38]",
+            "params": {
+                "t": 38
+            },
+            "param": "38",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 15.454403059004107,
+                "max": 16.224303093011258,
+                "mean": 15.807120915676933,
+                "stddev": 0.388977187081472,
+                "rounds": 3,
+                "median": 15.742656595015433,
+                "iqr": 0.577425025505363,
+                "q1": 15.526466443006939,
+                "q3": 16.103891468512302,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 15.454403059004107,
+                "hd15iqr": 16.224303093011258,
+                "ops": 0.06326262735222302,
+                "total": 47.4213627470308,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[39]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[39]",
+            "params": {
+                "t": 39
+            },
+            "param": "39",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 14.90993859700393,
+                "max": 15.486175533995265,
+                "mean": 15.263266312666625,
+                "stddev": 0.3094656517879826,
+                "rounds": 3,
+                "median": 15.393684807000682,
+                "iqr": 0.43217770274350187,
+                "q1": 15.030875149503117,
+                "q3": 15.46305285224662,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 14.90993859700393,
+                "hd15iqr": 15.486175533995265,
+                "ops": 0.0655167759976856,
+                "total": 45.789798937999876,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[40]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[40]",
+            "params": {
+                "t": 40
+            },
+            "param": "40",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 15.627445880003506,
+                "max": 15.929691284982255,
+                "mean": 15.767572109665101,
+                "stddev": 0.15231821444478727,
+                "rounds": 3,
+                "median": 15.745579164009541,
+                "iqr": 0.2266840537340613,
+                "q1": 15.656979201005015,
+                "q3": 15.883663254739076,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 15.627445880003506,
+                "hd15iqr": 15.929691284982255,
+                "ops": 0.06342130500782849,
+                "total": 47.3027163289953,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[41]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[41]",
+            "params": {
+                "t": 41
+            },
+            "param": "41",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 17.842363098985516,
+                "max": 18.09725955000613,
+                "mean": 18.00294330298978,
+                "stddev": 0.1397720794096541,
+                "rounds": 3,
+                "median": 18.069207259977702,
+                "iqr": 0.19117233826545998,
+                "q1": 17.899074139233562,
+                "q3": 18.090246477499022,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 17.842363098985516,
+                "hd15iqr": 18.09725955000613,
+                "ops": 0.05554647277225653,
+                "total": 54.008829908969346,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_creation[42]",
+            "fullname": "benchmark/test_benchmark_poly_commit_log.py::test_benchmark_batch_creation[42]",
+            "params": {
+                "t": 42
+            },
+            "param": "42",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 3,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 17.944861758995103,
+                "max": 18.374819690012373,
+                "mean": 18.18149759899825,
+                "stddev": 0.2182269833218979,
+                "rounds": 3,
+                "median": 18.22481134798727,
+                "iqr": 0.32246844826295273,
+                "q1": 18.014849156243145,
+                "q3": 18.337317604506097,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 17.944861758995103,
+                "hd15iqr": 18.374819690012373,
+                "ops": 0.05500096978012951,
+                "total": 54.544492796994746,
+                "iterations": 1
+            }
+        }
+    ],
+    "datetime": "2026-04-28T03:43:54.937295",
+    "version": "4.0.0"
+}

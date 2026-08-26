@@ -1,0 +1,4 @@
+﻿protocol,variant,n,reconstruction_threshold,batch_size,duration_seconds,successful_operations,attempted_operations,throughput_ops_per_second,attempted_ops_per_second,availability_ratio,latency_p50_ms,latency_p95_ms,network_latency_ms,network_jitter_ms,control_latency_ms,operation_timeout_seconds,slot_seconds,seed,fallback_operations,refresh_count,refresh_seconds_total,refresh_seconds_max,refresh_logical_bytes,repetition
+dise,vanilla,4,2,10,5.007862547000002,156,156,31.151014736507292,31.151014736507292,1.0,25.342889999990348,34.71378300002925,10.0,5.0,10.0,2.0,2.0,1,0,0,0,0.0,0,0
+dise,groundhog,4,2,10,6.073212353999963,72,72,11.855340436528467,11.855340436528467,1.0,45.02021900003683,51.35277899995572,10.0,5.0,10.0,2.0,2.0,1,1,0,0,0.0,0,0
+dise,hbpopmole-full,4,2,10,7.039810390000014,63,63,8.949104664735136,8.949104664735136,1.0,24.69615199998998,30.22843799999464,10.0,5.0,10.0,2.0,2.0,1,2,0,0,0.0,0,0

@@ -1,0 +1,40 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "hbDPSS: Build experiment image",
+      "type": "shell",
+      "command": "docker compose build honeybadgermpc",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "hbDPSS: Smoke test Algorithms 1-4",
+      "type": "shell",
+      "command": "docker compose run --rm -e PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 honeybadgermpc python -m pytest -q tests/test_hbpolycommit_batch_bulletproof.py tests/test_paper_high_threshold_experiment.py",
+      "dependsOn": "hbDPSS: Build experiment image",
+      "problemMatcher": []
+    },
+    {
+      "label": "hbDPSS: One ACSS data point (n=4, B=10)",
+      "type": "shell",
+      "command": "docker compose run --rm honeybadgermpc python -m experiments.run_high_threshold --protocol acss --n 4 --batch-size 10 --output results/acss-smoke.csv",
+      "dependsOn": "hbDPSS: Build experiment image",
+      "problemMatcher": []
+    },
+    {
+      "label": "hbDPSS: One DPSS data point (n=4, B=10)",
+      "type": "shell",
+      "command": "docker compose run --rm honeybadgermpc python -m experiments.run_high_threshold --protocol dpss --n 4 --batch-size 10 --output results/dpss-smoke.csv",
+      "dependsOn": "hbDPSS: Build experiment image",
+      "problemMatcher": []
+    },
+    {
+      "label": "hbDPSS: Long Live high-threshold table (B=1000)",
+      "type": "shell",
+      "command": "docker compose run --rm honeybadgermpc python -m experiments.run_high_threshold --protocol all --n 4 10 19 --batch-size 1000 --repeat 3 --output results/high-threshold-table.csv",
+      "dependsOn": "hbDPSS: Build experiment image",
+      "problemMatcher": []
+    }
+  ]
+}

@@ -43,7 +43,11 @@ RUN ln -sf bash /bin/sh
 
 # Install apt dependencies
 # Put apt dependencies here that are needed by all build paths
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN echo "deb [trusted=yes] http://archive.debian.org/debian stretch main" > /etc/apt/sources.list && \
+    echo "Acquire::Check-Valid-Until false;" > /etc/apt/apt.conf.d/10no--check-valid-until
+
+
+RUN apt-get update && apt-get install -y --allow-unauthenticated --no-install-recommends \
     build-essential \
     curl \
     git \
@@ -67,12 +71,12 @@ RUN python -m virtualenv ${PYTHON_LIBRARY_PATH}
 RUN pip install \
     cffi \
     Cython \
-    gmpy2 \
+    "gmpy2<2.2.0" \
     psutil \
     pycrypto \
     pyzmq \
     matplotlib \
-    zfec 
+    "zfec<1.6.0" 
 
 # This is needed otherwise the build for the power sum solver will fail.
 # This is a known issue in the version of libflint-dev in apt.
@@ -162,6 +166,7 @@ COPY honeybadgermpc/ntl/ honeybadgermpc/ntl/
 COPY apps/asynchromix/solver/ apps/asynchromix/solver/
 RUN pip install -e .['tests,docs']
 
+
 # This is the target that can minimally run the unit tests.
 FROM pre-prod AS prod
 COPY . .
@@ -180,6 +185,17 @@ RUN git clone --recursive https://github.com/ethereum/solidity.git
 WORKDIR /solidity/
 RUN git checkout v0.4.24 # Old version necessary to work???
 RUN git submodule update --init --recursive
+
+RUN sed -i 's|http://archive.debian.org/debian|http://mirrors.aliyun.com/debian-archive/debian|g' /etc/apt/sources.list
+    
+RUN sed -i 's|http://archive.debian.org/debian-security|http://mirrors.aliyun.com/debian-archive/debian-security|g' /etc/apt/sources.list
+
+RUN echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/10no-check-valid-until
+    
+RUN echo 'Acquire::AllowInsecureRepositories "true";' > /etc/apt/apt.conf.d/10allow-insecure
+    
+RUN echo 'Acquire::Retries "5";' > /etc/apt/apt.conf.d/80-retries
+
 RUN ./scripts/install_deps.sh
 RUN mkdir build/
 WORKDIR /solidity/build/
@@ -194,7 +210,7 @@ RUN echo "alias cls=\"clear && printf '\e[3J'\"" >> ~/.bashrc
 RUN curl -sL https://deb.nodesource.com/setup_8.x | bash
 
 # If you're testing out apt dependencies, put them here
-RUN apt-get install -y --no-install-recommends \
+RUN apt-get install -y --allow-unauthenticated --no-install-recommends \
     nodejs \
     npm \
     tmux \

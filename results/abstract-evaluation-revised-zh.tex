@@ -1,0 +1,14 @@
+hbPopMole 的核心是一个新的异步完整秘密共享（ACSS）协议 hbPopMole-ACSS。
+在此基础上，我们进一步构造了异步动态主动秘密共享（ADPSS）协议 hbDPSS。
+二者均实现了：（1）高门限秘密共享与份额迁移，在容忍故障的同时提供更强的
+隐私保证；（2）渐近最优的准线性摊销网络带宽；以及（3）异步网络中的最优
+容错能力。
+
+不同于仅勾勒\textit{高门限}扩展的 OPDPSS 和 GoSSamer（S\&P'26），
+hbPopMole 给出了无需可信设置的完整构造。hbDPSS 将 OPDPSS、LongLive-Ped
+（USENIX Security'23）和 Groundhog（S\&P'25）的二次摊销份额迁移开销降至
+\(O(\kappa n\log n)\)，并在无故障和 \(t\) 个节点崩溃场景下比
+LongLive-Ped 快 \(30.4\times\)--\(52.3\times\)。此外，当应用于分布式
+对称密钥加密（DiSE）和 Boneh--Lynn--Shacham（BLS）门限签名时，hbPopMole
+在完成份额刷新的实验中仅产生 \(5.1\%\) 的平均吞吐量开销，同时在异步网络
+中实现高可用性，其 BLS 吞吐量比 Groundhog 高 \(13.0\%\)。

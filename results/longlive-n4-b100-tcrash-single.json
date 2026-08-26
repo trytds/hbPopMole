@@ -1,0 +1,14 @@
+{
+  "protocol": "Long Live high-threshold DPSS",
+  "n": 4,
+  "t": 1,
+  "degree": 2,
+  "batch_size": 100,
+  "fault_case": "t-crash",
+  "elapsed_seconds": 845.2279258360031,
+  "setup_seconds": 3.918075064000732,
+  "secrets_per_second": 0.11831128260592123,
+  "output_count": 3,
+  "python": "3.7.13",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-debian-11.4"
+}

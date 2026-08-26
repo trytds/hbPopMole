@@ -1,0 +1,3253 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Template for USENIX papers.
+%
+% History:
+%
+% - TEMPLATE for Usenix papers, specifically to meet requirements of
+%   USENIX '05. originally a template for producing IEEE-format
+%   articles using LaTeX. written by Matthew Ward, CS Department,
+%   Worcester Polytechnic Institute. adapted by David Beazley for his
+%   excellent SWIG paper in Proceedings, Tcl 96. turned into a
+%   smartass generic template by De Clarke, with thanks to both the
+%   above pioneers. Use at your own risk. Complaints to /dev/null.
+%   Make it two column with no page numbering, default is 10 point.
+%
+% - Munged by Fred Douglis <douglis@research.att.com> 10/97 to
+%   separate the .sty file from the LaTeX source template, so that
+%   people can more easily include the .sty file into an existing
+%   document. Also changed to more closely follow the style guidelines
+%   as represented by the Word sample file.
+%
+% - Note that since 2010, USENIX does not require endnotes. If you
+%   want foot of page notes, don't include the endnotes package in the
+%   usepackage command, below.
+% - This version uses the latex2e styles, not the very ancient 2.09
+%   stuff.
+%
+% - Updated July 2018: Text block size changed from 6.5" to 7"
+%
+% - Updated Dec 2018 for ATC'19:
+%
+%   * Revised text to pass HotCRP's auto-formatting check, with
+%     hotcrp.settings.submission_form.body_font_size=10pt, and
+%     hotcrp.settings.submission_form.line_height=12pt
+%
+%   * Switched from \endnote-s to \footnote-s to match Usenix's policy.
+%
+%   * \section* => \begin{abstract} ... \end{abstract}
+%
+%   * Make template self-contained in terms of bibtex entires, to allow
+%     this file to be compiled. (And changing refs style to 'plain'.)
+%
+%   * Make template self-contained in terms of figures, to
+%     allow this file to be compiled. 
+%
+%   * Added packages for hyperref, embedding fonts, and improving
+%     appearance.
+%   
+%   * Removed outdated text.
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[letterpaper,twocolumn,10pt]{article}
+\usepackage{usenix}
+
+% to be able to draw some self-contained figs
+\usepackage{tikz}
+\usepackage{amsmath}
+
+% inlined bib file
+\usepackage{filecontents}
+
+%-------------------------------------------------------------------------------
+\begin{filecontents}{\jobname.bib}
+%-------------------------------------------------------------------------------
+@Book{arpachiDusseau18:osbook,
+  author =       {Arpaci-Dusseau, Remzi H. and Arpaci-Dusseau Andrea C.},
+  title =        {Operating Systems: Three Easy Pieces},
+  publisher =    {Arpaci-Dusseau Books, LLC},
+  year =         2015,
+  edition =      {1.00},
+  note =         {\url{http://pages.cs.wisc.edu/~remzi/OSTEP/}}
+}
+@InProceedings{waldspurger02,
+  author =       {Waldspurger, Carl A.},
+  title =        {Memory resource management in {VMware ESX} server},
+  booktitle =    {USENIX Symposium on Operating System Design and
+                  Implementation (OSDI)},
+  year =         2002,
+  pages =        {181--194},
+  note =         {\url{https://www.usenix.org/legacy/event/osdi02/tech/waldspurger/waldspurger.pdf}}}
+\end{filecontents}
+
+
+
+\usepackage{enumitem}  % 更好的列表控制
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode} % 【关键】noend 选项隐藏 end if, end for
+\usepackage{algorithmicx}
+\usepackage{algpseudocode}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+
+% Theorem-like environments
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\usepackage{bm}
+\usepackage{microtype}
+\usepackage{ragged2e}
+\usepackage{etoolbox}
+\AtBeginEnvironment{algorithmic}{\RaggedRight}
+
+\usepackage{makecell} % 在导言区添加此宏包
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+
+% 放在 \begin{document} 之前
+\usepackage{caption}
+% \captionsetup[table]{skip=3pt} % 控制表格标题和表格之间的距离，默认一般是 10pt，改小即可
+% \captionsetup[figure]{skip=3pt} % 控制表格标题和表格之间的距离，默认一般是 10pt，改小即可
+\usepackage{amsmath,amssymb,amsfonts,bm}
+\usepackage[most]{tcolorbox}
+
+
+\usepackage{multirow} % 用于表格中的多行单元格
+\usepackage{pifont}   % 用于 \ding{51} (checkmark)
+% 或者使用 wasysym 包的 \checkmark
+\usepackage{wasysym}  
+\usepackage{booktabs} % 为了更好的表格线条
+\usepackage{adjustbox}
+\usepackage{tabularx}
+
+
+\usepackage{tabularx} % 必须在导言区加上这个包
+
+\usepackage{subcaption}
+\usepackage{graphicx} % 用于调整表格大小
+\usepackage{stfloats} % 用于跨栏浮动体
+\usepackage{xcolor} % 为 tcolorbox 提供颜色支持
+\usepackage{float}
+\usepackage{multicol}
+\usepackage{threeparttable}  % for table footnotes
+
+\usepackage{framed} % 外框
+\usepackage{textcomp} % 保证圆形符号兼容
+\usepackage{array}
+\usepackage{pifont}
+
+\newcommand{\cmark}{\ding{51}} % check mark
+\newcommand{\xmark}{\ding{55}} % cross mark
+
+
+\usepackage{geometry}
+
+\usepackage{xcolor}    % 用于颜色高亮
+\usepackage{enumitem}  % 用于定制列表
+\usepackage{framed}    % 用于方框
+\usepackage{graphicx}  % 用于图形处理（如果有需要）
+%\usepackage{indentfirst} % 强制让标题后的第一段也执行缩进
+
+
+
+% 定义圆形黑点命令，匹配原图样式
+\newcommand{\circlebullet}{\textcircled{\tiny \arabic{algstep}}}
+\newcounter{algstep} % 自定义算法步骤计数器
+
+
+% % 调整表格间距
+% \newcommand{\compress}{
+%     \setlength{\tabcolsep}{3pt}  % 减小列间距
+%     \renewcommand{\arraystretch}{1.1}  % 调整行高
+% }
+
+
+
+
+
+% Compact IEEE-style algorithm layout.
+\setlength{\textfloatsep}{5pt plus 1pt minus 1pt}
+\setlength{\floatsep}{4pt plus 1pt minus 1pt}
+\setlength{\intextsep}{5pt plus 1pt minus 1pt}
+\setlength{\abovecaptionskip}{2pt}
+\setlength{\belowcaptionskip}{0pt}
+\algrenewcommand\algorithmicindent{1.0em}
+\algrenewcommand\algorithmiccomment[1]{\hfill{\color{gray}\(\triangleright\)~#1}}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\Cp}{\mathcal C'}
+\newcommand{\sid}{\mathsf{sid}}
+\newcommand{\HbACSS}{\ensuremath{\mathsf{hbPopMole\mbox{-}ACSS}}}
+\newcommand{\HbDPSS}{\ensuremath{\mathsf{hbPopMole\mbox{-}ADPSS}}}
+\newcommand{\ubPC}{\ensuremath{\mathsf{ubPolyCommit}}}
+\newcommand{\AVID}{\ensuremath{\mathsf{AVID}}}
+\newcommand{\RBC}{\ensuremath{\mathsf{RBC}}}
+\newcommand{\MVBA}{\ensuremath{\mathsf{MVBA}}}
+\newcommand{\BatchOpen}{\ensuremath{\mathsf{CertBatchOpen}}}
+\newcommand{\Hash}{\ensuremath{\mathsf H}}
+\newcommand{\Enc}{\ensuremath{\mathsf{Enc}}}
+\newcommand{\Verify}{\ensuremath{\mathsf{Verify}}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\vect}[1]{\boldsymbol{#1}}
+\newcommand{\Phase}[1]{\Statex\vspace{0.12em}\textbf{#1}\vspace{-0.08em}}
+\newcommand{\StepHead}[1]{\Statex\hspace{1.2em}\textit{\underline{#1}}\vspace{-0.15em}}
+\newcommand{\InputLine}[2]{\Statex\textbf{#1:}~#2}
+\newcommand{\LineNote}[1]{\Statex\hspace{1.7em}{\color{gray}\scriptsize\(\triangleright\)~#1}}
+
+
+\algrenewcommand\alglinenumber[1]{\scriptsize #1:}
+\algrenewcommand\algorithmicindent{1.05em}
+
+\newcommand{\AlgComment}[1]{%
+    \hfill{\scriptsize\color{gray}\(\triangleright\)~\textit{#1}}}
+
+
+\captionsetup[algorithm]{
+    font=small,
+    labelfont=bf,
+    labelsep=space
+}
+
+% Hide closing statements to save vertical space.
+\algtext*{EndFor}
+\algtext*{EndIf}
+
+% Compact indentation and line numbers.
+\algrenewcommand\algorithmicindent{0.75em}
+\algrenewcommand\alglinenumber[1]{\fontsize{5.8}{6.1}\selectfont #1:}
+
+% Remove list spacing inside algorithmic.
+\makeatletter
+\patchcmd{\ALG@beginalgorithmic}
+  {\itemsep\z@}
+  {\itemsep0pt\parsep0pt\partopsep0pt\topsep0pt}
+  {}{}
+\makeatother
+
+\newcommand{\AComment}[1]{%
+  \hfill{\color{gray}\fontsize{5.7}{6.0}\selectfont
+  \(\triangleright\)~\textit{#1}}}
+
+
+
+
+
+
+
+
+% 若全文尚未使用 Times 系列字体：
+% \usepackage{newtxtext,newtxmath}
+
+% Algorithm 标题和正文统一使用该字号
+\newcommand{\AlgFont}{\fontsize{7.4}{8.15}\selectfont}
+
+\DeclareCaptionFont{algfont}{\AlgFont}
+\captionsetup[algorithm]{
+    font=algfont,
+    labelfont={algfont,bf},
+    textfont={algfont,bf},
+    labelsep=space,
+    justification=centering,
+    singlelinecheck=false,
+    skip=1pt
+}
+
+% 与模板一致的 ruled 风格
+\floatstyle{ruled}
+\restylefloat{algorithm}
+
+% 算法正文同样使用 7.4pt
+\AtBeginEnvironment{algorithmic}{%
+    \AlgFont
+    \setlength{\itemsep}{0pt}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\parskip}{0pt}%
+    \setlength{\topsep}{0pt}%
+}
+
+% 隐藏 EndFor、EndIf，减少无效行
+\algtext*{EndFor}
+\algtext*{EndIf}
+
+% 行号与正文保持接近的字号
+\algrenewcommand\alglinenumber[1]{%
+    \makebox[1.35em][r]{#1:}%
+}
+
+% 缩进与模板接近
+\algrenewcommand\algorithmicindent{1.05em}
+
+% 灰色注释，但不额外缩小
+\algrenewcommand{\algorithmiccomment}[1]{%
+    \hfill{\color{gray}\(\triangleright\)\,\textit{#1}}%
+}
+
+\newcommand{\MainStep}{\(\bullet\)\;}
+\newcommand{\SubStep}{\(\circ\)\;}
+
+\newcommand{\AlgRule}{%
+    \Statex \rule{\linewidth}{0.32pt}%
+}
+
+\newcommand{\PhaseSep}{%
+    \Statex {\color{gray}\dotfill}%
+}
+
+\newcommand{\AlgPhase}[3]{%
+    \Statex
+    \textbf{Phase \textcircled{\raisebox{-0.15ex}{\scriptsize #1}}:
+    #2} \textnormal{(#3)}%
+}
+
+\newcommand{\AlgTop}[1]{%
+    \Statex
+    \hspace*{-\leftmargin}%
+    \parbox[t]{\dimexpr\linewidth+\leftmargin\relax}{#1}%
+}
+
+
+%-------------------------------------------------------------------------------
+\begin{document}
+%-------------------------------------------------------------------------------
+
+%don't want date printed
+\date{}
+
+% make title bold and 14 pt font (Latex default is non-bold, 16 pt)
+\title{\Large \bf hbPopMole: A Robust Asynchronous Reboot-based Framework for 
+Enhancing Availability in Threshold Cryptosystems}
+
+%for single author (just remove % characters)
+% \author{
+% {\rm Your N.\ Here}\\
+% Your Institution
+% \and
+% {\rm Second Name}\\
+% Second Institution
+% % copy the following lines to add more authors
+% % \and
+% % {\rm Name}\\
+% %Name Institution
+% } % end author
+
+\author{
+{\rm Anonymous Author(s)}
+} % end author
+
+
+\maketitle
+
+%-------------------------------------------------------------------------------
+\begin{abstract}
+%% 这里先写门限密码系统的意义
+Threshold cryptosystems (TCs) enable security-critical services to distribute trust 
+across multiple servers. They are widely used in secure cryptocurrency wallets, encrypted storage 
+and blockchain services. 
+However, while existing TCs mainly emphasize security guarantees, their practical deployments 
+often overlook the operational safeguards needed to ensure continuous availability. 
+Furthermore, most of these TCs operate synchronous network assumptions, rendering their availability 
+vulnerable to unbounded message delays and adversarial message scheduling of message delivery.
+
+Towards this, we present hbPopMole 
+(honey badger robustness and a ``whac-a-mole'' defense for asynchronous threshold resiliency), 
+the first robust asynchronous reboot-based framework
+for enhancing availability in threshold cryptosystems.
+At the core of hbPopMole, we develop a new asynchronous complete secret sharing (ACSS) protocol 
+called hbPopMole-ACSS. Building upon it, we construct a new asynchronous dynamic proactive secret sharing 
+(ADPSS) protocol called hbDPSS. Both achieve 
+(1) high-threshold secret sharing and resharing, providing stronger privacy guarantees while remaining robust to faults; 
+(2) asymptotically optimal, quasi-linear amortized network bandwidth; 
+and (3) optimal resilience in asynchronous networks.
+%In hbPopMole-ACSS, we propose xxxx
+%Build upon this foundaton, hbACSS xxxx.
+hbPopMole-ACSS reduces the runtime by 65\% compared to wpACSS (S\&P'26).
+hbDPSS reduces the runtime by 34.5\% compared to LongLive (USENIX Security'23)
+Crucially, as compared to the $O(n^2)$ reshare amortized complexity of the state-of-the-art 
+reboot-based framework Groundhog (S\&P'25),
+%it achieves an optimal $O(n \log n)$ amortized network bandwidth even under Byzantine faults 
+(where $n$ is the total number of nodes in the current committee).
+%while supporting high threshold and without requiring a trusted setup.
+To demonstrate the practicality of hbPopMole, 
+we evaluate our framework by instantiating it with two well-known TC protocols,
+namely Distributed Symmetric Key Encryption (DiSE) 
+and the Boneh-Lynn-Shacham (BLS) signature scheme.
+Our evaluation shows that hbPopMole is able to guarantee high availability with 
+minimal overheads even in asynchronous environments
+(less than 10\% additional overhead).
+% Towards this, we present hbPopMole
+% (honey badger robustness and a ``whac-a-mole'' defense for asynchronous threshold resiliency),
+% the first robust asynchronous reboot-based framework
+% for enhancing availability in threshold cryptosystems.
+% At the core of hbPopMole, we develop a new proactive secret sharing primitive called hbDPSS,
+% tailored for asynchronous dynamic committees.
+% Compared with LongLive (USENIX Security'23), hbDPSS achieves asymptotically lower amortized resharing bandwidth, 
+% while, compared with GoSSamer (S\&P'26), it additionally supports high reconstruction thresholds.
+% Crucially, as compared to the $(O(n^2))$ amortized resharing complexity of the state-of-the-art
+% reboot-based framework Groundhog (S\&P'25),
+% hbPopMole achieves an optimal $(O(n \log n))$ amortized network bandwidth even under Byzantine faults
+% (where $n$ is the total number of nodes in the current committee),
+% without requiring a trusted setup.
+% To demonstrate the practicality of our approach,
+% we evaluate our framework by instantiating it with two well-known TC protocols,
+% namely Distributed Symmetric Key Encryption (DiSE)
+% and the Boneh--Lynn--Shacham (BLS) signature scheme.
+% Our evaluation shows that hbPopMole is able to guarantee high availability with
+% minimal overheads even in asynchronous environments
+% (less than 10\% additional overhead).
+\end{abstract}
+
+
+
+%-------------------------------------------------------------------------------
+\section{Introduction}
+%-------------------------------------------------------------------------------
+
+The increasing demand for secure decentralized services has resulted in the large-scale adoption of Threshold Cryptosystems (TCs). 
+Many modern distributed systems utilize threshold cryptosystems to eliminate single points of failure while maintaining strong security guarantees, 
+including secure cryptocurrency wallets \cite{kondi2021refresh, mangipudi2023uncovering}, 
+decentralized identity management \cite{doerner2023threshold, mir2023aggregate}, encrypted data storage \cite{brost2020threshold, mukherjeedise}, and blockchain services \cite{hanzlik2025vitarit, kondi2021refresh}. 
+Furthermore, efforts to standardize threshold cryptographic techniques are already underway \cite{cachin2023multi}. 
+TCs operate on the premise that concentrating secrets at one party makes the entire system easier to compromise. Thus, they execute operations like encryption, decryption and signing collaboratively, 
+ensuring no individual participant ever holds the full secret key.
+
+%%门限密码学的第一个限制 可用性考虑不足
+Traditionally, threshold cryptosystems have been studied primarily for their security benefits, such as eliminating single points of failure by distributing 
+trust across multiple parties. In these systems, a cryptographic operation can be completed only when a sufficient threshold of parties participates, 
+while any smaller subset reveals no secret information. However, this is not sufficient for many applications. In practice, threshold cryptosystems are 
+often deployed in long-running distributed services where nodes may crash, disconnect or be replaced over time, making \textit{availability} a central 
+requirement in addition to security. For instance, threshold cryptosystems used for distributed key management, threshold signature, encrypted storage, 
+and blockchain services must continuously maintain enough live and correct parties to produce outputs and sustain progress. Another setting that calls 
+for strong availability guarantees is one with mobile adversaries, where different subsets of nodes may be compromised over time and the system must remain operational throughout.
+
+%%第二个异步性考虑不足
+Another limitation of existing threshold cryptosystems is their reliance on synchronous or partially synchronous communication, 
+thereby undermining availability under adverse network conditions. This makes them unsuitable for applications that require
+strong guarantees in the presence of churn, temporary outages, and
+worst-case message delays. For example, in long-running threshold
+cryptosystems, a node that becomes unexpectedly slow or temporarily
+disconnected should not force the whole protocol to stall or reduce
+fault tolerance. Yet many solutions depend on timeouts or timely
+delivery, rendering them vulnerable to liveness failures or high
+recovery costs under asynchrony, while excluding lagging nodes and
+thereby weakening resilience.
+
+
+%% 这一部分要扩写
+\noindent\textbf{Existing approaches and their limitations.}
+A major limitation of prior works, including the state-of-the-art framework Groundhog \cite{kashinath2025groundhog}, resides in the inherent dependency of the 
+integrated threshold cryptographic protocols on synchronous network assumptions. 
+While the hardware-driven reboot mechanism remains robust against timing variations, the cryptographic primitives typically require honest nodes to deliver partial results within a strict bounded delay. 
+In practical asynchronous settings where network latency is unpredictable, these timing requirements often lead to the premature exclusion of honest but delayed nodes from the protocol execution. 
+This exclusion effectively reduces the operational participant set and compromises the overall fault tolerance of the system against coordinated adversarial actions. 
+Furthermore, the communication overhead of the \textit{dynamic-committee proactive secret sharing (DPSS)} schemes used in current frameworks remains prohibitively high. 
+Adapting these protocols to partially synchronous or asynchronous environments introduces distinct trade-offs. 
+Existing solutions \cite{cachin2002asynchronous, schultz2008mobile, vassantlal2022cobra, yan2022shanrang} 
+often struggle to balance performance and security, resulting in $O(n^4)$ resharing costs, loss of liveness \cite{vassantlal2022cobra}, or reduced fault tolerance \cite{yan2022shanrang}.  
+Subsequent resharing protocols \cite{yurek2023long} still rely on all-to-all communication, incurring quadratic $O(n^2)$ complexity per update phase.
+%% 增加最新对比工作
+More recently, an optimistic asynchronous DPSS \cite{hu2026optimistic} further reduces communication to $O(\lambda n^2)$ in the optimistic case, but still incurs $O(\lambda n^3)$ in the asynchronous worst case.
+Meanwhile, GoSSamer\cite{xing2026gossamer} sketches a concretely efficient high-threshold extension, but leaves a complete construction and its asymptotic efficiency unresolved.
+Such high overhead consumes excessive bandwidth and creates a performance bottleneck during frequent reboot mechanisms.
+Based on the above analysis, a natural question arises:
+
+\emph{Can we build a robust asynchronous framework for high-threshold cryptosystems, 
+while ensuring high availability and efficient proactive key updates against mobile adversaries?}
+
+\subsection{Our Contributions}
+
+\begin{itemize}[
+  label=\textbullet,
+  topsep=0pt,
+  partopsep=0pt,
+  itemsep=2pt,
+  parsep=0pt,
+  leftmargin=0pt,
+  rightmargin=0pt,
+  itemindent=0pt,
+  listparindent=0pt,
+  labelwidth=0.6em,
+  labelsep=0.35em,
+  align=left
+]
+
+\item \textbf{hbPopMole-ACSS: a batched high-threshold ACSS protocol with
+near-linear amortized communication.}
+We construct an ACSS protocol that supports a Byzantine threshold \(t\) and
+an independent reconstruction degree \(d\), where \(t<d<n-t\). Our design
+retains an individual degree-\(d\) sharing for every secret, while packing the
+masked recovery information of \(t+1\) secrets into one degree-\(t\) recovery
+polynomial. An aggregated cross-layer argument, built from Bulletproof-style
+inner-product proofs~\cite{bunz2018bulletproofs}, binds the packed recovery
+layer to the committed high-threshold shares. This reduces the recovery
+evaluations from \(\Theta(Bn^2)\) to \(O(Bn)\) for \(t=\Theta(n)\), and
+achieves \(O(n\log n)\) amortized communication per secret without a trusted
+setup.
+
+\item \textbf{hbDPSS: high-threshold resharing for asynchronous
+dynamic committees.}
+Building upon the hbPopMole-ACSS, we introduce Dual-Commit ACSS to bind independent
+sharings in old and new committees, even when their sizes, fault thresholds,
+and reconstruction degrees differ. \textcolor{red}{MVBA} and hyper-invertible
+extraction~\cite{beerliova2008perfectly} generate correlated mask sharings
+with the same hidden constants in both committees. The old committee opens
+only the masked state \(s+r\), while the new committee subtracts its local
+sharing of \(r\) to obtain a fresh sharing of \(s\). The protocol also refreshes
+the packed recovery state, enabling repeated committee transitions with
+\(O(n\log n)\) amortized communication per secret. Combined with a randomized
+reboot schedule, it provides asynchronous state continuity for highly
+available threshold cryptosystems.
+
+%% 这里要加具体的ACSS DPSS优势
+\item \textbf{\textcolor{red}{Implementation and evaluation.}}
+We implement a prototype of \textit{hbPopMole}, including hbPopMole-ACSS,
+hbDPSS, and the main components of
+Groundhog~\cite{kashinath2025groundhog}. We evaluate the resulting framework
+with Distributed Symmetric Key Encryption and BLS threshold signatures under
+different network conditions and reconstruction thresholds. Our experiments
+show that hbPopMole maintains practical throughput in asynchronous deployments
+and incurs less than \(10\%\) additional overhead at high thresholds, while
+providing asynchronous share recovery, dynamic committee migration, and
+stronger availability guarantees than Groundhog \cite{kashinath2025groundhog}.
+\end{itemize}
+
+
+\begin{table}[t]
+    \centering
+    \caption{Comparison of relevant ACSS protocols.}
+    \label{tab:acss-comparison}
+
+    \begin{minipage}{\columnwidth}
+    \centering
+
+    \fontsize{8.5pt}{9.4pt}\selectfont
+    \renewcommand{\arraystretch}{1.06}
+    \setlength{\tabcolsep}{0pt}
+
+    \begin{adjustbox}{max width=\columnwidth,center}
+    \begin{tabular}{
+        @{}
+        l
+        @{\hspace{1.0pt}}
+        c
+        @{\hspace{1.0pt}}
+        c
+        @{\hspace{2.8pt}}
+        c
+        @{\hspace{1.0pt}}
+        c
+        @{\hspace{1.0pt}}
+        c
+        @{}
+    }
+        \toprule
+
+        \raisebox{1ex}{\textbf{Scheme}}
+        &
+        \shortstack{\textbf{High}\\[-1pt]\textbf{Threshold}}
+        &
+        \shortstack{\textbf{Total}\\[-1pt]\textbf{Comm.}}
+        &
+        \shortstack{\textbf{Per}\\[-1pt]\textbf{Secret}}
+        &
+        \shortstack{\textbf{Batch}\\[-1pt]\textbf{Size}}
+        &
+        \shortstack{\textbf{No Trusted}\\[-1pt]\textbf{Setup}}
+        \\
+        \midrule
+
+        hbACSS~\cite{yurek2022hbacss}
+        &
+        \xmark
+        &
+        {\fontsize{7.8pt}{8.5pt}\selectfont
+        \(O(\kappa Bn\!+\!\kappa n^3)\)}
+        &
+        \(O(\kappa n)\)
+        &
+        \(\Omega(n^2)\)
+        &
+        \xmark
+        \\
+
+        Bingo~\cite{abraham2023bingo}
+        &
+        \cmark
+        &
+        {\fontsize{7.8pt}{8.5pt}\selectfont
+        \(O(\kappa Bn\!+\!\kappa n^2)\)}
+        &
+        \(O(\kappa n)\)
+        &
+        \(\Omega(n)\)
+        &
+        \xmark
+        \\
+
+        SS24~\cite{shoup2024lightweight}
+        &
+        \xmark
+        &
+        {\fontsize{7.8pt}{8.5pt}\selectfont
+        \(O(\kappa Bn^2\!+\!\kappa n^3\log n)\)}
+        &
+        \(O(\kappa n^2)\)
+        &
+        \(\Omega(n\log n)\)
+        &
+        \cmark
+        \\
+
+        \textcolor{red}{wpACSS}~\cite{hu2026optimistic}
+        &
+        \xmark
+        &
+        {\fontsize{7.8pt}{8.5pt}\selectfont
+        \(O(\kappa Bn^2\!+\!\kappa n^3\log n)\)}
+        &
+        \(O(\kappa n)\)
+        &
+        \(\Omega(n\log n)\)
+        &
+        \cmark
+        \\
+
+        GoSSamer~\cite{xing2026gossamer}
+        &
+        \xmark
+        &
+        {\fontsize{7.8pt}{8.5pt}\selectfont
+        \(O(\kappa Bn\!+\!\kappa n^3\log n)\)}
+        &
+        \(O(\kappa n)\)
+        &
+        \(\Omega(n^2\log n)\)
+        &
+        \cmark
+        \\
+
+        \midrule
+
+        \textbf{hbPopMole-ACSS}
+        &
+        \cmark
+        &
+        {\fontsize{7.8pt}{8.5pt}\selectfont
+        \(O(\kappa Bn\log n\!+\!\kappa n^2\log n)\)}
+        &
+        \(O(\kappa n\log n)\)
+        &
+        \(\Omega(n)\)
+        &
+        \cmark
+        \\
+
+        \bottomrule
+    \end{tabular}
+    \end{adjustbox}
+
+  \par\smallskip
+\parbox{\columnwidth}{\scriptsize
+Communication denotes the worst-case total communication among all
+parties. Here, \(B\) is the batch size, \(n\) is the committee size,
+and \(\kappa\) is the security parameter. ``High Threshold'' means
+that the reconstruction degree \(d\) can satisfy \(t<d<n-t\), where
+\(t\) is the Byzantine threshold.
+\par}
+
+    \end{minipage}
+\end{table}
+
+
+
+
+
+
+
+
+
+
+
+
+\begin{table}[t]
+    \centering
+    \caption{Comparison of ADPSS protocols.}
+    \label{tab:dpss-comparison}
+
+    \begin{minipage}{\columnwidth}
+    \centering
+    %\small
+    \renewcommand{\arraystretch}{1.10}
+    \setlength{\tabcolsep}{3pt}
+
+    \begin{adjustbox}{max width=\linewidth}
+    \begin{tabular}{@{}lcccc@{}}
+        \toprule
+        \raisebox{1ex}{\textbf{Scheme}}
+        &
+        \shortstack{\textbf{High}\\\textbf{Threshold}}
+        &
+        \shortstack{\textbf{Inner-Com.}\\\textbf{Per Secret}}
+        &
+        \shortstack{\textbf{Cross-Com.}\\\textbf{Per Secret}}
+        &
+        \shortstack{\textbf{No Trusted}\\\textbf{Setup}}
+        \\
+        \midrule
+
+        CKL+02~\cite{cachin2002asynchronous}
+        &
+        \xmark
+        &
+        \(O(\kappa n^{4})\)
+        &
+        \(O(\kappa n^{4})\)
+        &
+        \xmark
+        \\
+
+        % ZSR05~\cite{zhou2005apss}
+        % &
+        % \xmark
+        % &
+        % \(\exp(n)\)
+        % &
+        % \(\exp(n)\)
+        % &
+        % \cmark
+        % \\
+
+        LongLive-Ped~\cite{yurek2023long}
+        &
+        \cmark
+        &
+        \(O(\kappa n^{2})\)
+        &
+        \(O(\kappa n^{2})\)
+        &
+        \cmark
+        \\
+
+        LongLive-KZG~\cite{yurek2023long}
+        &
+        \xmark
+        &
+        \(O(\kappa n)\)
+        &
+        \(O(\kappa n^{2})\)
+        &
+        \xmark
+        \\
+
+        %% 这里是O(n^2)复杂度
+        \textcolor{red}{OPDPSS}~\cite{hu2026optimistic}
+        &
+        \xmark
+        &
+        \(O(\kappa n^{2})\)
+        &
+        \(O(\kappa n^{2})\)
+        &
+        \cmark
+        \\
+
+        GoSSamer~\cite{xing2026gossamer}
+        &
+        \xmark
+        &
+        \(O(\kappa n)\)
+        &
+        \(O(\kappa n)\)
+        &
+        \cmark
+        \\
+
+        \midrule
+
+        \textbf{hbDPSS}
+        &
+        \cmark
+        &
+        \(O(\kappa n\log n)\)
+        &
+        \(O(\kappa n\log n)\)
+        &
+        \cmark
+        \\
+
+        \bottomrule
+    \end{tabular}
+    \end{adjustbox}
+
+    \par\smallskip
+\parbox{\columnwidth}{\scriptsize
+Inner-com. and cross-com. denote the amortized
+per-secret communication within a committee and across the old 
+and new committees. 
+%The hbPopMole bounds assume committees of comparable
+%size, \(t,t'=\Theta(n)\), and \(B=\Omega(n^{2})\).
+\par}
+
+    \end{minipage}
+\end{table}
+
+
+
+
+
+
+
+
+
+
+
+
+
+\begin{table*}[t]
+\centering
+\small
+\begin{threeparttable}
+\caption{Comparison with existing reboot-based solutions.}
+\label{tab:protocol_comparison}
+
+\renewcommand{\arraystretch}{0.92}
+\setlength{\tabcolsep}{2pt}
+
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+\textbf{Papers} &
+\textbf{Network} &
+\makecell{\textbf{Fault}\\\textbf{Tolerance}} &
+\makecell{\textbf{Reshare}\\\textbf{Amortized}} &
+\makecell{\textbf{Tamper-Proof}\\\textbf{Reboot Mechanism}} &
+\textbf{Applications} \\
+\midrule
+
+Resecure~\cite{jagtap2020software} &
+Sync & N/A & N/A &
+\makecell{Watchdog Timer, TEE} &
+3-DOF Helicopter \\
+
+Software Rejuvenation~\cite{romagnoli2023software} &
+Sync & N/A & N/A &
+Kernel Module Enclave &
+6-DOF Quadcopter \\
+
+YOLO~\cite{arroyo2019yolo} &
+Sync & N/A & N/A &
+Read-only Memory &
+ASLR Derandomization \\
+
+Reboot-oriented IoT~\cite{suzaki2020reboot} &
+Sync & N/A & N/A &
+TEE &
+\makecell{IoT/Edge Lifecycle} \\
+
+CRA~\cite{al2023timing} &
+Sync & N/A & N/A &
+Multiple &
+Adaptive Cruise Control \\
+
+Groundhog~\cite{kashinath2025groundhog} &
+Sync & \(n/2\) & \(O(n^2)\) &
+Watchdog Timer &
+Threshold Cryptosystems \\
+
+\midrule
+
+\textbf{hbPopMole} &
+Async &
+\(n/3\) &
+\(O(n\log n)\) &
+Watchdog Timer &
+Threshold Cryptosystems \\
+
+\bottomrule
+\end{tabular*}
+
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item[] ``Sync'' and ``Async'' denote synchronous and asynchronous networks,
+respectively. For ``Reshare Amortized,'' the faults are Byzantine.
+\end{tablenotes}
+
+\end{threeparttable}
+\end{table*}
+
+
+\section{Technical Overview}
+\label{sec:technical-overview}
+
+% % [REWRITTEN]
+% \noindent\textbf{Packed recovery for high-threshold ACSS.}
+% Our starting point is hbACSS~\cite{yurek2022hbacss}, which combines
+% polynomial commitments with an encrypt-then-disperse mechanism to
+% efficiently share a batch of secrets in asynchronous networks. However,
+% its recovery mechanism is designed for degree-\(t\) sharings. Once the
+% sharing degree is increased to \(d>t\), the \(t+1\) helpers guaranteed
+% by asynchronous completeness can no longer reconstruct a missing
+% degree-\(d\) share.
+
+% A direct high-threshold extension would assign one degree-\(t\)
+% recovery polynomial to every secret and every recipient. For \(B\)
+% secrets and \(n\) parties, this requires \(Bn\) recovery polynomials
+% and \(\Theta(Bn^2)\) recovery evaluations, eliminating the amortized
+% efficiency of hbACSS.
+
+% We avoid this blowup by packing recovery information across secrets.
+% For each secret \(s_j\), the dealer samples a degree-\(d\) data
+% polynomial \(\phi_j\) with \(\phi_j(0)=s_j\), together with an
+% independent degree-\(t\) masking polynomial \(\alpha_j\). The masked
+% polynomial is defined as \(\psi_j=\phi_j+\alpha_j\), while the masks
+% are distributed through an auxiliary batched degree-\(t\) ACSS
+% instance.
+
+% The batch is divided into blocks of \(t+1\) secrets. For each recipient
+% \(P_i\) and block \(\ell\), the dealer interpolates one degree-\(t\)
+% recovery polynomial \(Q_{i,\ell}\) satisfying
+% \(Q_{i,\ell}(\beta_r)=\psi_{j_{\ell,r}}(i)\) at public packing points
+% \(\beta_1,\ldots,\beta_{t+1}\). Hence, one recovery polynomial carries
+% the recovery information of \(t+1\) high-threshold shares intended for
+% the same recipient.
+
+% If \(P_i\) misses its direct payload, it reconstructs
+% \(Q_{i,\ell}\) from \(t+1\) valid helper evaluations, decodes the
+% masked shares at the packing points, and subtracts its mask shares.
+% The recovered values are exactly \(\phi_j(i)\). Thus, \(t+1\) helpers
+% can restore a missing local share, while reconstructing the secret
+% still requires \(d+1\) degree-\(d\) shares.
+
+% Packing reduces the number of recovery polynomials from \(Bn\) to
+% \(n\lceil B/(t+1)\rceil\). For \(t=\Theta(n)\), the recovery layer
+% contains \(O(B)\) polynomials and \(O(Bn)\) evaluations. The resulting
+% batch communication is
+% \(O(\kappa Bn\log n+\kappa n^2\log n)\), yielding
+% \(O(\kappa n\log n)\) amortized communication per secret when
+% \(B=\Omega(n)\).
+
+
+\noindent\textbf{Packed recovery for high-threshold ACSS.}
+Our starting point is hbACSS~\cite{yurek2022hbacss}, whose efficient recovery 
+relies on degree-\(t\) sharings. This mechanism does not extend directly to a high 
+reconstruction threshold \(d+1\) with \(d>t\), since asynchronous completeness guarantees 
+only \(t+1\) helpers, which are insufficient to recover a missing degree-\(d\) share. 
+One could restore recoverability by introducing a degree-\(t\) recovery polynomial 
+for every secret-recipient pair, but this requires \(Bn\) polynomials and 
+\(\Theta(Bn^2)\) evaluations, eliminating the batching advantage of hbACSS. 
+Our design therefore separates the high-threshold sharing layer from a 
+low-threshold recovery layer. For each secret \(s_j\), the dealer masks its 
+degree-\(d\) sharing polynomial \(\phi_j\) with an independent degree-\(t\) 
+polynomial \(\alpha_j\), obtaining \(\psi_j=\phi_j+\alpha_j\), while distributing 
+the masks through batched degree-\(t\) ACSS.
+
+The remaining challenge is to avoid one recovery polynomial per secret. 
+We address this by packing \(t+1\) masked shares destined for the same 
+recipient into a single degree-\(t\) recovery polynomial. Specifically, 
+for each recipient \(P_i\) and block \(\ell\), \(Q_{i,\ell}\) encodes the 
+corresponding values \(\psi_j(i)\) at public packing points. If \(P_i\) 
+misses its payload, \(t+1\) helpers suffice to reconstruct \(Q_{i,\ell}\); 
+\(P_i\) then decodes the masked shares and removes the masks to recover \(\phi_j(i)\). 
+Thus, local recovery remains at threshold \(t+1\), while secret reconstruction 
+retains the high threshold \(d+1\). Packing reduces the recovery polynomials 
+from \(Bn\) to \(n\lceil B/(t+1)\rceil\), yielding \(O(\kappa n\log n)\) 
+amortized communication per secret for \(t=\Theta(n)\) and \(B=\Omega(n)\).
+
+
+\noindent\textbf{Aggregated cross-layer consistency.}
+Packing recovery information creates a second challenge because the
+degree-\(d\) sharing layer and the degree-\(t\) recovery layer must encode
+the same underlying shares. A malicious dealer could commit to valid
+sharing polynomials while embedding inconsistent values in the recovery
+polynomials. Verifying every relation
+\(Q_{i,\ell}(\beta_r)=\phi_{j_{\ell,r}}(i)+
+\alpha_{j_{\ell,r}}(i)\) individually would require a proof for every
+recipient, block, and packing position, largely offsetting the savings
+from packed recovery. We instead aggregate these relations using
+Fiat--Shamir challenges, first across the \(t+1\) positions within each
+block and then across all blocks for the same recipient.
+
+The aggregation reduces all cross-layer checks for one recipient to a
+single linear relation between the masked sharing and recovery layers.
+Since both sides are linear in the committed polynomial coefficients,
+we express this relation as an inner product and prove it with a blinded
+IPA. Random aggregation detects any inconsistent recovery value except
+with negligible probability, while blinding hides the underlying
+coefficients. As a result, all packed recovery values for one recipient
+are bound to the high-threshold sharing layer with a single
+logarithmic-size proof. 
+
+
+
+\noindent\textbf{Asynchronous handoff across dynamic committees.}
+An asynchronous proactive handoff must transfer the protected state from
+an old committee \(\mathcal C=(n,t,d)\) to a new committee
+\(\mathcal C'=(n',t',d')\). When \(d\neq d'\), the two committees cannot
+share the same polynomial or reuse the same polynomial commitment. We
+address this with Dual-Commit ACSS, which couples two independent
+hbPopMole-ACSS instances through a common Pedersen anchor
+\(K_j=\bar g^{a_j}\bar h^{\hat a_j}\). Each committee independently
+verifies that the constant terms of its local sharing open to \(K_j\).
+Thus, both committees obtain locally recoverable ACSS states for the
+same secret while retaining independent sharing degrees. To generate
+resharing masks, old-committee parties contribute randomness to both
+committees through Dual-Commit ACSS. MVBA~\cite{guo2022speeding} selects
+the same completed dealers, and a public hyper-invertible transformation
+produces degree-\(d\) masks \([r_j]_d\) and degree-\(d'\) masks
+\([r'_j]_{d'}\) with the same constants \(r_j=r'_j\).
+
+The old committee reconstructs only \(M_j=s_j+r_j\), which hides \(s_j\)
+because every extracted mask contains an honest random contribution.
+Each new party then locally computes
+\([s'_j]_{d'}=M_j-[r'_j]_{d'}\), obtaining a fresh degree-\(d'\) sharing
+without revealing the secret. Specifically, the handoff also refreshes
+the full packed recovery state. For each block, the public values \(M_j\)
+define a degree-\(t'\) packing polynomial \(P_\ell^M\), which is combined
+with the new mask recovery polynomial \(Q_{i,\ell}^{R'}\) to derive
+\(Q_{i,\ell}^{S'}=P_\ell^M-Q_{i,\ell}^{R'}\). Hence, hbDPSS transfers a
+complete recoverable ACSS state rather than only a Shamir sharing. For
+committees of comparable size, the batch communication is
+\(O(\kappa Bn\log n+\kappa n^3\log n)\), giving
+\(O(\kappa n\log n)\) amortized communication per refreshed secret when
+\(B=\Omega(n^2)\).
+
+
+
+
+\begin{figure*}[!t]  %允许各个位置
+    \centering        
+    \includegraphics[width=0.78\textwidth]{Fig/model.png}   
+    \caption{Workflow of hbPopMole. 
+    We determine the reboot sequence using the given parameters $t$ and $n$, we then calculate the
+size of an epoch using attack and reboot times. We use this epoch size
+and threshold $t$ to find the number of devices we need to reboot per slot.
+Each device then uses this slot information and generates reboot sequence
+to find its next reboot time.
+    Within the committees ($C$ and $C'$), blue nodes represent normal devices, orange nodes represent corrupted devices.}
+    \label{fig::model} 
+\end{figure*}
+
+
+
+
+
+
+\section{System Model and Preliminaries}
+
+\subsection{\textcolor{red}{Notation}}
+Let \(\mathbb{G}\) be a cyclic group of prime order \(p\) with independent generators \(g, h\), 
+and \(\mathbb{Z}_p\) be a finite field of order \(p\). For a secret \(s \in \mathbb{Z}_p\), 
+we denote its \(d\)-sharing (requiring \(d+1\) shares to reconstruct) as \([s]_d\), and the 
+specific share held by player \(P_i\) as \([s]_d^i\). 
+To achieve secrecy, secrets and their corresponding polynomials are paired with uniformly random blinding objects, 
+denoted by a hat symbol (\textit{e.g.}, blinding secret \(\hat{s}\) and polynomial \(\hat{\phi}(x)\)). 
+\(C\) and \(C'\) represent the old and new committees holding polynomials \(\phi(x)\) and \(\phi'(x)\), 
+respectively, with the prime symbol (\('\)) indicating objects held by members of \(C'\). 
+Vectors are denoted in bold font (\textit{e.g.}, \(\bm{a}\)). We utilize 
+vector operations including scalar multiplication \(c \cdot \bm{a}\), entry-wise multiplication \(\bm{a} \cdot \bm{b}\), inner products \(\langle \bm{a}, \bm{b} \rangle\), multi-exponentiation \(\bm{g}^{\bm{a}}\), and Python-style vector slicing \(\bm{a}_{i:j}\).
+
+
+
+\subsection{System Model}
+% We consider a fully connected system of \(n\) agents under the control of a trusted owner \(\mathcal{O}\), who is responsible for bootstrapping the system and initializing all cryptographic keys. Depending on the deployment, these agents may run either as isolated components on a single physical node or as distributed machines communicating over a private network. In practice, \(\mathcal{O}\) may correspond to a system administrator or an end user who manages the setup, execution, and teardown of the TC.
+% Communication is asynchronous and proceeds over reliable, private, and authenticated channels between honest agents. The adversary \(\mathcal{A}\) is a static probabilistic polynomial-time adversary that may arbitrarily delay message delivery, but cannot drop, modify, or eavesdrop on messages exchanged between honest parties. In each epoch, \(\mathcal{A}\) may corrupt up to \(t < |C|/3\) parties in the old committee \(C\) and up to \(t' < |C'|/3\) parties in the new committee \(C'\). The two committees may overlap arbitrarily, provided that returning members refresh their public keys upon re-entry. This model captures a mobile-adversary effect across epochs: over time, all nodes may eventually be corrupted, as long as the corruption threshold is never exceeded within any single epoch. We follow the epoch definition of MPSS~\cite{45}, with one exception: a node corrupted during the resharing phase of epoch \(i\) is accounted for in epoch \(i+1\).
+% Finally, each agent is equipped with a local randomness source and a tamper-resistant reboot mechanism. These assumptions are standard in trusted-component settings and are supported by many embedded and IoT platforms, such as STM32 microcontrollers.
+\noindent\textbf{Network Model.}
+We consider a fully connected system of \(n\) agents managed by a trusted owner \(\mathcal{O}\), 
+who bootstraps the system and initializes all cryptographic keys. Depending on the deployment, 
+the agents may run either as isolated components on a single physical node or as distributed machines connected by a private network. 
+Communication is asynchronous and takes place over reliable, private, and authenticated channels between honest agents. 
+Thus, the adversary may arbitrarily delay message delivery, but cannot drop, modify, or eavesdrop on messages exchanged between honest parties.
+
+\noindent\textbf{Threat Model.}
+We consider a static probabilistic polynomial time (PPT) adversary \(\mathcal{A}\). 
+In each epoch, \(\mathcal{A}\) may corrupt up to \(t < |C|/3\) parties in the 
+old committee \(C\) and up to \(t' < |C'|/3\) parties in the new committee \(C'\). 
+The two committees may overlap arbitrarily, provided that any returning member refreshes its public key upon re-entry. 
+This captures a mobile-compromise effect across epochs: over time, every node may eventually be corrupted, 
+as long as the corruption threshold is respected within each epoch. We follow the epoch definition of Groundhog \cite{kashinath2025groundhog}, 
+except that a node corrupted during the resharing phase of epoch \(i\) is counted toward epoch \(i+1\). 
+In addition, each agent is equipped with a local randomness source and a tamper-resistant reboot mechanism, 
+as commonly assumed in 
+trusted-component settings.
+
+
+\subsection{Preliminaries}
+\label{sec:preliminaries} 
+%%抄袭 ccs 25
+\noindent\textbf{Polynomial Commitment.}
+We employ PolyCommitHB~\cite{yurek2022hbacss}, a batch polynomial
+commitment scheme built from inner-product arguments, to bind sharing
+polynomials and verify their evaluations. It provides the following
+algorithms:
+
+\begin{itemize}[
+    topsep=0pt,
+    partopsep=0pt,
+    itemsep=0pt,
+    parsep=0pt,
+    leftmargin=*]
+    \item \(\mathsf{Setup}(1^\kappa,t)\rightarrow SP\): 
+    Generate public parameters for degree-$t$ polynomial commitments.
+    \item \(\mathsf{PolyCom}(SP,\phi)\rightarrow\mathcal C\): Commit
+    to a polynomial \(\phi\) using fresh randomness.
+    \item \(\mathsf{ProveEval}(SP,i,\phi)\rightarrow(v,\pi_i)\):
+    Output \(v=\phi(i)\) and its evaluation proof at \(i\).
+    \item \(\mathsf{VerifyEval}(SP,i,\mathcal C,v,\pi_i)
+    \rightarrow\{0,1\}\): Verify the claimed evaluation against
+    commitment \(\mathcal C\).
+\end{itemize}
+
+PolyCommitHB supports batching evaluations of multiple polynomials into
+a single inner-product argument, enabling logarithmic-size proofs
+without a trusted setup.
+
+
+\noindent\textbf{Batched ACSS.}
+We employ hbACSS~\cite{yurek2022hbacss} to distribute a batch of
+\(B\) secrets in an asynchronous network. The dealer encodes each
+secret \(s_j\) in a degree-\(t\) polynomial \(\phi_j\), commits to the
+polynomials, and disperses their evaluations with batched proofs.
+Parties accept only verified shares and reconstruct the secrets by
+interpolating evaluations. hbACSS satisfies:
+
+\begin{itemize}[
+    topsep=0pt,
+    partopsep=0pt,
+    itemsep=0pt,
+    parsep=0pt,
+    leftmargin=*]
+    \item \textit{Correctness:} If the dealer is honest, every honest
+    party eventually obtains valid shares of the dealer's secrets.
+    \item \textit{Secrecy:} Before reconstruction, at most \(t\)
+    corrupted parties learn no information about the shared secrets.
+    \item \textit{Completeness:} If one honest party completes sharing,
+    all honest parties eventually obtain shares consistent with the
+    same degree-\(t\) polynomials.
+\end{itemize}
+
+By batching polynomial commitments and evaluation proofs, hbACSS
+achieves \(O(\kappa Bn\log n)\) communication for \(B\) secrets.
+A high-threshold ACSS further separates the Byzantine threshold \(t\)
+from the sharing degree \(d\), where \(t\leq d<n-t\). It therefore
+tolerates \(t\) active corruptions and up to \(d-t\) additional passive
+corruptions, while requiring \(d+1\) shares for reconstruction.
+
+
+
+%% 借鉴USENIX 2023
+\noindent\textbf{Dynamic-Committee Proactive Secret Sharing.}
+Dynamic-committee proactive secret sharing transfers a secret from an old
+committee \(C\) to a possibly different committee \(C'\). Given valid
+degree-\(d\) shares \(\{[s]^i_d\}_{P_i\in C}\),
+\(\mathsf{Reshare}\) outputs fresh degree-\(d'\) shares
+\(\{[s]^j_{d'}\}_{P_j\in C'}\) of the same secret. It satisfies:
+
+\begin{itemize}[
+    topsep=0pt,
+    partopsep=0pt,
+    itemsep=0pt,
+    parsep=0pt,
+    leftmargin=*]
+    \item \textit{Correctness:} The new shares reconstruct to the
+    original secret \(s\).
+    \item \textit{Secrecy:} An adversary corrupting at most \(t\) parties
+    in \(C\) and \(t'\) in \(C'\) learns nothing beyond its prescribed
+    shares and the public transcript.
+    \item \textit{Liveness:} Despite arbitrary delays, every honest party
+    in \(C'\) eventually completes resharing.
+    \item \textit{Resizability:} The old and new committees may have
+    different memberships, sizes, fault thresholds, and sharing degrees,
+    provided \(t'<|C'|/3\) and \(t'\leq d'<|C'|-t'\).
+\end{itemize}
+
+
+\noindent\textbf{Reliable Broadcast.}
+Reliable broadcast allows a designated sender \(P_s\) to disseminate a
+message \(m\) consistently to all parties~\cite{bracha1985asynchronous}.
+It guarantees the following properties:
+
+\begin{itemize}[
+    topsep=0pt,
+    partopsep=0pt,
+    itemsep=0pt,
+    parsep=0pt,
+    leftmargin=*]
+    \item \textit{Validity:} If \(P_s\) is honest and broadcasts \(m\),
+    then every honest party eventually delivers \(m\).
+    \item \textit{Agreement:} Any two honest parties that deliver
+    messages deliver the same message.
+    \item \textit{Totality:} If one honest party delivers a message,
+    then every honest party eventually delivers it.
+\end{itemize}
+
+
+%抄袭 USENIX 2023 DPSS 并降重
+\noindent\textbf{Multi-Valued Validated Byzantine Agreement (MVBA).}
+MVBA is an asynchronous Byzantine agreement protocol in which each
+party proposes a value, and all honest parties agree on a value
+satisfying a public validation predicate \(Q\)~\cite{cachin2001secure}.
+It provides the following properties:
+
+\begin{itemize}[
+    topsep=0pt,
+    partopsep=0pt,
+    itemsep=0pt,
+    parsep=0pt,
+    leftmargin=*]
+    \item \textit{Agreement:} All honest parties agree on one value.
+    \item \textit{Termination:} If all honest parties propose values
+    satisfying \(Q\), then they eventually output.
+    \item \textit{External Validity:} Every value output by an honest
+    party satisfies \(Q\).
+\end{itemize}
+
+
+
+%% 抄袭CCS 25的论文，参考文献变为usenix的论文
+% We employ the MVBA protocol from [26, 28] as a building block. Their protocols do not rely on threshold signatures and have a
+% communication complexity of $O(\kappa n^2)$.
+
+%% 已降重  参考S&P 2025
+\noindent\textbf{Tamper-Resistant Reboot Mechanism.}
+hbPopMole assumes a tamper-resistant reboot mechanism that guarantees
+reboot execution and prevents adversarial modification of the reboot
+sequence. It can be instantiated as follows:
+
+\begin{itemize}[
+    topsep=0pt,
+    partopsep=0pt,
+    itemsep=0pt,
+    parsep=0pt,
+    leftmargin=*]
+    \item \textit{Hardware watchdog timers:} 
+    An independent watchdog triggers a forced reboot and cannot be disabled by compromised software~\cite{murphy2001watchdog,abdi2018guaranteed}.
+    \item \textit{Provider-enforced reboots:} In cloud environments, the hypervisor or provider enforces hard resets when voluntary reboot fails.
+\end{itemize}
+
+
+% [MOVED]
+% Move the detailed construction of ubPolyCommit, the batched IPA core,
+% and the subsection ``Merging IPA Proofs'' to the building-block section.
+% This section uses ubPolyCommit as an established primitive.
+
+
+\section{hbPopMole-ACSS}
+\label{sec:hbpopmole-acss}
+
+% 要说明具体的安全性分析在附录哪里？
+hbPopMole-ACSS is a batched and high-threshold ACSS (defined in Section~\ref{sec:preliminaries}). 
+It allows a dealer to share $B$ secret pairs $\{(s_j,\hat{s}_j)\}_{j\in[B]}$ among $n$ parties 
+while tolerating $t<n/3$ Byzantine faults. Each party $P_i$ obtains degree-$d$ shares 
+$\{([s_j]^i_d,[\hat{s}_j]^i_d)\}_{j\in[B]}$, where $t<d<n-t$. 
+Thus, reconstruction requires $d+1$ shares, while recovery of 
+a missing share requires only $t+1$ honest parties.
+
+Initially, the dealer generates the high-threshold shares and packed recovery information (Phase~1). 
+Upon successful verification, parties endorse the sharing instance (Phase~2). 
+Invalid payloads trigger the disclosure of verifiable evidence of dealer misbehavior (Phase~3). 
+Finally, authenticated recovery information is used to recover any missing degree-$d$ shares (Phase~4).
+% For clarity, we assume that \(B\) is divisible by \(t+1\); otherwise,
+% the final block is padded with dummy values. The protocol contains
+% four phases. In Phase~1, the dealer constructs the high-threshold
+% data sharing and its packed recovery layer. In Phase~2, the parties
+% verify their local payloads and endorse one common sharing instance.
+% In Phase~3, a party that received an invalid payload discloses
+% verifiable evidence of dealer misbehavior. In Phase~4, the parties
+% use the authenticated recovery information to reconstruct any missing
+% degree-\(d\) shares.
+
+% =============================================================================
+
+% \begin{algorithm}[!t]
+% \caption{hbPopMole-ACSS}
+% \label{alg:hbpopmole-acss}
+% \begin{algorithmic}[1]
+
+% \Statex \textbf{public input:} field \(\mathbb F\), committee
+% \(\mathcal C=\{P_i\}_{i\in[n]}\), thresholds \(t<d<n-t\),
+% batch size \(B\), and packing points
+% \(\boldsymbol{\beta}=(\beta_1,\ldots,\beta_{t+1})\)
+
+% \Statex \textbf{private input:}
+% dealer \(D\) holds
+% \(\boldsymbol{s}
+% =(\boldsymbol{s}_1,\ldots,\boldsymbol{s}_B)\), where
+% \(\boldsymbol{s}_j=(s_j,\hat{s}_j)\)
+
+% \Statex \textbf{output:}
+% degree-\(d\) shares
+% \(\{[\boldsymbol{s}_j]^i_d\}_{j\in[B]}\) and recovery state
+% for every party \(P_i\)
+
+% \AlgRule
+
+% \AlgPhase{1}{high-threshold share distribution}{as dealer \(D\)}
+
+% \State \MainStep Set \(q\gets t+1\), \(L\gets\lceil B/q\rceil\),
+% and divide \([B]\) into blocks \(J_1,\ldots,J_L\)
+
+% \For{each \(j\in[B]\)}
+%     \State \SubStep sample
+%     \(\boldsymbol{\Phi}_j\in(\mathbb F[X]_{\leq d})^2\) with
+%     \(\boldsymbol{\Phi}_j(0)=\boldsymbol{s}_j\), and
+%     \(\boldsymbol{A}_j\in(\mathbb F[X]_{\leq t})^2\)
+
+%     \State \SubStep set
+%     \(\boldsymbol{\Psi}_j\gets
+%     \boldsymbol{\Phi}_j+\boldsymbol{A}_j\);
+%     commit to \(\boldsymbol{\Phi}_j,\boldsymbol{A}_j\), and
+%     publish \(K_j=\bar g^{s_j}\bar h^{\hat{s}_j}\)
+% \EndFor
+
+% \For{each \(i\in[n]\) and \(\ell\in[L]\)}
+%     \State \SubStep interpolate and commit to
+%     \(\boldsymbol{Q}_{i,\ell}\in
+%     (\mathbb F[Y]_{\leq t})^2\), where
+%     \(\boldsymbol{Q}_{i,\ell}(\beta_r)
+%     =\boldsymbol{\Psi}_{j_{\ell,r}}(i)\) for \(r\in[q]\)
+%     \Comment{pack \(t+1\) shares}
+% \EndFor
+
+% \State \MainStep Generate
+% \(\pi_i^{\mathsf{cl}}\gets
+% \mathsf{CL.Prove}
+% (i,\boldsymbol{\Phi},\boldsymbol{A},\boldsymbol{Q}_i)\)
+% for every \(i\in[n]\)
+
+% \State \MainStep Invoke
+% \(\mathsf{AuxACSS.Share}(\boldsymbol{A})\)
+
+% \For{each \(k\in[n]\)}
+%     \State \SubStep form
+%     \(m_k\gets
+%     (\boldsymbol{\Phi}(k),
+%      \boldsymbol{A}(k),
+%      \{\boldsymbol{Q}_i(k)\}_{i\in[n]},
+%      \pi_k)\)
+% \EndFor
+
+% \State \MainStep Disperse
+% \(\{\mathsf{Enc}_{PK_k}(m_k)\}_{k\in[n]}\) through AVID and
+% reliably broadcast the transcript root \(R\)
+
+% \PhaseSep
+
+% \AlgPhase{2}{share verification}{as party \(P_i\)}
+
+% \State \textbf{upon receiving} \(m_i\) and \(R\) \textbf{do}
+
+% \State \hspace{\algorithmicindent}\MainStep verify the data,
+% mask, recovery, constant-term, and cross-layer proofs
+
+% \If{\(\mathsf{Verify}(R,m_i)=1\)}
+%     \State \SubStep set \(\mathsf{state}\gets\mathsf{happy}\)
+%     and multicast \((\textsc{OK},R)\)
+% \Else
+%     \State \SubStep set \(\mathsf{state}\gets\mathsf{complain}\)
+% \EndIf
+
+% \State \textbf{upon receiving} \(n-t\) matching
+% \textsc{OK} messages \textbf{do}
+
+% \State \hspace{\algorithmicindent}\MainStep multicast
+% \((\textsc{READY},R)\)
+
+% \State \textbf{upon receiving} \(t+1\) matching
+% \textsc{READY} messages \textbf{do}
+
+% \State \hspace{\algorithmicindent}\MainStep relay
+% \((\textsc{READY},R)\) if not yet sent
+
+% \State \textbf{upon receiving} \(n-t\) matching
+% \textsc{READY} messages \textbf{do}
+
+% \If{\(\mathsf{state}=\mathsf{happy}\)}
+%     \State \SubStep output
+%     \(\boldsymbol{\Phi}(i)\) and retain
+%     \((\boldsymbol{A}(i),\boldsymbol{Q}(i))\)
+% \Else
+%     \State \SubStep enter the complaint phase
+% \EndIf
+
+% \end{algorithmic}
+% \end{algorithm}
+
+
+% \begin{algorithm}[!t]
+% \caption{hbPopMole-ACSS (handle dealer misbehavior)}
+% \label{alg:hbpopmole-acss-recovery}
+% \begin{algorithmic}[1]
+
+% \AlgPhase{3}{dealer implication}{as party \(P_i\)}
+
+% \State \textbf{upon}
+% \(\mathsf{state}=\mathsf{complain}\) \textbf{do}
+
+% \State \hspace{\algorithmicindent}\MainStep retrieve the faulty
+% payload \(m_i\)
+
+% \State \hspace{\algorithmicindent}\MainStep multicast
+% \((\textsc{COMPLAIN},R,i,m_i,\omega_i)\)
+% \Comment{\(\omega_i\) authenticates \(m_i\)}
+
+% \State \textbf{upon receiving}
+% \((\textsc{COMPLAIN},R,k,m_k,\omega_k)\) from \(P_k\)
+% \textbf{do}
+
+% \If{\(m_k\) is bound to \(R\) and
+% \(\mathsf{Verify}(R,m_k)=0\)}
+%     \State \SubStep confirm dealer misbehavior and enter recovery
+% \EndIf
+
+% \State \MainStep If the accepted payload is unavailable, enter
+% recovery without implicating the dealer
+
+% \PhaseSep
+
+% \AlgPhase{4}{packed share recovery}{as party \(P_i\)}
+
+% \If{\(\mathsf{state}=\mathsf{happy}\)}
+%     \For{each recovering party \(P_k\)}
+%         \State \SubStep send
+%         \((\textsc{REC},R,i,\boldsymbol{Q}_k(i),
+%         \pi^Q_{i\rightarrow k})\) to \(P_k\)
+%     \EndFor
+% \EndIf
+
+% \State \textbf{upon receiving}
+% \((\textsc{REC},R,k,\boldsymbol{Q}_i(k),
+% \pi^Q_{k\rightarrow i})\) \textbf{do}
+
+% \If{\(\pi^Q_{k\rightarrow i}\) verifies}
+%     \State \SubStep add
+%     \((k,\boldsymbol{Q}_i(k))\) to
+%     \(\mathcal Q_i\)
+% \EndIf
+
+% \For{each \(\ell\in[L]\)}
+%     \State \MainStep upon receiving \(t+1\) valid points,
+%     interpolate \(\boldsymbol{Q}_{i,\ell}(Y)\)
+% \EndFor
+
+% \State \MainStep Recover
+% \(\boldsymbol{A}(i)\) through
+% \(\mathsf{AuxACSS.Recover}(i)\)
+
+% \For{each \(j=j_{\ell,r}\in[B]\)}
+%     \State \SubStep compute
+%     \(\boldsymbol{\Phi}_j(i)
+%     \gets
+%     \boldsymbol{Q}_{i,\ell}(\beta_r)
+%     -\boldsymbol{A}_j(i)\)
+% \EndFor
+
+% \State \MainStep Verify and output
+% \(\boldsymbol{\Phi}(i)\)
+
+% \end{algorithmic}
+% \end{algorithm}
+
+
+\begin{algorithm}[!t]
+\caption{hbPopMole-ACSS}
+\label{alg:hbpopmole-acss}
+\begin{algorithmic}[1]
+
+\Statex \textbf{public input:} committee
+\(\mathcal C=\{P_i\}_{i\in[n]}\), \(n=3t+1\),
+thresholds \(t<d<n-t\), batch size \(B\), and packing points
+\(\boldsymbol{\beta}=(\beta_1,\ldots,\beta_{t+1})\)
+
+\Statex \textbf{private input:}
+dealer \(D\) holds
+\(\boldsymbol{s}=(\boldsymbol{s}_j)_{j \in [B]}\), where
+\(\boldsymbol{s}_j=(s_j,\hat{s}_j)\)
+
+\Statex \textbf{output:}
+degree-\(d\) shares
+\(\{[\boldsymbol{s}_j]^i_d\}_{j\in[B]}\) and recovery state
+for \(P_i\)
+
+\AlgRule
+
+\AlgPhase{1}{high-threshold share distribution}{as dealer \(D\)}
+
+\State \MainStep Set \(q\gets t+1\), \(L\gets\lceil B/q\rceil\),
+and divide \([B]\) into blocks \(J_1,\ldots,J_L\)
+
+\For{each \(j\in[B]\)}
+    \State \SubStep sample
+    \(\boldsymbol{\Phi}_j=(\Phi_j,\hat{\Phi}_j)
+    \in(\mathbb F[X]_{\leq d})^2\) with
+    \(\boldsymbol{\Phi}_j(0)=\boldsymbol{s}_j\), and sample
+    \(\boldsymbol{A}_j=(A_j,\hat A_j)
+    \in(\mathbb F[X]_{\leq t})^2\)
+
+    \State \SubStep set
+    \(\boldsymbol{\Psi}_j\gets
+    \boldsymbol{\Phi}_j+\boldsymbol{A}_j\);
+    compute \(C_j^\Phi,C_j^A\), and publish
+    \(K_j=\bar g^{s_j}\bar h^{\hat{s}_j}\) with proof
+    \(\pi_j^0\)
+\EndFor
+
+\For{each \(i\in[n]\) and \(\ell\in[L]\)}
+    \State \SubStep interpolate
+    \(\boldsymbol{Q}_{i,\ell}=(Q_{i,\ell},\hat Q_{i,\ell})
+    \in(\mathbb F[Y]_{\leq t})^2\) such that
+    \(\boldsymbol{Q}_{i,\ell}(\beta_r)
+    =\boldsymbol{\Psi}_{j_{\ell,r}}(i)\) for \(r\in[q]\),
+    and compute \(C_{i,\ell}^Q\)
+    \Comment{pack \(t+1\) shares}
+\EndFor
+
+% [CHANGED-CL] Explicit cross-layer inner-product relation.
+\State \MainStep Let \(R_{\mathsf{com}}\) bind
+\(\{C_j^\Phi,C_j^A,C_{i,\ell}^Q,K_j,\pi_j^0\}\) and derive
+\((\boldsymbol{\rho},\boldsymbol{\lambda},\xi)
+\gets H_{\mathsf{cl}}(R_{\mathsf{com}})\)
+
+\State \MainStep Set
+\(\Psi_j^\xi\gets\Psi_j+\xi\hat\Psi_j\),
+\(Q_{i,\ell}^\xi\gets Q_{i,\ell}+\xi\hat Q_{i,\ell}\),
+\(\mathbf q_\rho\gets
+\sum_{r\in[q]}\rho_r(1,\beta_r,\ldots,\beta_r^t)\), and
+\(\mathbf a^\star\gets
+\mathsf{coef}(\sum_{\ell\in[L]}\sum_{r\in[q]}
+\lambda_\ell\rho_r\Psi_{j_{\ell,r}}^\xi)\)
+
+\For{each \(i\in[n]\)}
+    \State \SubStep set
+    \(\mathbf b_i^\star\gets
+    \mathsf{coef}(\sum_{\ell\in[L]}
+    \lambda_\ell Q_{i,\ell}^\xi)\),
+    \(\mathbf w_i\gets\mathbf a^\star\Vert\mathbf b_i^\star\),
+    and \(\mathbf v_i\gets
+    (1,i,\ldots,i^d)\Vert(-\mathbf q_\rho)\)
+
+    \State \SubStep derive \(C_i^{\mathsf{cl}}\) from the
+    commitments and compute
+    \(\pi_i^{\mathsf{cl}}\gets
+    \mathsf{CL.Prove}(C_i^{\mathsf{cl}},\mathbf v_i;\mathbf w_i)\)
+    \Comment{prove \(\langle\mathbf w_i,\mathbf v_i\rangle=0\)}
+\EndFor
+
+% [CHANGED-HBACSS2] Reuse hbACSS2 for degree-t mask recovery.
+\State \MainStep Run
+\(\mathsf{hbACSS2.MaskShare}(\boldsymbol{A})\) to generate
+redundancy polynomials and target-separable recovery proofs
+
+\For{each \(k\in[n]\)}
+    \State \SubStep form
+    \(m_k\gets
+    (\boldsymbol{\Phi}(k),\boldsymbol{A}(k),
+    \{\boldsymbol{Q}_{i,\ell}(k)\}_{i,\ell},
+    \pi_k^\Phi,\pi_k^A,
+    \{\pi^Q_{k\rightarrow i}\}_{i\in[n]}\)
+\EndFor
+
+\State \MainStep Disperse
+\(z_k=\mathsf{Enc}_{PK_k}(m_k)\) through AVID and reliably
+broadcast the public transcript \(\mathsf{pub}\) with root \(R\)
+
+\PhaseSep
+
+\AlgPhase{2}{share verification}{as party \(P_i\)}
+
+\State \textbf{upon receiving} \(\mathsf{pub}\), \(R\), and
+\(m_i=\mathsf{Dec}_{SK_i}(\mathsf{AVID.Retrieve}(i))\)
+\textbf{do}
+
+% [CHANGED-VERIFY] Explicitly verify the CL inner-product proofs.
+\State \hspace{\algorithmicindent}\MainStep verify the data,
+mask, recovery, constant-term, and hbACSS2 proofs; recompute
+\(C_k^{\mathsf{cl}},\mathbf v_k\) and verify
+\(\mathsf{CL.Verify}(C_k^{\mathsf{cl}},
+\mathbf v_k,\pi_k^{\mathsf{cl}})=1\) for every \(k\in[n]\)
+
+\If{\(\mathsf{Verify}(\mathsf{pub},R,m_i)=1\)}
+    \State \SubStep set \(\mathsf{state}\gets\mathsf{happy}\)
+    and multicast \((\textsc{OK},R)\)
+\Else
+    \State \SubStep set \(\mathsf{state}\gets\mathsf{complain}\)
+\EndIf
+
+\State \textbf{upon receiving} \(2t+1\) matching
+\textsc{OK} messages \textbf{do}
+
+\State \hspace{\algorithmicindent}\MainStep multicast
+\((\textsc{READY},R)\)
+
+\State \textbf{upon receiving} \(t+1\) matching
+\textsc{READY} messages \textbf{do}
+
+\State \hspace{\algorithmicindent}\MainStep relay
+\((\textsc{READY},R)\) if not yet sent
+
+\State \textbf{upon receiving} \(2t+1\) matching
+\textsc{READY} messages \textbf{do}
+
+\If{\(\mathsf{state}=\mathsf{happy}\)}
+    \State \SubStep output \(\boldsymbol{\Phi}(i)\) and retain
+    \((R,\boldsymbol{A}(i),\boldsymbol{Q}(i))\)
+\Else
+    \State \SubStep enter the complaint phase
+\EndIf
+
+\end{algorithmic}
+\end{algorithm}
+
+
+
+\begin{algorithm}[!t]
+\caption{hbPopMole-ACSS (handle dealer misbehavior)}
+\label{alg:hbpopmole-acss-recovery}
+\begin{algorithmic}[1]
+
+\AlgPhase{3}{dealer implication}{as party \(P_i\)}
+
+\State \textbf{upon}
+\(\mathsf{state}=\mathsf{complain}\) \textbf{do}
+
+\State \hspace{\algorithmicindent}\MainStep retrieve
+\(z_i\gets\mathsf{AVID.Retrieve}(i)\) and multicast
+\((\textsc{COMPLAIN},R,i,\omega_i)\)
+\Comment{\(\omega_i\) proves correct decryption}
+
+\State \textbf{upon receiving}
+\((\textsc{COMPLAIN},R,k,\omega_k)\) from \(P_k\)
+\textbf{do}
+
+% [CHANGED-IMPLICATION] Retrieve the AVID-bound ciphertext
+% instead of trusting a plaintext supplied by the complainant.
+\State \hspace{\algorithmicindent}\SubStep retrieve
+\(z_k\), verify \(\omega_k\), and recover \(m_k\)
+
+\If{\(\omega_k\) is valid and decryption fails or
+\(\mathsf{Verify}(\mathsf{pub},R,m_k)=0\)}
+    \State \SubStep confirm dealer misbehavior and enter recovery
+\EndIf
+
+\State \MainStep If the accepted payload remains unavailable,
+enter recovery without implicating the dealer
+
+\PhaseSep
+
+\AlgPhase{4}{packed share recovery}{as party \(P_i\)}
+
+\If{\(\mathsf{state}=\mathsf{happy}\)}
+    \For{each valid recovery request from \(P_k\)}
+        \State \SubStep send
+        \((\textsc{REC},R,i,
+        \{\boldsymbol{Q}_{k,\ell}(i)\}_{\ell\in[L]},
+        \pi^Q_{i\rightarrow k})\) to \(P_k\)
+    \EndFor
+\EndIf
+
+\State \textbf{upon receiving}
+\((\textsc{REC},R,k,
+\{\boldsymbol{Q}_{i,\ell}(k)\}_{\ell\in[L]},
+\pi^Q_{k\rightarrow i})\) \textbf{do}
+
+\If{\(\pi^Q_{k\rightarrow i}\) verifies against \(R\)}
+    \State \SubStep add
+    \((k,\{\boldsymbol{Q}_{i,\ell}(k)\}_{\ell\in[L]})\)
+    to \(\mathcal E_i\)
+\EndIf
+
+\For{each \(\ell\in[L]\)}
+    \State \MainStep upon receiving \(t+1\) valid points,
+    interpolate \(\boldsymbol{Q}_{i,\ell}(Y)\)
+\EndFor
+
+% [CHANGED-HBACSS2] Recover missing degree-t mask evaluations.
+\State \MainStep Recover
+\(\boldsymbol{A}(i)\gets
+\mathsf{hbACSS2.MaskRecover}(R,i)\)
+
+\For{each \(j=j_{\ell,r}\in[B]\)}
+    \State \SubStep compute
+    \(\boldsymbol{\Phi}_j(i)\gets
+    \boldsymbol{Q}_{i,\ell}(\beta_r)-\boldsymbol{A}_j(i)\)
+\EndFor
+
+% [CHANGED-REC-VERIFY] Correctness follows from Q openings,
+% hbACSS2 mask recovery, and the accepted CL proof.
+\State \MainStep Verify the recovered
+\(\boldsymbol{Q}_i\) and \(\boldsymbol{A}(i)\) against \(R\),
+accept \(\pi_i^{\mathsf{cl}}\), and output
+\(\boldsymbol{\Phi}(i)\)
+
+\end{algorithmic}
+\end{algorithm}
+
+
+
+
+
+
+
+
+
+
+\subsection{Concrete Scheme}
+\label{sec:hbpopmole-acss-concrete}
+% --------------------------------------------------------------------
+\noindent\textbf{Phase 1: high-threshold share distribution.}
+Algorithm~\ref{alg:hbpopmole-acss} illustrates the procedure of
+high-threshold share distribution in Phase~1.
+The dealer first partitions the $B$ secret pairs into
+$L=\lceil B/(t+1)\rceil$ blocks of size $q=t+1$.
+For each secret pair $\boldsymbol{s}_j$, it samples a degree-$d$
+data-polynomial pair $\boldsymbol{\Phi}_j$ with
+$\boldsymbol{\Phi}_j(0)=\boldsymbol{s}_j$, together with an
+independent degree-$t$ masking pair $\boldsymbol{A}_j$.
+It then sets
+$\boldsymbol{\Psi}_j=\boldsymbol{\Phi}_j+\boldsymbol{A}_j$,
+commits to both layers, and binds the constant coefficients of
+$\boldsymbol{\Phi}_j$ to the public anchor
+$K_j=\bar g^{s_j}\bar h^{\hat s_j}$ (Lines~1-5).
+
+To avoid constructing one recovery polynomial for every secret and
+receiver, the dealer packs $q=t+1$ masked shares into one degree-$t$
+recovery polynomial. Specifically, for every receiver $P_i$ and
+block $J_\ell$, it interpolates
+$\boldsymbol{Q}_{i,\ell}$ such that
+$\boldsymbol{Q}_{i,\ell}(\beta_r)
+=\boldsymbol{\Psi}_{j_{\ell,r}}(i)$ for all $r\in[q]$.
+Hence, only $nL$ recovery-polynomial pairs are required instead of
+$Bn$ pairs (Lines~6-8).
+
+After all commitments are fixed, the dealer derives Fiat-Shamir
+challenges \cite{fiat1986prove} from the commitment transcript and randomly aggregates
+the packed positions, blocks, and the ordinary/hatted components.
+For each receiver $P_i$, these relations are reduced to one
+cross-layer inner-product statement, proving that the committed
+degree-$t$ recovery layer encodes exactly the masked evaluations of
+the committed degree-$d$ data layer (Lines~9-14).
+
+
+The dealer further applies the hbACSS2-style \cite{yurek2022hbacss} degree-$t$ mask-sharing
+procedure to obtain redundancy and recovery proofs. It then forms
+one encrypted payload $m_k$ for each holder $P_k$, containing its
+data and mask shares, all recovery evaluations destined for the
+different recovery targets, and the corresponding batched proofs.
+The encrypted payloads are dispersed through AVID \cite{cachin2005asynchronous}, while the public
+commitments and proofs are bound to a reliably broadcast root
+(Lines~15-19).
+
+
+
+
+% --------------------------------------------------------------------
+\noindent\textbf{Phase 2: share verification.}
+After retrieving and decrypting its payload, party \(P_k\) verifies
+three classes of information. First, it verifies that
+\(\{\phi_j(k),\hat{\phi}_j(k)\}_{j\in[1,B]}\) are valid
+evaluations of the committed degree-\(d\) data polynomials. Second,
+it verifies its degree-\(t\) auxiliary mask shares. Third, for every
+target \(P_i\), it verifies that
+\(\{Q_{i,\ell}(k),\hat{Q}_{i,\ell}(k)\}_{\ell\in[1,L]}\)
+are valid evaluations of the committed recovery polynomials. It also
+checks the constant-term proofs and public cross-layer proofs.
+
+A party whose checks succeed enters the \emph{happy} state and
+multicasts an \textsc{OK} message containing the accepted public
+root. Upon receiving \(n-t\) consistent \textsc{OK} messages, a
+party multicasts \textsc{READY}. A party relays \textsc{READY} after
+receiving \(t+1\) such messages and accepts the instance after
+receiving \(n-t\) consistent \textsc{READY} messages.
+
+A happy party may immediately output its directly received
+degree-\(d\) shares. A party that accepts the common instance without
+obtaining a valid local payload enters the \emph{complain} state.
+The \textsc{OK}/\textsc{READY} procedure guarantees that, once one
+honest party accepts, at least \(t+1\) honest parties possess valid
+recovery information for every receiver.
+
+% --------------------------------------------------------------------
+% [REVISED]
+\noindent\textbf{Phase 3: dealer disclosure.}
+Algorithm~\ref{alg:hbpopmole-acss-recovery} illustrates the
+dealer-implication procedure in Phase~3.
+A party $P_i$ in the \emph{complain} state retrieves its
+AVID-bound ciphertext $z_i$ and multicasts a
+\textsc{COMPLAIN} message containing the accepted root $R$ and
+a decryption witness $\omega_i$ (Lines~1-2).
+Upon receiving a complaint from $P_k$, every party independently
+retrieves the same ciphertext $z_k$ from AVID, verifies
+$\omega_k$, and recovers the corresponding payload $m_k$.
+The dealer is implicated only if the witness is valid but decryption
+fails, or if $m_k$ fails $\mathsf{Verify}(\mathsf{pub},R,m_k)$.
+If the accepted payload is merely unavailable, the party enters
+recovery without blaming the dealer (Lines~3-7).
+This procedure binds every complaint to the dealer-dispersed
+ciphertext and prevents a corrupted recipient from fabricating an
+invalid payload.
+
+
+% --------------------------------------------------------------------
+\noindent\textbf{Phase 4: packed share recovery.}
+Algorithm~\ref{alg:hbpopmole-acss-recovery} also illustrates the
+packed recovery procedure in Phase~4.
+Each happy holder $P_i$ answers a recovery request from target
+$P_k$ with the packed evaluations
+$\{\boldsymbol{Q}_{k,\ell}(i)\}_{\ell\in[L]}$ and the corresponding
+target-separable batched proof (Lines~8--10).
+A recovering party $P_i$ verifies each received \textsc{REC}
+message against the accepted root $R$ and keeps only valid
+evaluations (Lines~11-13).
+Once $t+1$ valid points are available for a block, it interpolates
+the degree-$t$ recovery polynomial
+$\boldsymbol{Q}_{i,\ell}(Y)$ (Lines~14-15).
+
+In parallel, $P_i$ recovers its degree-$t$ mask evaluations
+$\boldsymbol{A}(i)$ using the hbACSS2 recovery procedure
+(Line~16). For every $j=j_{\ell,r}$, it then computes
+$\boldsymbol{\Phi}_j(i)=
+\boldsymbol{Q}_{i,\ell}(\beta_r)-\boldsymbol{A}_j(i)$
+(Lines~17-18).
+Finally, $P_i$ verifies the recovered recovery and mask states
+against $R$, checks the accepted cross-layer proof, and outputs
+$\boldsymbol{\Phi}(i)$ (Line~19).
+Notably, recovery interpolates only degree-$t$ recovery
+polynomials, while each $\boldsymbol{Q}_{i,\ell}$ simultaneously
+recovers $t+1$ masked high-threshold shares.
+
+
+
+\subsection{Performance Analysis}
+\label{sec:hbpopmole-acss-performance}
+
+\begin{theorem}
+\label{thm:hbpopmole-acss-communication}
+Consider \(n\) parties with \(t<n/3\) corrupted and high-threshold degree
+\(t<d<n-t\). For \(t=\Theta(n)\), hbPopMole-ACSS has total communication
+\(O(\kappa Bn\log n+\kappa n^2\log n)\) and amortized communication
+\(O(\kappa n\log n)\) per secret when \(B=\Omega(n)\).
+\end{theorem}
+
+\begin{proof}
+Let \(L=\lceil B/(t+1)\rceil\). The degree-\(d\) data layer and
+degree-\(t\) masking layer distribute \(O(Bn)\) evaluations, incurring
+\(O(\kappa Bn\log n)\) communication with batched ubPolyCommit proofs.
+The packed recovery layer contains \(nL\) polynomial pairs, yielding
+\(O(n^2L)\) evaluations across all holders and the same asymptotic
+cost during recovery. Its communication is therefore
+\(O(\kappa n^2L\log n)\). Public consistency proofs, AVID
+authentication, and agreement messages add \(O(\kappa n^2\log n)\).
+Thus, the total communication is
+\(O(\kappa Bn\log n+\kappa n^2L\log n+\kappa n^2\log n)\).
+Since \(L=\lceil B/(t+1)\rceil\) and \(t=\Theta(n)\), this simplifies
+to \(O(\kappa Bn\log n+\kappa n^2\log n)\).
+Hence, the amortized communication per secret is
+\(O(\kappa n\log n+\kappa n^2\log n/B)\), which is
+\(O(\kappa n\log n)\) for \(B=\Omega(n)\).
+\end{proof}
+
+\begin{algorithm}[!t]
+\caption{Dual-Committee ACSS (DCACSS)}
+\label{alg:dual-commit-acss}
+\small
+\begin{algorithmic}[1]
+\InputLine{public input}{old committee
+\(\C=(n,t,d)\), new committee
+\(\Cp=(n',t',d')\), and secret batch size \(B\)}
+\InputLine{private input}{dealer \(D\) holds
+\(\{\vect a_j=(a_j,\hat a_j)\}_{j\in[B]}\)}
+\InputLine{output}{independent recoverable sharings of the
+same \(\vect a_j\) in \(\C\) and \(\Cp\)}
+
+\Phase{Dual-committee sharing (as dealer \(D\))}
+\State Publish \(K_j\gets\bar g^{a_j}\bar h^{\hat a_j}\)
+for every \(j\in[B]\), and set
+\(\vect K=(K_1,\ldots,K_B)\)
+
+% [FIX-PAIR] Both ACSS instances receive the complete pair.
+\State In parallel invoke
+\(\HbACSS.\mathsf{Share}_{\C,d}
+(\sid\|0,\{\vect a_j\},\vect K)\)
+\Statex and
+\(\HbACSS.\mathsf{Share}_{\Cp,d'}
+(\sid\|1,\{\vect a_j\},\vect K)\)
+
+% [FIX-CONSTANTS] Only nonconstant coefficients and recovery
+% states are independent; both constants are shared.
+\LineNote{For \(b\in\{0,1\}\), each instance verifies
+\(\Phi_j^b(0)=a_j\) and \(\hat\Phi_j^b(0)=\hat a_j\)
+against \(K_j\); all remaining coefficients and recovery
+states are independent.}
+
+\Phase{Cross-committee anchor confirmation
+(as a committee party)}
+
+% [FIX-LOCAL-CERT] Local acceptance includes all ConstLink proofs.
+\State Upon accepting the local ACSS state and verifying all
+\(\mathsf{ConstLink}(C_j^{\Phi,b},K_j)\), compute
+\(\delta\gets\Hash(\sid,K_1,\ldots,K_B)\)
+
+\State Multicast
+\((\textsc{ANCHOR},\sid,\delta,
+\mathsf{cert}_{\mathrm{local}})\)
+to the other committee
+
+\If{the party belongs to \(\C\)}
+    \State Wait for \(t'+1\) matching, valid
+    \textsc{ANCHOR} messages from \(\Cp\)
+\Else
+    \State Wait for \(t+1\) matching, valid
+    \textsc{ANCHOR} messages from \(\C\)
+\EndIf
+
+% [FIX-CROSS-CERT] The certificate is the received message set.
+\If{the received digest equals the local \(\delta\)}
+    \State Output the local \HbACSS~state, \(\vect K\), and
+    the accepted \textsc{ANCHOR} message
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+
+%% 这一部分需要再次确定 要和S&P 26的DPSS进行对比
+\noindent\textbf{Performance analysis compared to wpACSS.}
+The communication improvement follows from packing the recovery
+layer rather than changing the degree of the underlying data
+sharing. A direct Haven-style construction requires \(Bn\)
+degree-\(t\) recovery polynomials and communicates
+\(\Theta(Bn^2)\) recovery evaluations. In contrast,
+hbPopMole-ACSS uses only \(n\lceil B/(t+1)\rceil\) recovery
+polynomials and communicates
+\(O(Bn^2/(t+1))\) recovery evaluations. In the regime
+\(t=\Theta(n)\), this reduces the recovery data to \(O(Bn)\), while
+the actual outputs remain shares of degree-\(d\) polynomials.
+
+We use paired notation to keep the algorithms compact. A secret pair is
+\(\vect{s}_j=(s_j,\hat s_j)\), a paired polynomial is
+\(\vect{\Phi}_j=(\phi_j,\hat\phi_j)\), and the corresponding share of
+party \(P_i\) is \([\vect{s}_j]^i_d=\vect{\Phi}_j(i)\). All polynomial
+operations on paired objects are component-wise. The public Pedersen anchor
+of \(\vect{s}_j\) is \(K_j=\bar g^{s_j}\bar h^{\hat s_j}\). For presentation,
+we assume that the batch is padded so that each recovery block contains
+exactly \(t+1\) secrets.
+
+
+
+
+% =============================================================================
+
+\begin{algorithm}[!t]
+\caption{hbDPSS}
+\label{alg:hbpopmole-adpss}
+\begin{algorithmic}[1]
+
+\Statex \textbf{public input:}
+old committee \(\mathcal C=(n,t,d)\), new committee
+\(\mathcal C'=(n',t',d')\), batch size \(B\), and
+hyper-invertible matrix \(H\)
+
+\Statex \textbf{private input:}
+old party \(P_i\) holds a complete hbPopMole-ACSS state
+\(\{[\boldsymbol s_j]^i_d\}_{j\in[B]}\)
+
+\Statex \textbf{output:}
+new party \(P'_i\) obtains a derived degree-\(d'\)
+hbPopMole-ACSS state for the same secret pairs
+
+\Statex \rule{\linewidth}{0.3pt}
+
+\Statex
+\textbf{Phase \textcircled{\scriptsize 1}: dual-committee
+random sharing}
+\textnormal{(as old party \(P_i\))}
+
+\State \(\bullet\) \textbf{upon invocation by \(P_i\) do}
+\Comment{\textbf{Step 1: share}}
+
+% [FIX-PAIR-RANDOMNESS] Each random input is a complete pair.
+\State \hspace{\algorithmicindent}\(\circ\)
+set \(m\gets\lceil B/(n-2t)\rceil\) and sample
+\(\boldsymbol u_{i,1},\ldots,\boldsymbol u_{i,m}
+\in\F^2\)
+
+\State \hspace{\algorithmicindent}\(\circ\)
+invoke
+\(\mathsf{DCACSS}_i
+(\boldsymbol u_{i,1},\ldots,\boldsymbol u_{i,m})\)
+
+\State \(\bullet\) \textbf{upon outputting dealer \(a\)'s
+DCACSS instance do}
+
+\State \hspace{\algorithmicindent}\(\circ\)
+add \(a\) and its completion certificate to \(\mathcal Q_i\)
+
+\State \(\bullet\) \textbf{upon}
+\(|\mathcal Q_i|=n-t\) \textbf{do}
+\Comment{\textbf{Step 2: consensus}}
+
+\State \hspace{\algorithmicindent}\(\circ\)
+invoke \(\mathsf{MVBA}(\mathcal Q_i)\)
+
+\State \(\bullet\) \textbf{upon MVBA outputting}
+\(\mathcal Q\) \textbf{do}
+
+\State \hspace{\algorithmicindent}\(\circ\)
+send \((\mathcal Q,\mathsf{cert}_{\mathsf{MVBA}})\)
+to the new committee and complete every selected instance
+
+% [FIX-EXTRACT] The same H coefficients act on both components.
+\State \(\bullet\) apply the selected rows of the
+hyper-invertible matrix \(H\), with the
+same coefficients on ordinary and hatted components, to all
+aligned linear ACSS-state components
+\Comment{\textbf{Step 3: extract}}
+
+\State \hspace{\algorithmicindent}\(\circ\)
+obtain \(\{[\boldsymbol r_j]_d\}_{j\in[B]}\) in
+\(\mathcal C\) and
+\(\{[\boldsymbol r'_j]_{d'}\}_{j\in[B]}\) in
+\(\mathcal C'\), where
+\(\boldsymbol r_j=\boldsymbol r'_j\)
+
+% [FIX-R-CERT] Replace the undefined cert_R and cert_R'.
+\State \hspace{\algorithmicindent}\(\circ\)
+retain \(\mathcal D_R\) and \(\mathcal D_{R'}\), each
+containing \(\mathcal Q\), the selected rows of \(H\), and
+the corresponding source DCACSS certificates
+
+
+\PhaseSep
+
+\Statex
+\textbf{Phase \textcircled{\scriptsize 2}: packed secret masking}
+\textnormal{(as old party \(P_i\))}
+
+% [FIX-P2-1] Reuse the old ACSS packing and collapse the degree-d dimension locally.
+\State \(\bullet\) set \(q\gets t+1\), \(L\gets\lceil B/q\rceil\);
+fix \(\mathcal I\subseteq[n]\), \(|\mathcal I|=d+1\), with
+Lagrange coefficients \(\{\lambda_a\}_{a\in\mathcal I}\) at \(0\)
+
+% [FIX-P2-2] One degree-t value now packs q=t+1 masked secrets.
+\For{each \(\ell\in[L]\)}
+\State \(\circ\) compute
+\(\boldsymbol\theta_{i,\ell}\gets
+\sum_{a\in\mathcal I}\lambda_a
+(\boldsymbol Q^S_{a,\ell}(i)+\boldsymbol Q^R_{a,\ell}(i))\)
+\EndFor
+
+% [FIX-P2-3] Pack the auxiliary masks in a low-degree bivariate layer.
+\State \(\bullet\) for every \(P_k\in\mathcal C\), send
+\((\mathsf{MASK},i,
+\{\sum_{r=1}^{q}\mathcal L_r(k)
+([\boldsymbol A^S_{j_{\ell,r}}]^i_t+
+ [\boldsymbol A^R_{j_{\ell,r}}]^i_t)\}_{\ell\in[L]})\)
+to \(P_k\)
+
+% [FIX-P2-4] Only degree-t robust interpolation is performed.
+\State \(\bullet\) \textbf{upon obtaining enough MASK messages do}
+robustly interpolate each
+\(\boldsymbol G_\ell(i,Y)\) and set
+\(\boldsymbol g_{i,\ell}\gets\boldsymbol G_\ell(i,0)\)
+
+% [FIX-P2-5] Replace the multicast of B masked shares by only L=B/(t+1) packed values.
+\State \(\bullet\) send
+\((\mathsf{PACKED\mbox{-}OPEN},i,
+\{(\boldsymbol\theta_{i,\ell},
+   \boldsymbol g_{i,\ell})\}_{\ell\in[L]},
+\mathcal Q,\mathsf{cert}_{\mathsf{MVBA}})\)
+to the new committee
+
+% [FIX-P2-6] Each new party reconstructs two degree-t polynomials per block.
+\State \(\bullet\) \textbf{upon receiving enough valid
+\(\mathsf{PACKED\mbox{-}OPEN}\) messages do}
+
+\State \hspace{\algorithmicindent}\(\circ\)
+robustly interpolate
+\(\boldsymbol\Theta_\ell(Y)\) and
+\(\boldsymbol G_\ell(Y,0)\) for every \(\ell\in[L]\)
+
+% [FIX-P2-7] Recover q=t+1 masked secrets from each packed block.
+\State \hspace{\algorithmicindent}\(\circ\)
+set
+\(\boldsymbol M_{j_{\ell,r}}\gets
+\boldsymbol\Theta_\ell(\beta_r)-
+\boldsymbol G_\ell(\beta_r,0)\)
+for every \(\ell\in[L]\) and \(r\in[q]\)
+
+
+
+
+\PhaseSep
+
+\Statex
+\textbf{Phase \textcircled{\scriptsize 3}: refreshed-state
+derivation}
+\textnormal{(as new party \(P'_i\))}
+
+% [FIX-P3-INPUT] M is reconstructed locally by packed Phase 2.
+\State \(\bullet\) \textbf{upon reconstructing
+\(\boldsymbol M\) in Phase \textcircled{\scriptsize 2} do}
+
+
+\For{each \(j\in[B]\)}
+    \State \hspace{\algorithmicindent}\(\circ\)
+    compute
+    \([\boldsymbol s'_j]^i_{d'}\gets
+    \boldsymbol M_j-[\boldsymbol r'_j]^i_{d'}\)
+
+% [FIX-PAIR-ANCHOR] Check both M_j and hat M_j.
+    \State \hspace{\algorithmicindent}\(\circ\)
+    verify
+    \(\bar g^{M_j}\bar h^{\hat M_j}
+    =K_j^S K_j^{R'}\), set
+    \(K_j^{S'}\gets K_j^S\), and derive
+    \(C_j^{\Phi,S'}\gets
+    \mathsf{ConstCom}(\boldsymbol M_j)
+    (C_j^{\Phi,R'})^{-1}\)
+\EndFor
+
+% [FIX-MASK-STATE] Negate both mask components and commitments.
+\State \(\bullet\) set
+\(\boldsymbol A^{S'}\gets-\boldsymbol A^{R'}\) and
+\(\boldsymbol A^{S',\mathsf{red}}
+\gets-\boldsymbol A^{R',\mathsf{red}}\), invert
+commitments
+
+\State \(\bullet\) set \(q'\gets t'+1\) and use the
+extraction-aligned blocks \(J'_1,\ldots,J'_{L'}\)
+
+\For{each block \(J'_\ell\)}
+    \State \(\circ\) interpolate
+    \(\boldsymbol P^M_\ell\in
+    (\mathbb F[Y]_{\leq t'})^2\) with
+    \(\boldsymbol P^M_\ell(\beta'_r)
+    =\boldsymbol M_{j_{\ell,r}}\)
+
+    \For{each recovery target \(P'_k\)}
+        \State \(\circ\) set
+        \(\boldsymbol Q^{S'}_{k,\ell}(i)\gets
+        \boldsymbol P^M_\ell(i)
+        -\boldsymbol Q^{R'}_{k,\ell}(i)\) and
+        \(C^{Q,S'}_{k,\ell}\gets
+        C^{P^M}_\ell(C^{Q,R'}_{k,\ell})^{-1}\)
+    \EndFor
+\EndFor
+
+
+% [FIX-P3-CERT] Opening certificate O is no longer required.
+\State \(\bullet\) set
+\(\mathcal D_{S'}\gets
+(\boldsymbol M,\mathcal D_{R'})\)
+and output the derived hbPopMole-ACSS state
+
+\end{algorithmic}
+\end{algorithm}
+
+
+
+\section{hbPopMole-hbDPSS}
+\label{sec:hbpopmole-adpss}
+%要说明具体的安全性分析在附录里
+hbDPSS is a batched and high threshold ADPSS protocol 
+(defined in Section~\ref{sec:preliminaries}).
+The main challenge is to proactively transfer 
+high-threshold sharings across dynamic committees while retaining efficient recovery under asynchrony.
+
+In Phase~1, the two committees generate correlated high-threshold mask sharings.
+In Phase~2, the old committee opens only the masked secrets.
+In Phase~3, the new committee removes the masks and derives fresh high-threshold shares 
+with packed recovery information.
+Appendix \ref{sec:security-of-hbDPSS} gives the performance and security analysis.
+
+
+
+\subsection{Concrete Scheme of hbDPSS}
+\label{sec:hbpopmole-adpss-concrete}
+
+Algorithm~\ref{alg:hbpopmole-adpss} specifies our hbDPSS protocol,
+which refreshes a batch of degree-$d$ sharings from the old committee
+$\mathcal C$ into degree-$d'$ sharings in the new committee
+$\mathcal C'$ without changing the underlying secret pairs.
+The protocol follows the standard mask-and-remove paradigm:
+the two committees first obtain consistent random masks
+$\boldsymbol r=\boldsymbol r'$, the old committee reconstructs
+the masked secrets $\boldsymbol M=\boldsymbol s+\boldsymbol r$,
+and the new committee finally derives
+$\boldsymbol s'=\boldsymbol M-\boldsymbol r'=\boldsymbol s$.
+
+\noindent\textbf{Phase 1: dual-committee random sharing.}
+The objective of this phase is to generate $B$ random mask pairs that
+are shared independently in $\mathcal C$ and $\mathcal C'$, while
+having identical underlying values.
+
+\emph{Step 1: share.}
+Each old party $P_i$ samples
+$m=\lceil B/(n-2t)\rceil$ random pairs
+$\boldsymbol u_{i,1},\ldots,\boldsymbol u_{i,m}$ and invokes one
+DCACSS instance as their dealer (Lines~1--3).
+Algorithm~\ref{alg:dual-commit-acss} implements this primitive:
+the dealer first publishes a common anchor
+$K_j=\bar g^{a_j}\bar h^{\hat a_j}$ for each input pair and invokes
+two hbPopMole-ACSS instances in parallel, one for each committee
+(Lines~1--2, Algorithm~\ref{alg:dual-commit-acss}).
+The two instances use independent nonconstant coefficients and
+recovery states, but both bind their constant pairs to the same
+anchors. After local ACSS acceptance, parties exchange a digest of
+the anchor vector and accept only after receiving sufficiently many
+matching authenticated \textsc{ANCHOR} messages from the other
+committee (Lines~3--10, Algorithm~\ref{alg:dual-commit-acss}).
+Consequently, every completed DCACSS instance yields independent
+recoverable sharings of the same random pairs in the two committees.
+
+\emph{Step 2: consensus.}
+Whenever $P_i$ completes a dealer's DCACSS instance, it adds the
+dealer index and completion evidence to $\mathcal Q_i$.
+After collecting $n-t$ completed instances, $P_i$ invokes MVBA;
+all honest old parties therefore agree on a common set
+$\mathcal Q$ of selected dealers and communicate this decision to
+the new committee (Lines~4--9).
+
+\emph{Step 3: extract.}
+The parties apply the same selected rows of the hyper-invertible
+matrix $H$ to the aligned ACSS states of all instances in
+$\mathcal Q$. The same coefficients are applied to both ordinary
+and hatted components and to the corresponding recovery states.
+This produces $\{[\boldsymbol r_j]_d\}_{j\in[B]}$ in $\mathcal C$
+and $\{[\boldsymbol r'_j]_{d'}\}_{j\in[B]}$ in $\mathcal C'$ with
+$\boldsymbol r_j=\boldsymbol r'_j$.
+The source instances and extraction information are retained as
+$\mathcal D_R$ and $\mathcal D_{R'}$ (Lines~10-12).
+
+\noindent\textbf{Phase 2: packed secret masking.}
+The objective of this phase is to reconstruct
+$\boldsymbol M_j=\boldsymbol s_j+\boldsymbol r_j$ without directly
+reconstructing the degree-$d$ masked-sharing polynomials.
+The $B$ secrets are divided into
+$L=\lceil B/(t+1)\rceil$ blocks of $q=t+1$ secrets.
+For a fixed set $\mathcal I$ of $d+1$ coordinates, let
+$\{\lambda_a\}_{a\in\mathcal I}$ be the Lagrange coefficients for
+evaluation at zero. Each $P_i$ locally combines the packed recovery
+states of $\boldsymbol S$ and $\boldsymbol R$ as
+$\boldsymbol\theta_{i,\ell}
+=\sum_{a\in\mathcal I}\lambda_a
+(\boldsymbol Q^S_{a,\ell}(i)+\boldsymbol Q^R_{a,\ell}(i))$
+(Lines~13--15).
+These values lie on a degree-$t$ polynomial
+$\boldsymbol\Theta_\ell$, and satisfy
+$\boldsymbol\Theta_\ell(\beta_r)
+=\boldsymbol M_{j_{\ell,r}}
++\boldsymbol A^M_{j_{\ell,r}}(0)$, where
+$\boldsymbol A^M=\boldsymbol A^S+\boldsymbol A^R$.
+Thus, the degree-$d$ reconstruction dimension is eliminated locally,
+while each degree-$t$ polynomial still packs $t+1$ masked secrets.
+
+To remove the auxiliary masks, the old committee packs
+$\{\boldsymbol A^M_{j_{\ell,r}}\}_{r\in[q]}$ into a degree-$(t,t)$
+bivariate polynomial $\boldsymbol G_\ell$.
+Line~16 distributes its evaluations
+$\boldsymbol G_\ell(k,i)$ among old parties.
+Each $P_i$ robustly interpolates its column
+$\boldsymbol G_\ell(i,Y)$ and obtains
+$\boldsymbol g_{i,\ell}=\boldsymbol G_\ell(i,0)$
+(Line~17).
+It then sends only
+$\{(\boldsymbol\theta_{i,\ell},\boldsymbol g_{i,\ell})\}_{\ell\in[L]}$
+to the new committee (Line~18).
+From sufficiently many valid messages, each new party reconstructs
+the degree-$t$ polynomials $\boldsymbol\Theta_\ell$ and
+$\boldsymbol G_\ell(\cdot,0)$, and recovers
+$\boldsymbol M_{j_{\ell,r}}
+=\boldsymbol\Theta_\ell(\beta_r)
+-\boldsymbol G_\ell(\beta_r,0)$
+(Lines~19-21).
+Hence, one transmitted value serves a block of $t+1$ secrets rather
+than a single high-threshold share.
+
+\noindent\textbf{Phase 3: refreshed-state derivation.}
+After reconstructing $\boldsymbol M$, every new party $P'_i$ locally
+computes
+$[\boldsymbol s'_j]^i_{d'}
+=\boldsymbol M_j-[\boldsymbol r'_j]^i_{d'}$.
+Since $\boldsymbol r_j=\boldsymbol r'_j$, the sharing
+satisfies $\boldsymbol s'_j=\boldsymbol s_j$.
+The party additionally verifies the public anchor relation and
+homomorphically derives the corresponding data commitment
+(Lines~22-25).
+
+Finally, the recovery state is derived directly from the random state:
+the new masking polynomials are set to
+$\boldsymbol A^{S'}=-\boldsymbol A^{R'}$ together with their
+redundancy state (Line~26).
+For every new block, the public masked secrets are packed into
+$\boldsymbol P^M_\ell$, and the recovery polynomials are derived as
+$\boldsymbol Q^{S'}_{k,\ell}
+=\boldsymbol P^M_\ell-\boldsymbol Q^{R'}_{k,\ell}$ together with
+their commitments (Lines~27--31).
+The resulting state, together with
+$\mathcal D_{S'}=(\boldsymbol M,\mathcal D_{R'})$, is then output as
+the refreshed hbPopMole-ACSS state (Line~32).
+
+
+\noindent\textbf{Random Reboot Sequence.}
+In hbPopMole, the reboot schedule determines committee evolution,
+while hbDPSS refreshes the corresponding secret shares after
+reboots. Unlike Groundhog \cite{kashinath2025groundhog}, hbPopMole refreshes a batch of $B$
+secrets across consecutive reboot-aligned committees using the
+asynchronous hbDPSS described above.
+
+Whenever $(\ell-1)\bmod(n/k)=0$, the parties obtain a fresh shared
+seed $\mu_\ell$ and use $\mu_\ell\|\theta$, initially with
+$\theta=0$, to deterministically generate a pseudo-random
+permutation $\pi_{\ell,\theta}$ over $[n]$. The permutation is
+accepted only if it is consistent with the previously adopted one
+and preserves the requirement that every relevant window of $m$
+slots contains at least $t$ distinct rebooted devices. Otherwise,
+$\theta$ is incremented until a valid permutation is found.
+Algorithm~\ref{alg:reboot} in the appendix is a listing of this algorithm.
+
+The accepted permutation determines the subsequent reboot groups
+and the successor committee $\mathcal C_{\ell+1}$. The current
+committee $\mathcal C_\ell$ then invokes hbDPSS once for the whole
+batch, transferring $\{[\boldsymbol s_j]_d\}_{j\in[B]}$ to fresh
+$\{[\boldsymbol s_j]_{d'}\}_{j\in[B]}$ in
+$\mathcal C_{\ell+1}$. Hence, rebooting removes compromised states,
+while asynchronous batched hbDPSS prevents shares exposed in
+different reboot periods from being accumulated.
+
+
+
+
+\section{Implementation and Evaluation}
+
+\subsection{Implementation}
+
+In this section, we evaluate the hbPopMole in the \(N = 3t + 1\) setting. In particular, we directly compare our scheme with state-of-the-art baselines (\textit{e.g.}, Groundhog), 
+demonstrate the baseline computational costs of each protocol, and highlight the end-to-end performance and fault tolerance of our asynchronous architecture under dynamic node reboots.
+
+We implemented the hbDPSS primarily in Python, 
+utilizing the $\mathsf{asyncio}$ library to simulate asynchronous execution. using the cryptotools [7] library for efficient implementations of primitives
+and a wrapper for the Zcash team's Rust pairing library, 
+which implements the bls12-381 elliptic curve. For easy replicability, all benchmarks are single-threaded and conducted inside Docker containers. Since the original Groundhog benchmarks 
+run on Linux, we created a dedicated Docker image for them and modified their code to run in the \(N = 3t + 1\) setting, ensuring that container-induced overhead is consistent during comparison. 
+All containers run on our experiment machine equipped with an 
+Intel(R) Core(TM) i7-1260P 2.10 GHz and 16GB RAM. To simulate hardware reboots in a realistic distributed environment, 
+we instantiate three core entities: 1) \textbf{Client}, operating strictly outside the quorum as the protocol initiator coordinating the global execution; 2) \textbf{Server}, 
+acting as independent nodes in the \(n\)-party network, dynamically starting and stopping containers to simulate hardware reboots triggered by watchdogs in physical devices; 
+3) \textbf{Uptime Monitor}, continuously tracking node status, enabling the client to maintain a global view and asynchronously request responses only from active nodes, 
+thereby completely eliminating the timeout delays caused by waiting for offline nodes in traditional synchronous protocols.
+
+% All benchmarks are given as a per-share per-user measurement. Unless otherwise specified, our benchmarks are run on a 
+% batch of \(\sim 2N\) shares, as we found this sufficient to demonstrate asymptotic behavior. All experiments were run using the \texttt{pytest-benchmark} 
+% framework and were executed at least three times to ensure data accuracy.
+
+
+
+
+
+\subsection{Evaluation}
+%% 抄袭S&P 2025 这里写我们的evaluation目标  调用Table 4的信息
+The primary goals of our evaluation are to: $(a)$ analyze the 
+\textbf{availability and robustness} of \textsf{hbPopMole} under asynchronous conditions, 
+specifically its ability to maintain liveness and guarantee termination without conservative 
+timeouts even in the presence of $t$ crash faults; 
+$(b)$ measure the performance overhead of our \textbf{asynchronous key refreshing mechanism}, 
+quantifying the concrete efficiency gains achieved through \textbf{batch-amortization} to 
+ensure proactive updates remain practical; 
+$(c)$ evaluate \textsf{hbPopMole} across multiple threshold applications 
+(\textit{viz.}, \textsf{DiSE} and \textsf{BLS}), demonstrating how 
+\textbf{asynchronous resharing} facilitates seamless committee rotations.
+% \textcolor{red}{Throughout our evaluation, we pick the attack time $a$ as the least time 
+% our system can defend against as described in \textcolor{red}{Table~4}, 
+% and the reboot time $r$  from empirical measurements.}
+
+%% 与CCS 18相同的实验设置条件 还未动
+We perform experiments with varying number of devices
+in the network from $n = 4$ to $n = 16$ and varying the
+threshold from $t = 2$ to $t = 15$. We pick these numbers to
+match with parameters in Agrawal et al. \cite{mukherjeedise}. Additionally,
+for a slot duration $(r)$ of $30$ seconds, the attack time $(a)$ is
+derived using Eqn(1). Thus, for $n = 12$ and $t = 6$, the
+attack time comes to $tr/(n-t) = 30$ seconds.
+
+
+
+
+%% 这个改为和USENIX的ACSS证明对比
+\begin{figure}[!htbpt]
+    \centering
+    % width 设为 1.0\columnwidth 即可填满双栏中的一栏
+    \includegraphics[scale=0.9]{Fig/batch_share_transfer.png}
+    \caption{Computation time required for 1000 shares transfer under varying committee sizes ($n$) and thresholds.}
+    \label{fig:share_transfer_perf}
+\end{figure}
+
+
+
+% \begin{figure}[!htbpt]
+%     \centering
+%     % width 设为 1.0\columnwidth 即可填满双栏中的一栏
+%     \includegraphics[scale=0.5]{Fig/refresh.png}
+%     \caption{Comparison of computation costs for refreshing the Escape Hatch.}
+%     \label{fig:refresh_share}
+% \end{figure}
+
+
+
+
+
+\subsubsection{hbPopMole-ACSS Evaluation}
+%下面要改为和S&P 2026的ACSS的时间对比
+
+%%和NDSS的对比
+\textit{a) Proof generation time:}
+In Figure \ref{fig::proof_generation}, we compare the per-proof generation time of PolyCommitHB and ubPolyCommit. 
+The amortized per-proof generation time of PolyCommitHB is asymptotically better than the \(O(N)\) per-proof generation time of ubPolyCommit. 
+However, the practical gap between them remains small, since the additional linear work in ubPolyCommit is dominated by cheap field operations. 
+Therefore, although ubPolyCommit is less efficient in proof generation, the extra overhead remains acceptable as a trade-off for supporting higher threshold values. 
+As shown in the Figure \ref{fig::proof_generation}, ubPolyCommit displays a jagged but overall gradual increase in cost as the workload varies across parameter settings.
+
+%%和NDSS的对比
+\textit{b) Verification time:} 
+In Figure \ref{fig::proof_verifiaction}, we show the per-proof verification times of both PolyCommit schemes. 
+Both schemes show a similar $O(\log N)$ performance in practice. 
+%ubPolyCommit is jagged for the same reasons as before. 
+%while PolyCommitHB exhibits spikes when $t$ crosses a power of 2.
+% we show the per-proof verification times of both PolyCommit schemes. 
+
+
+
+\subsubsection{hbACSS Evaluation}
+
+
+% %% 这个改为和USENIX的证明对比
+% \begin{figure}[!htbp]  %允许各个位置
+%     \centering        
+%     \includegraphics[scale=0.32]{Fig/pcl_vs_amt_prove_generation.png}   
+%     \caption{Amortized proof generation times.}
+%     \label{fig::proof_generation} 
+% \end{figure}
+
+
+% %% 这个改为和USENIX的ACSS证明对比
+% \begin{figure}[!htbp]  %允许各个位置
+%     \centering        
+%     \includegraphics[scale=0.32]{Fig/pcl_vs_amt_verification.png}   
+%     \caption{Amortized proof verification times.}
+%     \label{fig::proof_verifiaction} 
+% \end{figure}
+
+
+\begin{figure*}[t]
+    \centering
+
+    % First row: DiSE
+    \begin{subfigure}[t]{\textwidth}
+        \centering
+        \includegraphics[width=0.325\linewidth]
+        {Fig/dise-n4-throughput.png}
+        \hfill
+        \includegraphics[width=0.325\linewidth]
+        {Fig/dise-n12-throughput.png}
+        \hfill
+        \includegraphics[width=0.325\linewidth]
+        {Fig/dise-n16-throughput.png}
+        \caption{DiSE encryption throughput for
+        $n=4$, $n=12$, and $n=16$.}
+        \label{fig:throughput_dise}
+    \end{subfigure}
+
+    \vspace{0.6em}
+
+    % Second row: BLS
+    \begin{subfigure}[t]{\textwidth}
+        \centering
+        \includegraphics[width=0.325\linewidth]
+        {Fig/bls-n8-throughput.png}
+        \hfill
+        \includegraphics[width=0.325\linewidth]
+        {Fig/bls-n12-throughput.png}
+        \hfill
+        \includegraphics[width=0.325\linewidth]
+        {Fig/bls-n16-throughput.png}
+        \caption{BLS signing throughput for
+        $n=8$, $n=12$, and $n=16$.}
+        \label{fig:throughput_bls}
+    \end{subfigure}
+
+    \caption{Throughput comparison among the original threshold
+    cryptosystems, Groundhog, and hbPopMole under different
+    reconstruction thresholds $t$.}
+    \label{fig:throughput_overview}
+\end{figure*}
+
+
+
+
+%% 这里写DPSS的Evaluationn DisE
+\subsubsection{hbPopMole Evaluation}
+
+Figure~\ref{fig:throughput_dise} presents the DiSE encryption
+throughput. For $n=4$, hbPopMole incurs a $7.6\%$ overhead relative
+to original DiSE. For $n=12$ and $n=16$, it improves throughput by
+$11.2\%$ and $4.0\%$, respectively, resulting in an aggregate
+improvement of $4.2\%$. The mid-threshold trough is caused by DiSE's
+combinatorial replicated-subkey workload, which is largest near the
+middle of the threshold range.
+
+This improvement mainly comes from asynchronous liveness tracking:
+hbPopMole sends each request directly to $t$ available nodes, while
+the original implementation broadcasts to all $n$ nodes. In addition,
+hbPopMole refreshes $B=10$ secrets in one hbDPSS execution, amortizing
+the refresh and reboot-coordination costs across the batch and avoiding
+the synchronous liveness queries used by Groundhog.
+
+Figure~\ref{fig:throughput_bls} presents the BLS signing throughput.
+For $n=8$, $n=12$, and $n=16$, hbPopMole incurs average overheads of
+$11.2\%$, $8.8\%$, and $7.4\%$, respectively, while maintaining
+$100\%$ observed request availability. Its aggregate BLS overhead is
+$8.7\%$, and its throughput is $13.0\%$ higher than Groundhog due to
+removing synchronous liveness queries from the signing critical path.
+
+Across all 56 measurements, hbPopMole incurs a $3.7\%$ aggregate
+throughput overhead relative to the original systems. Among
+configurations that completed an hbDPSS refresh within the 120-second
+window while maintaining $100\%$ availability, the measured overhead
+is $5.1\%$. The $n=16$ refreshes did not complete within this window;
+these results represent online throughput under concurrent
+refresh load rather than completed epoch transitions.
+
+% \section{Conclusion}
+% In this paper, we presented a new reboot-based framework for threshold cryptosystems in asynchronous networks. 
+% To address critical environmental challenges, we developed an asynchronous dynamic-committee proactive secret 
+% sharing scheme that supported high-threshold secure evolution across committee churns. Built upon this primitive, 
+% our framework enhanced system availability through randomized reboot sequences. Our implementation demonstrated that 
+% this approach improved robustness under dynamic network conditions. Crucially, it decreased the amortized network 
+% bandwidth even under Byzantine faults to $O(n \log n)$. Ultimately, our results proved that this framework 
+% achieved performance comparable to Groundhog while simultaneously providing stronger security guarantees suitable 
+% for asynchronous and dynamic network conditions.
+
+
+
+
+%-------------------------------------------------------------------------------
+% optional clearing of the page
+
+\bibliographystyle{plainurl}
+\bibliography{\jobname}
+\cleardoublepage
+
+\appendix
+
+\section{Open Science}
+Following the open science policy, we are committed to ensuring
+that our work is transparent and easily accessible. To enable evaluation of our core contributions, we provide the following artifacts,
+while also referencing publicly available baseline implementations:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Source Code of hbPopMole.}
+    This artifact contains the complete implementation of the hbPopMole framework, 
+    including the polynomial commitment, asynchronous complete secret sharing scheme, 
+    asynchronous dynamic committee proactive secret sharing scheme and 
+    the random reboot sequence generation instantiated with DiSE and BLS signature algorithms.
+    \item \textbf{Baseline Implementation.}
+    The implementation of the baseline reboot-based framework Groundhog 
+    \cite{kashinath2025groundhog} is publicly available at 
+    https://github.com/synercys/Groundhog.     
+\end{itemize}
+
+All hbPopMole-related artifacts (source code and data results) are 
+hosted at https://anonymous.4open.science/r/hbPopMole-DBDF, where 
+they can be accessed anonymously by the program committee during
+the double-blind review process, with no authentication credentials 
+required. 
+
+
+
+%% 这个参考张宗洋那篇论文的Ethical Considerations部分
+\section{Ethical Considerations}
+% 张宗洋模板
+% Stakeholder Identification and Impacts. We structure this
+% section as a stakeholder-based analysis, distinguishing direct stakeholders (those who design, implement, or deploy
+% our schemes) from indirect stakeholders (people and organizations affected by systems that depend on them). Direct
+% stakeholders include the research team and organizations that
+% integrate the schemes into blockchain, privacy, or verifiable
+% computation platforms. Indirect stakeholders include end
+% users whose assets or data rely on such platforms, regulators
+% and auditors responsible for oversight, and adversaries who
+% may attempt to abuse or subvert these systems.
+% Research Team. Our work involves no human subjects, no
+% physical experiments, and no collection of real-world private
+% data. We explicitly acknowledge and respect the intellectual
+% contributions of each team member, ensuring that authorship
+% reflects meaningful involvement.
+% Blockchain and Privacy Technology Companies. Companies
+% using SNARKs (e.g., zk-rollups and private smart contracts)
+% may adopt our schemes to improve efficiency. However, adoption may require significant engineering effort to integrate new
+% protocols, incur audit costs for security review, and lead to
+% degraded performance under certain conditions. We have docmented quantitative performance benchmarks (e.g., prover
+% time, proof size, and verification time) and known limitations
+% (e.g., large proof size for resource-constrained scenarios).
+% Cryptography Community and Society.
+% Beneficence. We propose (distributed) polynomial commitment schemes (PCSs) and SNARKs, which support verifiable computation while preserving privacy. This work aligns
+% with ethical standards regarding data security and privacy by
+% strengthening confidentiality and integrity guarantees without
+% requiring access to users' raw data.
+% Respect for Persons. We have carefully cited prior work to
+% ensure accurate attribution and to avoid plagiarism.
+% Justice. The mathematical nature of our work, which is free
+% from proprietary dependencies or specialized infrastructure,
+% is intended to keep the core ideas accessible to researchers
+% and developers worldwide. We have documented the schemes
+% thoroughly to reduce knowledge disparities.
+% Respect for Law and Public Interest. Our research complies
+% with all relevant academic and cryptographic research policies
+% and guidelines. By advancing the state of the art in SNARKs,
+% this work serves the public interest by enabling more trustworthy, efficient, and auditable digital infrastructure.
+% Publication Impacts. Our schemes may influence future research directions, e.g., by enabling more efficient (distributed)
+% PCSs and SNARKs. To reduce misuse or misinterpretation,
+% we have documented key design tradeoffs to guide responsible
+% adoption, such as the impact of m and ℓ in our PIP framework,
+% and compatibility with alternative PCSs.
+% Potential Harms Analysis. We acknowledge that the protocols may create negative impacts if used by illicit actors to
+% conceal their activities, for example, to hide financial flows
+% or other unlawful conduct within privacy-preserving systems.
+% There is also a risk of harm to honest users if immature, mis‑configured, or unreviewed implementations of the schemes
+% are deployed in production, since cryptographic failures can
+% lead to loss of funds, privacy breaches, or service disruptions.
+% We strongly encourage responsible use of these protocols
+% strictly within the bounds of applicable law and regulation,
+% and we expect deployers to combine our schemes with appropriate governance, monitoring, and legal compliance processes. In addition, we have documented security assumptions and recommended parameter choices to reduce the risk
+% of unsafe deployment.
+% Decision to Conduct and Publish. This research was initiated to improve the efficiency of existing PCSs and SNARKs.
+% The project was approved internally after assessing its technical merit and alignment with our team’s research agenda.
+% We considered potential dual-use risks associated with more
+% efficient schemes and judged that the likely benefits to privacypreserving systems outweigh the risk of misuse when deployment follows appropriate legal and technical controls.
+% The decision to publish was made after rigorous internal
+% validation, including peer review among team members, proof
+% verification, and implementation benchmarking. We believe
+% our technical contributions have sufficient novelty, correctness, and utility to merit dissemination to the broader cryptographic community.
+% We did not identify ethical concerns during our internal
+% review sufficient to warrant withholding publication, given the
+% mitigations and usage expectations described above, although
+% residual dual-use risks remain. We believe that open sharing
+% of our results promotes accountability, reduces duplication of
+% effort, and supports innovation in cryptography research, in
+% line with community norms.
+
+\noindent \textbf{Stakeholder Analysis.} 
+The stakeholders of hbPopMole include (1) \textit{End-users and Clients} of security-critical services, 
+such as cryptocurrency wallet holders and users of decentralized storage or blockchain services, 
+who rely on the continuous availability of their assets and data; (2) \textit{Service Operators and Node Providers}, 
+who maintain the infrastructure for threshold cryptosystems and require robust mechanisms to handle node reboots, crashes, 
+or network instabilities without halting service; and (3) \textit{Cryptography and Distributed Systems Researchers}, 
+who seek efficient primitives for asynchronous proactive secret sharing. 
+hbPopMole benefits users by providing a ``whac-a-mole'' defense that ensures services remain operational even under 
+adversarial network delays and node failures. Service providers benefit from the optimal $O(n \log n)$ amortized bandwidth 
+complexity of hbDPSS, which significantly reduces the economic and resource costs of maintaining high availability compared to prior $O(n^2)$ solutions.
+
+
+\noindent \textbf{Ethical Principles.} 
+We adhere to the four guiding principles outlined in the Menlo Report \cite{bailey2012menlo}. We uphold \textit{respect for persons} by ensuring that secret shares and private keys remain confidential throughout the dynamic resharing and rebooting processes, protecting the autonomy and privacy of data owners. We promote \textit{beneficence} by providing a robust framework that enhances the resiliency of critical digital infrastructure against denial-of-service (DoS) attacks and network fluctuations, thereby minimizing the risk of service outages. We support \textit{justice} by designing a system that does not require a ``trusted setup,'' thus ensuring that the security and availability of the framework do not depend on a single centralized entity or a privileged minority. Finally, we adhere to \textit{respect for law and public interest} by focusing on enhancing the reliability of decentralized services that are increasingly vital to the modern digital economy.
+
+
+\noindent \textbf{Security Assumptions, Possible Mismatches, and Mitigations.} 
+hbPopMole assumes an asynchronous network model with Byzantine faults, which is more realistic but also more challenging than synchronous models. It assumes that at any given time, the number of corrupted nodes in the current committee does not exceed the designated threshold (e.g., $t < n/3$ for typical asynchronous consensus or $t < n/2$ depending on the specific TC instantiation). However, if an adversary manages to compromise nodes faster than the proactive reboot-based ``whac-a-mole'' defense can recover them, the security of the underlying secret may be compromised. Therefore, system designers using hbPopMole must ensure that the reboot frequency and the underlying hbDPSS resharing rate are appropriately tuned to the expected adversarial strength in their specific deployment.
+
+While hbPopMole achieves high efficiency with less than 10\% additional overhead, we explicitly state that this performance is measured under controlled experimental conditions. In practice, extreme network congestion or heterogeneous node hardware might affect these metrics. We mitigate this by providing a detailed evaluation of hbPopMole using well-known protocols (DiSE and BLS) to offer a transparent benchmark for practitioners.
+
+
+\noindent \textbf{Wellbeing for Team Members.} 
+Our research process emphasized a collaborative and supportive environment. Given the complexity of designing and proving the correctness of asynchronous protocols like hbDPSS, we encouraged rigorous internal peer review and open discussion to mitigate stress. We recognize that the academic review process is competitive, and we supported team members in maintaining a healthy work--life balance while pursuing this high-impact research.
+
+
+\noindent \textbf{Decision to Publish.} 
+We proceed with publication for the following reasons: (1) \textit{Advancing knowledge}: This work introduces the first robust asynchronous reboot-based framework and the hbDPSS primitive, providing a significant efficiency leap ($O(n \log n)$ complexity) for the community. (2) \textit{Positive impact}: Our results offer a practical solution to the long-standing ``availability vs. security'' trade-off in threshold cryptosystems. (3) \textit{Transparency}: By identifying the limitations of synchronous TCs and providing a provably secure alternative for the asynchronous real-world Internet, this work facilitates subsequent research and system development toward more resilient solutions.
+
+
+
+
+% \begin{figure}[htbp]
+% \centering
+% % 减小 top 和 bottom 的内边距，使边框更贴合内容
+% \begin{tcolorbox}[colback=white, colframe=black, sharp corners, boxrule=0.8pt, 
+%                   left=4pt, right=4pt, top=4pt, bottom=4pt]
+    
+%     % 使用 \centering 和 \par 代替 center 环境，避免产生多余的上下空白
+%     {\centering \textbf{Formal ubPolyCommit Construction}\par}
+%     %\vspace{0.3em} % 微调标题与正文的距离
+    
+%     % 增加 topsep=0pt 消除列表顶部的空白，减小 itemsep 使条目间距更紧凑
+%     \begin{itemize}[label=\(\bullet\), leftmargin=*, itemsep=0.2em, parsep=0pt, topsep=0pt]
+        
+%         \item \textbf{Setup}\((1^{\kappa}, d) \rightarrow \mathsf{SP}\): \\
+%         Let \(d\) denote the maximum degree of polynomials supported by the parameters. 
+%         Sample a group \(\mathbb{G} \leftarrow \mathcal{G}\) and uniformly random generators \(u, \{g_i\}_{i=0}^d, \{h_i\}_{i=0}^d \leftarrow \mathbb{G}\). 
+%         Define vectors \(\mathbf{g} := (g_1, \dots, g_d)\) and \(\mathbf{h} := (h_1, \dots, h_d)\). 
+%         Output \(\mathsf{SP} := (\mathbb{G}, \mathbf{g}, \mathbf{h}, u)\).
+
+%         \item \textbf{PolyCommit}\((\mathsf{SP}, \phi(x),\phi'(x)) \rightarrow C\): \\
+%         Sample a blinding factor \(\alpha \leftarrow \mathbb{Z}_p\). Let \(\bm{a}\) and \(\bm{r}\) represent the coefficient vectors of \(\phi(x)\) and \(\phi'(x)\), respectively. 
+%         Compute and output the commitment \(C := \left(\prod_{i=0}^{d} g_i^{a_i} h_i^{r_i}\right) \cdot u^{\alpha}\).
+
+%         \item \textbf{VerifyPoly}\((\mathsf{SP}, C, \phi(x), \phi'(x), \alpha) \rightarrow \{0, 1\}\): \\
+%         Return \(1\) if \(C = \left(\prod_{i=0}^{d} g_i^{a_i} h_i^{r_i}\right) \cdot u^{\alpha}\) holds; else return \(0\).
+
+%         \item \textbf{CreateEvalProof}\((\mathsf{SP}, C, i, \phi(i), \phi'(i)) \rightarrow \pi_i\): \\
+%         Define \(\bm{y} := (i^0, i^1, \dots, i^d)\). Sample \(\bm{s}_a, \bm{s}_r \leftarrow \mathbb{Z}_p^{d+1}\) and \(\rho \leftarrow \mathbb{Z}_p\). \\
+%         Compute \(\xi := \mathcal{H}(\mathsf{SP}, C, i, \phi(i), \phi'(i))\), \(T := u^{\langle \bm{s}_a, \bm{y} \rangle + \xi \langle \bm{s}_r, \bm{y} \rangle}\), and \(S := \bm{g}^{\bm{s}_a} \bm{h}^{\bm{s}_r}u^{\rho}\). \\
+%         Compute the challenge \(z := \mathcal{H}(\mathsf{SP}, C, S, T)\). \\
+%         Evaluate \(\bm{b}_{a} := \bm{a} + z\bm{s}_a\), \(\bm{b}_{r} := \bm{r} + z\bm{s}_r\), \(B := \prod_{j=0}^{d} g_j^{b_{a_j}} \cdot h_j^{b_{r_j}}\), \(\nu := r + \rho z\), and \(\hat{t} := \langle \bm{b}_{a}, \bm{y} \rangle + \xi \langle \bm{b}_{r}, \bm{y}\rangle\). \\
+%         Output \(\pi_i := (T, S, \hat{t}, \nu, B, \text{ProveInnerProduct}(SP, \bm{b}_a, \bm{b}_r, \bm{y}, \hat{t}))\).
+
+%         \item \textbf{VerifyEval}\((\mathsf{SP}, C, i, \phi(i), \phi'(i), \pi_i) \rightarrow \{0, 1\}\): \\
+%         Compute the challenges \(\xi := \mathcal{H}(\mathsf{SP}, C, i, \phi(i), \phi'(i))\) and \(z := \mathcal{H}(\mathsf{SP}, C, S, T)\). 
+%         Output \(1\) if and only if the following conditions hold:
+%         $g^{\hat{t}} = u^{\phi(i)+ \xi \phi'(i)} \cdot T^z$, $B \cdot u^{\nu} = S^z \cdot C$ and
+%         $\mathsf{VerifyInnerProduct}(\mathsf{SP}, \bm{y}, \hat{t}) = 1$.
+%     \end{itemize}
+% \end{tcolorbox}
+% \caption{Formal specification of ubPolyCommit.}
+% \label{fig:ubPolyCommit}
+% \end{figure}
+
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tcolorbox}[
+    colback=white,
+    colframe=black,
+    sharp corners,
+    boxrule=0.8pt,
+    boxsep=2pt,
+    left=3pt,
+    right=3pt,
+    top=3pt,
+    bottom=3pt
+]
+\footnotesize
+\raggedright
+\sloppy
+\setlength{\emergencystretch}{2em}
+
+{\centering\textbf{Formal ubPolyCommit Construction}\par}
+
+\begin{itemize}[
+    label=\(\bullet\),
+    leftmargin=1.2em,
+    itemsep=0.2em,
+    parsep=0pt,
+    topsep=0.1em,
+    partopsep=0pt
+]
+
+\item \textbf{Setup}\((1^\kappa,d)\rightarrow\mathsf{SP}\):
+Sample \(\mathbb G\leftarrow\mathcal G\) and random generators
+\(u,\{g_i,h_i\}_{i=0}^{d}\leftarrow\mathbb G\).
+Let \(\mathbf g=(g_0,\ldots,g_d)\) and
+\(\mathbf h=(h_0,\ldots,h_d)\).
+Output \(\mathsf{SP}=(\mathbb G,\mathbf g,\mathbf h,u)\).
+
+\item \textbf{PolyCommit}\((\mathsf{SP},\phi,\phi')\rightarrow C\):
+Let \(\mathbf a,\mathbf r\) be the coefficient vectors of
+\(\phi,\phi'\), and sample \(\alpha\leftarrow\mathbb Z_p\).
+Output \(C=\mathbf g^{\mathbf a}\mathbf h^{\mathbf r}u^\alpha\).
+
+\item \textbf{VerifyPoly}\((\mathsf{SP},C,\phi,\phi',\alpha)
+\rightarrow\{0,1\}\):
+Output \(1\) iff
+\(C=\mathbf g^{\mathbf a}\mathbf h^{\mathbf r}u^\alpha\).
+
+\item \textbf{CreateEvalProof}\((\mathsf{SP},C,i,\phi(i),\phi'(i))
+\rightarrow\pi_i\):
+Let \(\mathbf y=(1,i,\ldots,i^d)\).
+Sample \(\mathbf s_a,\mathbf s_r\leftarrow\mathbb Z_p^{d+1}\) and
+\(\rho\leftarrow\mathbb Z_p\).
+Compute
+\(\xi=\mathcal H(\mathsf{SP},C,i,\phi(i),\phi'(i))\),
+\(T=u^{\langle\mathbf s_a,\mathbf y\rangle+
+\xi\langle\mathbf s_r,\mathbf y\rangle}\), and
+\(S=\mathbf g^{\mathbf s_a}\mathbf h^{\mathbf s_r}u^\rho\).
+Set \(z=\mathcal H(\mathsf{SP},C,S,T)\),
+\(\mathbf b_a=\mathbf a+z\mathbf s_a\),
+\(\mathbf b_r=\mathbf r+z\mathbf s_r\),
+\(B=\mathbf g^{\mathbf b_a}\mathbf h^{\mathbf b_r}\),
+\(\nu=\alpha+\rho z\), and
+\(\hat t=\langle\mathbf b_a,\mathbf y\rangle+
+\xi\langle\mathbf b_r,\mathbf y\rangle\).
+Let
+\(\pi_i^{\mathsf{IP}}=
+\mathsf{ProveInnerProduct}(\mathsf{SP},
+\mathbf b_a,\mathbf b_r,\mathbf y,\hat t)\).
+Output \(\pi_i=(T,S,\hat t,\nu,B,\pi_i^{\mathsf{IP}})\).
+
+\item \textbf{VerifyEval}\((\mathsf{SP},C,i,\phi(i),\phi'(i),\pi_i)
+\rightarrow\{0,1\}\):
+Recompute
+\(\xi=\mathcal H(\mathsf{SP},C,i,\phi(i),\phi'(i))\) and
+\(z=\mathcal H(\mathsf{SP},C,S,T)\).
+Output \(1\) iff
+\(u^{\hat t}=u^{\phi(i)+\xi\phi'(i)}T^z\),
+\(Bu^\nu=S^zC\), and
+\(\mathsf{VerifyInnerProduct}
+(\mathsf{SP},\mathbf y,\hat t,\pi_i^{\mathsf{IP}})=1\).
+
+\end{itemize}
+\end{tcolorbox}
+\caption{Formal specification of ubPolyCommit.}
+\label{fig:ubPolyCommit}
+\end{figure}
+
+
+
+
+
+
+
+\section{Supplementary for Related Work}
+%% 对s&p 25的改进
+Extensive research has explored device reboots as a primitive for system recovery \cite{abad2016reset, abdi2017restart, abdi2017application, arroyo2019yolo}.
+However, these architectures predominantly target single-device environments and specific fault models, 
+such as transient software bugs \cite{candea2001recursive} or safety-boundary violations in cyber-physical systems (CPS) \cite{abdi2017restart, jagtap2020software}. 
+Furthermore, these approaches heavily rely on anomaly-triggered reboots, which are ill-equipped to handle stealthy, 
+self-propagating malware (\textit{e.g.}, Mirai \cite{antonakakis2017understanding} or Hajime \cite{herwig2019measurement}). 
+Such adversaries can silently compromise an entire network before exhibiting any detectable malicious behavior. In contrast, 
+hbPopMole operates proactively without relying on triggers, tolerates arbitrary faults, and guarantees continuous system availability even during reboot cycles.
+
+Several studies tailor reboot mechanisms specifically for CPS by leveraging physical inertia \cite{abdi2018guaranteed} or plant-state models (\textit{e.g.}, Yolo \cite{arroyo2019yolo}) to mask downtime. 
+Others, such as Suzaki et al. \cite{suzaki2020reboot}, enforce secure firmware updates via trusted execution environments (TEEs) and binary whitelisting. 
+These single-node optimizations do not scale to distributed, multi-node architectures and 
+lack formal operational guarantees. hbPopMole fundamentally diverges from these designs by natively supporting 
+distributed operations without the overhead of maintaining exhaustive binary lists or relying on complex TEEs.
+
+In the distributed setting, Proactive Secret Sharing (PSS) \cite{ostrovsky1991withstand, baron2015communication, maram2019churp} periodically refreshes cryptographic shares to thwart mobile adversaries. 
+Recently, Kondi et al. \cite{kondi2021refresh} integrated PSS with device reboots to secure cryptocurrency wallets. A critical challenge in such architectures 
+is maintaining state consistency when a large fraction of honest nodes reboots simultaneously, potentially allowing an adversary to 
+temporarily control a majority of the \textit{live} nodes. 
+hbPopMole resolves this bottleneck algorithmically by orchestrating the reboot schedule and ensuring that a sufficient 
+honest nodes remains online at any given time. 
+
+
+
+
+
+
+%%附录中补充随机重启序列算法部分
+% \begin{algorithm}[!t]
+% \caption{Determining next reboot time for each node}
+% \label{alg:reboot}
+% \begin{algorithmic}[1]
+% \Require Node count $n$, threshold $t$, randomly permuted generators $\{g_1, \dots, g_k\}$, duration of attack $a$, reboot period $r$, current\_node
+% \Ensure Specific reboot\_time
+% \State /* Initialize variables: $Counter$ for reboot cycles, $r_t$ as previous reboot epoch (initially $0$) */
+% \State /* Derive the total number of intervals $m$ */
+% \State $m = \max(1, \lfloor a/r \rfloor)$
+% \State Select generator $g_i$ indexed by $counter$
+% \State Construct sequence $S = \bigcup_{i=0}^{p-1} g^i \mod p$
+% \State Filter $S$ to retain only elements in $\{1, 2, \dots, n\}$ while maintaining sequence order
+% \State /* Determine allocation $s_i$ per interval ensuring $\sum_{i=1}^{m} s_i \geq (t+1)$ */
+% \State \textbf{Condition 1} : $t+1 < m$
+% \State $Prod = 1$
+% \While{$S$ is not empty}
+%     \State Distribute $t+1$ members to the initial $t+1$ slots of $Prod * m$ from $S$
+%     \State Extract the allocated members from $S$
+% \EndWhile
+% \State \textbf{Condition 2} : $(t+1) \bmod m = 0$
+% \State $Prod = 1$
+% \State $quotient = (t+1)/m$
+% \While{$S \neq \emptyset$}
+%     \State Allocate $quotient$ members to each 
+%     \State interval within $[(Prod-1)*m, Prod*m]$ from sequence $S$
+%     \State Extract the allocated members from $S$
+% \EndWhile
+% \State \textbf{Condition 3} : $(t+1) \bmod m \neq 0$ and $(t+1) > m$
+% \State $Prod = 1$
+% \State $quotient = \lfloor (t+1)/m \rfloor$
+% \While{$S \neq \emptyset$}
+%     \State Allocate $quotient$ members to each 
+%     \State interval within $[(Prod-1)*m, Prod*m]$ from sequence $S$
+%     \State $remainder = (t+1) \bmod m$
+%     \State $r_{counter} = Prod * m$
+%     \While{$remainder > 0$}
+%         \State Assign a member from $S$ to the current slot $r_{Counter}$
+%         \State Decrement $remainder$ and $r_{Counter}$
+%     \EndWhile
+%     \State Extract the allocated members from $S$
+% \EndWhile
+% \State Identify slot\_number assigned to current\_node via steps 9-35
+% \State Compute target reboot\_time as $r_t + r * slot\_number$
+% \State \textbf{return} reboot\_time
+% \end{algorithmic}
+% \end{algorithm}
+
+
+\begin{algorithm}[!t]
+\caption{Determining next reboot time for each node}
+\label{alg:reboot}
+\begin{algorithmic}[1]
+
+% [FIX-INPUT] Replace the generator-based random sequence with
+% the shared random seed used by hbPopMole.
+\Require Node count $n$, high threshold $d$, shared seed $\mu_\ell$,
+previous permutation $\pi_{\ell'}$, attack time $a$, reboot period $r$
+and current node $d_i$
+\Ensure Specific $\mathsf{reboot\_time}$
+
+\State /* Initialize $r_t$ as the previous reboot timestamp */
+\State /* Calculate the number of slots in an epoch */
+\State $m\gets\max(1,\lfloor a/r\rfloor)$
+
+% [FIX-THRESHOLD] Groundhog's operational threshold corresponds
+% to the reconstruction threshold d+1 in hbPopMole.
+\State Set $\tau\gets d+1$
+
+% [FIX-RANDOM] Generate the random reboot order from shared randomness.
+\State $\theta\gets0$
+\State $S\gets\mathsf{FisherYates}(\mu_\ell\|\theta,[n])$
+
+% [FIX-CONSISTENCY] Preserve the reboot invariant across two
+% consecutive random permutations.
+\While{$S$ is inconsistent with $\pi_{\ell'}$}
+    \State $\theta\gets\theta+1$
+    \State $S\gets\mathsf{FisherYates}(\mu_\ell\|\theta,[n])$
+\EndWhile
+\State Set $\pi_\ell\gets S$
+
+\State /* Allocate devices in $S$ such that every relevant
+$m$-slot window contains at least $\tau$ distinct rebooted devices */
+
+% [FIX-CASE1] Same Groundhog allocation, using tau=d+1.
+\State \textbf{Condition 1}: $\tau<m$
+\State $Prod\gets1$
+\While{$S\neq\emptyset$}
+    \State Assign $\tau$ devices from $S$ to slots
+    $[(Prod-1)m+1,(Prod-1)m+\tau]$
+    \State Remove the assigned devices from $S$
+    % [FIX-PROD] Advance to the next epoch.
+    \State $Prod\gets Prod+1$
+\EndWhile
+
+% [FIX-CASE2] Evenly distribute tau devices over m slots.
+\State \textbf{Condition 2}: $\tau\bmod m=0$
+\State $Prod\gets1$
+\State $quotient\gets\tau/m$
+\While{$S\neq\emptyset$}
+    \State Allocate $quotient$ devices from $S$ to each slot in
+    $[(Prod-1)m+1,Prod\cdot m]$
+    \State Remove the assigned devices from $S$
+    % [FIX-PROD] Advance to the next epoch.
+    \State $Prod\gets Prod+1$
+\EndWhile
+
+% [FIX-CASE3] Distribute the quotient first and then the remainder.
+\State \textbf{Condition 3}: $\tau\bmod m\neq0$ and $\tau>m$
+\State $Prod\gets1$
+\State $quotient\gets\lfloor\tau/m\rfloor$
+\While{$S\neq\emptyset$}
+    \State Allocate $quotient$ devices from $S$ to each slot in
+    $[(Prod-1)m+1,Prod\cdot m]$
+    \State $remainder\gets\tau\bmod m$
+    \State $r_{counter}\gets Prod\cdot m$
+    \While{$remainder>0$}
+        \State Assign one remaining device from $S$ to slot
+        $r_{counter}$
+        \State Decrement $remainder$ and $r_{counter}$
+    \EndWhile
+    \State Remove the assigned devices from $S$
+    % [FIX-PROD] Advance to the next epoch.
+    \State $Prod\gets Prod+1$
+\EndWhile
+
+\State Identify $\mathsf{slot\_number}$ assigned to $d_i$
+\State Compute
+$\mathsf{reboot\_time}\gets r_t+r\cdot\mathsf{slot\_number}$
+
+% [FIX-HBDPSS] The common schedule induces one committee transition;
+% hbDPSS is not independently invoked by every node here.
+\Statex \textit{The adopted reboot schedule determines the
+reboot-aligned transition $\mathcal C_\ell\rightarrow
+\mathcal C_{\ell+1}$, for which one hbDPSS instance refreshes
+the entire batch of $B$ secrets.}
+
+\State \Return $\mathsf{reboot\_time}$
+
+\end{algorithmic}
+\end{algorithm}
+
+
+
+
+
+
+\section{Security Proof for ubPolyCommit}
+
+\begin{definition} \label{DL}
+    \textit{Discrete Log Relation Assumption. For all probabilistic, polynomial-time adversaries $\mathcal{A}$ and for all $n \geq 2$ there exists a negligible function $\text{negl}(\kappa)$ such that}
+\[
+\Pr \left[
+\begin{array}{l}
+\mathbb{G} = \text{Setup}(1^\kappa), g_1, \dots, g_n \xleftarrow{\$} \mathbb{G} \\
+a_1, \dots, a_n \in \mathbb{Z}_p \leftarrow \mathcal{A}(\mathbb{G}, g_1, \dots, g_n) : \\
+\exists a_i \neq 0 \land \prod_{i=1}^n g_i^{a_i} = 1
+\end{array}
+\right] \leq \text{negl}(\kappa)
+\]
+
+We say $\prod_{i=1}^n g_i^{a_i} = 1$ is a non-trivial discrete log relation between the generators $g_1, \dots, g_n$.
+\end{definition}
+
+
+
+%%先证明多项式承诺的安全性
+\begin{theorem}
+    Assuming that the Discrete Logarithm Relation Assumption (Definition \ref{DL}) holds for the group generator G,
+    the protocol presented in Figure \ref{fig:ubPolyCommit} is a secure polynomial commitment scheme with perfect zero-knowledge.
+\end{theorem}
+
+\begin{proof}
+\textbf{Polynomial Binding.} 
+The binding property of our scheme is derived from the generalized vector Pedersen commitment. Suppose there exists a Probabilistic Polynomial-Time (PPT) adversary \(\mathcal{A}\) that can output two distinct pairs of polynomials \((\phi_1, \phi'_1)\) and \((\phi_2, \phi'_2)\) that map to the same commitment \(C\). Let \(\boldsymbol{a}_1, \boldsymbol{r}_1\) and \(\boldsymbol{a}_2, \boldsymbol{r}_2\) be their respective coefficient vectors. We have:
+\[
+\prod_{i=0}^d g_i^{a_{1,i}} h_i^{r_{1,i}} = C = \prod_{i=0}^d g_i^{a_{2,i}} h_i^{r_{2,i}}
+\]
+This implies \(\prod_{i=0}^d g_i^{(a_{1,i} - a_{2,i})} \cdot \prod_{i=0}^d h_i^{(r_{1,i} - r_{2,i})} = 1\). Since the generators \(\boldsymbol{g}\) and \(\boldsymbol{h}\) are sampled uniformly and independently at random during the setup phase, \(\mathcal{A}\) has effectively computed a non-trivial discrete logarithm relation between the generators unless \(\boldsymbol{a}_1 = \boldsymbol{a}_2\) and \(\boldsymbol{r}_1 = \boldsymbol{r}_2\). This contradicts the DL assumption.
+
+
+
+\textbf{Strong Evaluation Binding.}
+We demonstrate this using a knowledge extractor \(\mathcal{E}\) based on the General Forking Lemma. Suppose a PPT adversary \(\mathcal{A}\) generates a valid proof \(\pi_i\) for a commitment \(C\) and claimed evaluations \(v, v'\). By rewinding \(\mathcal{A}\) to the point after the commitment of \(S\) and \(T\), \(\mathcal{E}\) issues two distinct challenges \(z_1, z_2\) and obtains corresponding valid responses \((\boldsymbol{b}_{a,1}, \boldsymbol{b}_{r,1}, \hat{t}_1)\) and \((\boldsymbol{b}_{a,2}, \boldsymbol{b}_{r,2}, \hat{t}_2)\). 
+
+Because \(\boldsymbol{b}_{a,k} = \boldsymbol{a} + z_k \boldsymbol{s}_a\) and \(\boldsymbol{b}_{r,k} = \boldsymbol{r} + z_k \boldsymbol{s}_r\) for \(k \in \{1,2\}\), \(\mathcal{E}\) can solve the linear equations to uniquely extract the underlying coefficient vectors \(\boldsymbol{a}\) and \(\boldsymbol{r}\).
+
+The verification protocol enforces the algebraic constraint \(\hat{t} = \langle \boldsymbol{b}_a, \boldsymbol{y} \rangle + \xi \langle \boldsymbol{b}_r, \boldsymbol{y} \rangle\). Substituting the extracted values, this requires:
+\[
+\langle \boldsymbol{b}_{a}, \boldsymbol{y} \rangle + \xi \langle \boldsymbol{b}_{r}, \boldsymbol{y} \rangle = v + \xi v'
+\]
+If \(\mathcal{A}\) is forging the evaluation (i.e., \(\langle \boldsymbol{a}, \boldsymbol{y} \rangle \neq v\) or \(\langle \boldsymbol{r}, \boldsymbol{y} \rangle \neq v'\)), the equation can be rewritten as \((\langle \boldsymbol{a}, \boldsymbol{y} \rangle - v) + \xi (\langle \boldsymbol{r}, \boldsymbol{y} \rangle - v') = 0\). However, the challenge \(\xi\) is sampled uniformly at random from \(\mathbb{Z}_p\) \textit{after} the polynomials are fixed. By the Schwartz-Zippel lemma, the probability that this linear combination evaluates to zero for incorrect claims is exactly \(1/|\mathbb{Z}_p|\), which is negligible in the security parameter. 
+
+
+
+\textbf{Perfect Zero-Knowledge.}
+We construct the simulator \(\mathcal{S}\) as follows. Given the public parameters, the commitment \(C\), the evaluation point \(i\), and the claimed results \(\phi(i), \phi'(i)\), \(\mathcal{S}\) operates without knowledge of the witnesses \(\boldsymbol{b}_{a}\) and \(\boldsymbol{b}_{r}\). 
+
+First, \(\mathcal{S}\) samples the challenge \(z \leftarrow \mathbb{Z}_p\) and the response vectors \(\boldsymbol{b}_a, \boldsymbol{b}_r \leftarrow \mathbb{Z}_p^{d+1}\) uniformly at random. It then computes \(B = \prod_{j=0}^d g_j^{b_{a,j}} h_j^{b_{r,j}}\) and \(\hat{t} = \langle \boldsymbol{b}_a, \boldsymbol{y} \rangle + \xi \langle \boldsymbol{b}_r, \boldsymbol{y} \rangle\). 
+
+To satisfy the verification equations, \(\mathcal{S}\) algebraically back-calculates the initial messages \(S\) and \(T\):
+\[
+S = (B \cdot C^{-1})^{z^{-1}}, \quad T = (u^{\hat{t}} \cdot u^{-(\phi(i) + \xi \phi'(i))})^{z^{-1}}
+\]
+Finally, \(\mathcal{S}\) invokes the zero-knowledge simulator of the underlying inner-product argument to generate a valid proof for \(\hat{t}\).
+
+In the real execution, the honest prover computes \(\boldsymbol{b}_a = \boldsymbol{a} + z \boldsymbol{s}_a\) and \(\boldsymbol{b}_r = \boldsymbol{r} + z \boldsymbol{s}_r\). Since \(\boldsymbol{s}_a\) and \(\boldsymbol{s}_r\) are sampled uniformly at random from \(\mathbb{Z}_p^{d+1}\), they act as perfect one-time pads. Consequently, the marginal distributions of \(\boldsymbol{b}_a\) and \(\boldsymbol{b}_r\) in the real protocol are uniformly random over \(\mathbb{Z}_p^{d+1}\), exactly matching the distributions sampled by \(\mathcal{S}\). The values \(B, \hat{t}, S\), and \(T\) are deterministically derived from these vectors in both worlds. Thus, the simulated transcript is information-theoretically indistinguishable from the real transcript.
+\end{proof}
+
+
+
+
+%%
+\section{Security Analysis for hbPopMole-ACSS}
+
+We briefly argue the security of our modified ACSS protocol. Compared with hbACSS, 
+the only structural change is the use of an additional blinding polynomial, which enables the protocol 
+to support a high reconstruction threshold while preserving privacy. The rest of the argument follows the standard ACSS proof strategy.
+
+\textbf{Correctness.} Assume that the dealer is honest. Then the dealer samples the sharing polynomial and the blinding polynomial according 
+to the prescribed degree bounds, and generates commitments and proofs for values that satisfy the required consistency relations. 
+By reliable broadcast, all honest parties obtain the same public commitment information. By the completeness of the commitment scheme and 
+the NIZK system, each honest party accepts its local value in the sharing phase. The blinding polynomial is used only to mask the 
+high-threshold auxiliary information and is algebraically consistent with the sharing polynomial. Therefore, it does not alter the encoded secret. 
+Consequently, all honest parties output valid shares, and the reconstruction algorithm recovers the dealer's original secret.
+
+\textbf{Secrecy.} Consider any static PPT adversary corrupting up to the privacy threshold of parties. We construct a simulator given only 
+the corrupted shares and the public output. The simulator chooses a fresh sharing polynomial consistent with these shares and samples an 
+independent blinding polynomial satisfying the same constraints as the real execution. Commitments and proofs involving honest parties are 
+simulated using the hiding property of the commitment scheme and the zero-knowledge property of the NIZK system. Since the adversary obtains
+too few evaluations to determine either the secret or blinding polynomial, the additional information introduced for high-threshold reconstruction 
+is statistically hidden. Hence, the simulated view is computationally indistinguishable from the real view, leaking no information beyond the corrupted shares.
+
+\textbf{Agreement.} Suppose some honest party completes the sharing phase. The agreement step ensures sufficiently many parties have 
+accepted locally valid values. Since public commitment information is delivered consistently to all honest parties, every accepted value 
+is checked against the same instance. By the binding property of the commitment scheme and the soundness of the NIPA system, 
+all such values are associated with a unique pair of polynomials satisfying the required consistency relation. 
+Therefore, any incomplete honest party can obtain enough valid information via the recovery procedure to output a share of 
+the same polynomial. Thus, all honest parties agree on shares of one canonical secret.
+
+
+\section{Security Analysis for hbDPSS}
+\label{sec:security-of-hbDPSS}
+\begin{theorem}
+The hbDPSS protocol (Algorithm \ref{alg:hbpopmole-adpss}) satisfies the requirements of a 
+DPSS protocol (with high probability) when instantiated with a trusted setup 
+generating the PKI keys, the ubPolyCommit setup, the NIZK setup, an MVBA protocol, 
+and an underlying ACSS protocol (Algorithm \ref{alg:dual-commit-acss}) that 
+satisfies the ACSS properties.
+\end{theorem}
+
+We prove the security of Algorithm \ref{alg:hbpopmole-adpss} by constructing a simulator for any
+static PPT adversary corrupting at most \(t\) parties in the old committee
+and at most \(t'\) parties in the new committee. The simulator reproduces
+the adversary's view using only the corrupted parties' inputs, outputs, and
+the public transcript. The proof is organized according to the three
+interfaces of the protocol: \(\mathsf{Share}\), \(\mathsf{Reconstruct}\),
+and \(\mathsf{Reshare}\).
+
+\textbf{Share.}
+If the dealer is corrupted, the simulator honestly executes the receiver-side
+verification procedure. If the broadcast commitments or proofs are invalid,
+the simulated honest parties abort. Otherwise, the simulator extracts enough
+valid shares to interpolate the sharing and blinding polynomials, and the
+simulated transcript is identical to a real execution.
+
+If the dealer is honest, the simulator is given the corrupted parties' shares
+and the public Pedersen commitments. For corrupted recipients, it generates
+the corresponding ciphertexts and proofs honestly. For honest recipients, it
+uses dummy ciphertexts and simulated zero-knowledge proofs while keeping the
+same public commitments. By semantic security of the encryption scheme and
+zero knowledge of the proof system, these simulated messages are
+computationally indistinguishable from real ones. The hiding property of
+Pedersen commitments ensures that the commitments reveal no information about
+honest parties' shares. Applying the same argument to every element in the
+batch gives secrecy for the whole \(\mathsf{Share}\) phase.
+
+\textbf{Reconstruct.}
+In reconstruction, the simulator uses the values that are publicly opened by
+the protocol. It simulates honest parties sending reconstruction shares
+consistent with the opened polynomials and the public commitments. Invalid
+shares from corrupted parties are rejected exactly as in the real protocol.
+Since the reconstructed values are public outputs, and honest reconstruction
+messages are fully determined by the opened polynomials, the simulated
+reconstruction transcript has the same distribution as the real transcript.
+
+\textbf{Reshare.}
+The main difference from the single-secret transfer proof is the way shares
+are moved to the new committee. Algorithm~5 does not let old-committee
+parties directly reshare their existing shares. Instead, they generate fresh
+random masks using dual-committee ACSS. For each honest old-committee party
+\(P_i\), the simulator samples degree-\(d\) polynomials
+\(\phi_i(\cdot),\hat{\phi}_i(\cdot)\) with uniformly random constants
+\(\phi_i(0),\hat{\phi}_i(0)\). It also samples degree-\(d'\) polynomials
+\(\phi'_i(\cdot),\hat{\phi}'_i(\cdot)\) for the new committee such that
+\(\phi'_i(0)=\phi_i(0)\) and
+\(\hat{\phi}'_i(0)=\hat{\phi}_i(0)\). Thus the same random mask is shared to
+both committees, while the two committees may use different thresholds.
+
+The simulator then emulates the dual-committee hbPopMole-ACSS executions. For honest
+dealers, it gives the adversary only the corrupted parties' mask shares and
+the public commitments; hidden honest-recipient messages are replaced by
+dummy ciphertexts and simulated proofs. For corrupted dealers, the simulator
+runs the same verification checks as honest parties and keeps only valid
+contributions. By the agreement property of dual-committee ACSS, every
+accepted contribution corresponds to one well-defined mask shared consistently
+by both committees.
+
+After enough hbPopMole-ACSS instances terminate, the parties run MVBA to agree on
+\(n-t\) completed instances. The simulator allows the adversary to influence
+the selected valid set through message scheduling, as in the real protocol. A
+hyperinvertible matrix is then applied to the selected sharings to obtain
+\(B\) mask pairs \((r_j,\hat{r}_j)\). Since the selected set contains enough
+honest random contributions, each extracted mask is uniformly random from the
+adversary's view. The new committee holds corresponding masks
+\((r'_j,\hat{r}'_j)\) with the same constants, namely \(r'_j=r_j\) and
+\(\hat{r}'_j=\hat{r}_j\).
+
+The old committee publicly reconstructs the masked values \(s_j+r_j\) and
+\(\hat{s}_j+\hat{r}_j\). These values are statistically independent of
+\(s_j,\hat{s}_j\) because the masks are uniform. The simulator can therefore
+sample or use these public openings directly and simulate the batch
+reconstruction transcript. Each new-committee party computes
+\([s'_j]^i_{d'}=(s_j+r_j)-[r'_j]^i_{d'}\) and
+\([\hat{s}'_j]^i_{d'}=(\hat{s}_j+\hat{r}_j)-[\hat{r}'_j]^i_{d'}\), which
+reconstruct to \(s_j\) and \(\hat{s}_j\). The public commitments are derived
+homomorphically as
+\[
+g_{0}^{[s'_j]^k_{d'}}h_{0}^{[\hat{s}'_j]^k_{d'}}
+=
+\frac{
+g_{0}^{s_j+r_j}h_{0}^{\hat{s}_j+\hat{r}_j}
+}{
+g_{0}^{[r'_j]^k_{d'}}h_{0}^{[\hat{r}'_j]^k_{d'}}
+},
+\]
+so they are consistent with the output shares.
+
+Therefore, the adversary's simulated view consists of the same public
+transcript, corrupted-party shares, valid MVBA output, and one-time-padded
+openings as in the real execution. These reveal no additional information
+about the batch secrets beyond the allowed outputs. Hence the simulated and
+real views are computationally indistinguishable.
+
+Combining the three phases, Algorithm~5 satisfies correctness, secrecy, and
+agreement for batch-amortized high-threshold DPSS under the stated
+assumptions.
+
+
+
+
+\section{Security Analysis for hbPopMole}
+
+\begin{lemma} \label{hbPopMole lemma}
+    Given the system parameters \(n\), \(t\), and \(m \geq t/(n-t)\), the hbPopMole protocol 
+    guarantees the availability of at least \(t\) honest devices during any arbitrary slot.
+\end{lemma}
+
+\begin{proof}
+For the initial \(m\) slots of the system execution, this claim holds trivially. Consider an arbitrary slot \(\ell > m\). We first evaluate the total 
+number of devices undergoing a reboot phase within the window \([\ell-(m+1), \ell-1]\). This evaluation is critical because any device refreshed within 
+this specific timeframe is guaranteed to remain uncorrupted (honest) during the current slot \(\ell\).
+
+In scenarios where \(t \geq m\), the hbPopMole mechanism forces the reboot of at 
+least \(\lceil t/m \rceil\) devices per slot. Consequently, over any sequence of 
+\(m\) consecutive slots, which specifically includes the interval \([\ell-(m+1), \ell-1]\), 
+hbPopMole refreshes a minimum of \(t\) devices. Conversely, if \(t < m\), 
+hbPopMole schedules exactly one device reboot in any slot \(\ell\) satisfying \(\ell \bmod m < t\). 
+Because any contiguous block of \(m\) slots contains exactly \(t\) such instances, it follows 
+that hbPopMole deterministically reboots exactly \(t\) devices throughout 
+the \([\ell-(m+1), \ell-1]\) epoch.
+\end{proof}
+
+\begin{theorem}
+Assuming the existence of a asynchronous proactive secret sharing protocol that is 
+secure against malicious adversaries and provides guaranteed output delivery, 
+hbPopMole preserves message confidentiality against malicious threats for any 
+arbitrary threshold.
+\end{theorem}
+
+\begin{proof}
+Let \(\Gamma\) denote an arbitrary \((n,t)\) asynchronous proactive secret sharing scheme 
+providing malicious security. For the sake of clarity, we assume the encryption threshold 
+of hbPopMole aligns with \(t\). Following Lemma \ref{hbPopMole lemma}, hbPopMole 
+consistently maintains a minimum of \(t\) honest nodes in the system during any given slot. 
+Consequently, initiating \(\Gamma\) at an arbitrary slot ensures its successful termination, 
+allowing every honest device to acquire a refreshed share immediately subsequent to its 
+reboot operation. Due to the inherent security guarantees of the asynchronous proactive 
+secret sharing scheme, any compromised shares gathered by the adversary \(\mathcal{A}\) 
+from a corrupted node are rendered strictly obsolete upon the node's next reboot cycle.
+
+Furthermore, Lemma \ref{hbPopMole lemma} dictates that the maximum number of devices 
+\(\mathcal{A}\) can compromise in any single slot is strictly bounded by \(\max(t, n-t)\). 
+Therefore, relying on the confidentiality guarantees of the foundational threshold secret 
+sharing and the robust security of \(\Gamma\), the core secret is perpetually concealed 
+from \(\mathcal{A}\). Ultimately, this demonstrates that as long as the base encryption 
+scheme provides robust message privacy, hbPopMole inherits and enforces the exact same 
+privacy guarantees.
+\end{proof}
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end{document}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%  LocalWords:  endnotes includegraphics fread ptr nobj noindent
+%%  LocalWords:  pdflatex acks

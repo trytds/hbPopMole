@@ -1,0 +1,26 @@
+\subsubsection{hbDPSS Evaluation}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]
+    {Fig/hbdpss-longlive-comparison.png}
+    \caption{Same-machine resharing latency of hbDPSS and LongLive-Ped for
+    $n=4$, $t=1$, and $d=2$, with no crashes and with $t$ crashes.}
+    \label{fig:hbdpss_longlive}
+\end{figure*}
+
+We compare hbDPSS with LongLive-Ped~\cite{yurek2023long} using their native
+Docker environments on the same machine and pin both implementations to one
+logical CPU. We use the high-threshold configuration $(n,t,d)=(4,1,2)$ and
+exclude initial key generation and input-share construction from both
+measurements. In the crash experiment, the last $t$ parties in each committee
+stop before the protocol begins, matching the LongLive-Ped fault benchmark.
+
+As shown in Figure~\ref{fig:hbdpss_longlive}, without crashes, hbDPSS completes
+resharing in $3.56$ and $23.93$ seconds for $B=10$ and $B=100$, respectively,
+compared with $134.33$ and $1{,}252.55$ seconds for LongLive-Ped. This corresponds
+to speedups of $37.8\times$ and $52.3\times$. With $t$ crashes, hbDPSS takes
+$2.51$ and $20.60$ seconds, while LongLive-Ped requires $76.19$ and $845.23$
+seconds, yielding speedups of $30.4\times$ and $41.0\times$. These results show
+that hbDPSS retains its batch-amortization advantage while completing despite
+the maximum supported number of crashes.

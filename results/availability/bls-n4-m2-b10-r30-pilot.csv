@@ -1,0 +1,5 @@
+﻿protocol,variant,n,reconstruction_threshold,batch_size,duration_seconds,successful_operations,attempted_operations,throughput_ops_per_second,attempted_ops_per_second,availability_ratio,latency_p50_ms,latency_p95_ms,network_latency_ms,network_jitter_ms,control_latency_ms,operation_timeout_seconds,slot_seconds,seed,fallback_operations,refresh_count,refresh_seconds_total,refresh_seconds_max,refresh_logical_bytes,repetition
+bls,vanilla,4,2,10,120.02345527600119,4594,4594,38.27585191107704,38.27585191107704,1.0,25.808946998949978,32.10026799933985,10.0,5.0,10.0,2.0,30.0,1,0,0,0,0.0,0,0
+bls,groundhog,4,2,10,120.00486849899971,2320,2320,19.332548995871264,19.332548995871264,1.0,50.64309299996239,57.50264099879132,10.0,5.0,10.0,2.0,30.0,1,1,0,0,0.0,0,0
+bls,hbpopmole-online,4,2,10,120.02607090899983,3585,3585,29.868510839766135,29.868510839766135,1.0,30.965026000558282,42.09191600057238,10.0,5.0,10.0,2.0,30.0,1,3,0,0,0.0,0,0
+bls,hbpopmole-full,4,2,10,120.00464424500024,3240,3240,26.998955085315277,26.998955085315277,1.0,32.08525400077633,60.252822999245836,10.0,5.0,10.0,2.0,30.0,1,3,2,21.22928944100022,11.67388299799859,1587697,0

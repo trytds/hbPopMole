@@ -7,7 +7,7 @@ import hashlib
 import asyncio
 import random
 
-
+# Bulletproof的核心部分  IPA
 # Interactive Version for a normal inner product prover
 class inner_product_prover:
     def __init__(self, send_queue, receive_queue):

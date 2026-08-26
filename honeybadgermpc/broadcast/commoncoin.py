@@ -128,10 +128,10 @@ async def run_common_coin(config, pbk, pvk, n, f, nodeid):
 
 if __name__ == "__main__":
     import pickle
-    from honeybadgermpc.config import HbmpcConfig
-    from honeybadgermpc.ipc import ProcessProgramRunner
-    from honeybadgermpc.broadcast.crypto.boldyreva import TBLSPublicKey  # noqa:F401
-    from honeybadgermpc.broadcast.crypto.boldyreva import TBLSPrivateKey  # noqa:F401
+    from dpss.config import HbmpcConfig
+    from dpss.ipc import ProcessProgramRunner
+    from dpss.broadcast.crypto.boldyreva import TBLSPublicKey  # noqa:F401
+    from dpss.broadcast.crypto.boldyreva import TBLSPrivateKey  # noqa:F401
 
     pbk = pickle.loads(base64.b64decode(HbmpcConfig.extras["public_key"]))
     pvk = pickle.loads(base64.b64decode(HbmpcConfig.extras["private_key"]))

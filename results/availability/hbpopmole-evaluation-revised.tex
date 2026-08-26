@@ -1,0 +1,49 @@
+\subsubsection{hbPopMole Evaluation}
+
+The results for DiSE are shown in Figure~\ref{fig:throughout_dise}. The
+$x$-axis reports the reconstruction threshold $t$, while the $y$-axis reports
+encryption throughput in operations per second. For $n=4$, hbPopMole achieves
+an average throughput of $36.74$ operations/s, compared with $39.76$
+operations/s for the original DiSE implementation, corresponding to a modest
+$7.6\%$ throughput overhead. For $n=12$, hbPopMole achieves $15.54$
+operations/s on average, exceeding the original implementation's $13.98$
+operations/s by $11.2\%$. For $n=16$, the corresponding averages are $8.41$
+and $8.09$ operations/s, respectively, yielding a $4.0\%$ improvement. The
+pronounced mid-threshold trough in the larger DiSE configurations is caused by
+the combinatorial replicated-subkey workload of DiSE, which is largest near
+the middle of the threshold range and affects all three systems. Aggregated
+over all evaluated DiSE configurations, hbPopMole improves encryption
+throughput over the original design by $4.2\%$.
+
+The improvement comes primarily from two design choices. First, hbPopMole
+maintains node-liveness information asynchronously and sends each request to
+$t$ currently available nodes, whereas the original implementation broadcasts
+to all $n$ nodes and aggregates the first $t$ responses. Second, hbPopMole
+refreshes a batch of $B=10$ master secrets in one asynchronous hbDPSS
+execution, amortizing the proactive-refresh and reboot-coordination costs over
+the batch. This also avoids the synchronous liveness-query round trip incurred
+by Groundhog under the evaluated asynchronous network conditions.
+
+The BLS results are shown in Figure~\ref{fig:throughout_bls}. The $x$-axis
+reports the reconstruction threshold $t$, and the $y$-axis reports signature
+throughput in signatures per second. Across the complete threshold sweep,
+hbPopMole remains close to the original BLS implementation while preserving
+$100\%$ observed request availability. The average throughput overhead is
+$11.2\%$, $8.8\%$, and $7.4\%$ for $n=8$, $n=12$, and $n=16$, respectively,
+or $8.7\%$ when aggregated over all BLS configurations. The variation across
+thresholds is not monotonic because the experiment measures the combined cost
+of threshold signing, randomized reboots, liveness tracking, and concurrent
+asynchronous share refresh. Nevertheless, hbPopMole is $13.0\%$ faster than
+Groundhog on aggregate for BLS, since it does not synchronously query node
+liveness on the critical path of every signing request.
+
+Across all $56$ measured BLS and DiSE configurations, hbPopMole incurs a
+$3.7\%$ aggregate throughput overhead relative to the original threshold
+cryptosystems. In the $n=16$ experiments, the reference hbDPSS worker did not
+complete a refresh within the $120$-second measurement window; these points
+therefore characterize online throughput under concurrent refresh load rather
+than a completed epoch transition. When considering only configurations in which an hbDPSS refresh
+completed within the measurement window while maintaining $100\%$ observed
+availability, the measured overhead is $5.1\%$. We therefore conservatively
+report that hbPopMole maintains high availability with approximately $5\%$
+average throughput overhead under asynchronous network conditions.

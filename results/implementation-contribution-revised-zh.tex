@@ -1,0 +1,14 @@
+\item \textbf{\textcolor{red}{实现与评估。}}
+我们实现了 \textit{hbPopMole} 原型，包括 hbPopMole-ACSS、hbDPSS 以及
+Groundhog~\cite{kashinath2025groundhog} 的相关组件。不同于
+OPDPSS~\cite{hu2026optimistic} 和 GoSSamer~\cite{xing2026gossamer} 已评估的
+方案（它们均未实现一个完整的高门限份额迁移协议），hbDPSS 给出了一个无需
+可信设置的具体构造。与 OPDPSS 和 LongLive-Ped~\cite{yurek2023long} 的
+\(O(\kappa n^2)\) 相比，hbDPSS 将每个秘密的摊销份额迁移通信复杂度降至
+\(O(\kappa n\log n)\)，渐近改进为 \(O(n/\log n)\) 倍。在同一台机器上，
+当 \(B\in\{10,100\}\) 时，无崩溃情况下 hbDPSS 比 LongLive-Ped 快
+\(37.8\times\)--\(52.3\times\)，发生 \(t\) 个节点崩溃时快
+\(30.4\times\)--\(41.0\times\)。在完成份额刷新且观测可用性为
+\(100\%\) 的 BLS 和 DiSE 配置中，相比原始门限密码系统，hbPopMole 的
+平均吞吐量开销仅为 \(5.1\%\)；在所评估的异步网络条件下，其 BLS 总体吞吐量
+比 Groundhog 高 \(13.0\%\)。

@@ -1,0 +1,16 @@
+\item \textbf{\textcolor{red}{Implementation and evaluation.}}
+We implement \textit{hbPopMole}, including hbPopMole-ACSS, hbDPSS, and the
+relevant components of Groundhog~\cite{kashinath2025groundhog}. Unlike
+OPDPSS~\cite{hu2026optimistic} and the evaluated GoSSamer
+construction~\cite{xing2026gossamer}, which do not instantiate a complete
+high-threshold resharing protocol, hbDPSS provides a concrete construction
+without trusted setup. It reduces amortized resharing communication from
+\(O(\kappa n^2)\) in OPDPSS and LongLive-Ped~\cite{yurek2023long} to
+\(O(\kappa n\log n)\), an asymptotic \(O(n/\log n)\) improvement. On the
+same machine, hbDPSS is \(37.8\times\)--\(52.3\times\) faster than
+LongLive-Ped without crashes and \(30.4\times\)--\(41.0\times\) faster with
+\(t\) crashes for \(B\in\{10,100\}\). Across completed-refresh BLS and DiSE
+configurations with \(100\%\) observed availability, hbPopMole incurs only
+\(5.1\%\) average throughput overhead relative to the original threshold
+systems, while achieving \(13.0\%\) higher aggregate BLS throughput than
+Groundhog under the evaluated asynchronous network conditions.

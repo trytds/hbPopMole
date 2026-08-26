@@ -1,0 +1,5 @@
+﻿protocol,variant,n,reconstruction_threshold,network_latency_ms,network_jitter_ms,slot_seconds,vanilla_throughput,variant_online_throughput,online_overhead_vs_vanilla_percent,availability_ratio,latency_p95_ms,online_repetitions,framework_overhead_vs_groundhog_percent,refresh_seconds,refresh_interval_seconds,refresh_repetitions,refresh_feasible,full_throughput,full_overhead_vs_vanilla_percent
+bls,groundhog,4,2,10.0,5.0,30.0,25.65003746419792,14.280308839222311,44.3263626450658,1.0,89.26308199988853,1,,,,,,,
+bls,hbpopmole,4,2,10.0,5.0,30.0,25.65003746419792,23.671330256821733,7.7142468510544955,1.0,50.6994309998845,1,-65.76203304375345,3.9472579389998828,30.0,1,True,20.556768714057476,19.856769243513106
+dise,groundhog,4,2,10.0,5.0,30.0,41.61027774694721,22.08519126640866,46.92371101024682,0.9993041057759221,54.31821599995601,1,,,,,,,
+dise,hbpopmole,4,2,10.0,5.0,30.0,41.61027774694721,41.67632399387147,-0.15872580165390282,1.0,29.288591999829805,1,-88.70710011581704,3.9472579389998828,30.0,1,True,36.192750635433455,13.01968505103579
