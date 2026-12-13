@@ -1,8 +1,10 @@
 # hbPopMole high-threshold experiments  
 
-## 📄 Paper Resources
+## 📄 Paper & Resources
 
-[Full Paper (PDF)](./Full_paper-hbPopMole.pdf)
+| Resource | Link | Description |
+| --- | --- | --- |
+| **Full Paper (Local)** | [**Download PDF**](./Full_paper-hbPopMole.pdf?raw=true) | The full version of the hbPopMole paper, hosted in this repository. |
 
 Data/mask and packed-recovery layers use independent generator domains so  
 the public cross-layer commitment is homomorphically derived, not supplied  
