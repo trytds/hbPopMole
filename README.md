@@ -1,4 +1,9 @@
 # hbPopMole high-threshold experiments  
+
+## 📄 Paper Resources
+
+[Full Paper (PDF)](./Full_paper-hbPopMole.pdf)
+
 Data/mask and packed-recovery layers use independent generator domains so  
 the public cross-layer commitment is homomorphically derived, not supplied  
 independently by the dealer.
